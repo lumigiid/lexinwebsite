@@ -144,6 +144,7 @@ html.paper :is(.col-num, .area-num, .area-pill-n, .client-code, .latest-type, .o
   color: var(--kicker); font-weight: 600; letter-spacing: .06em;
 }
 html.paper .latest-type { color: var(--brown); }
+html.paper .col-num { color: var(--ink-mute); } /* sits on a tinted pillar, so the darker grey */
 html.paper .year-num { color: var(--ink); }
 
 /* ---------- Photos: greyscale print ---------- */
@@ -226,9 +227,10 @@ html.paper .site-header .m-link:hover { background: var(--paper-2); }
     height: 44px; box-shadow: inset 0 1px 0 var(--rule);
   }
 }
-@media (max-width: 639.98px) {
-  html.paper .site-header .dateline .dl-side { display: none; }
-  html.paper .site-header .dateline .container { justify-content: center; }
+@media (max-width: 1119.98px) {
+  /* Like wsj.com on phones: no utility bar, so the sticky header stays 64-80px and anchor jumps
+     (scroll-margin-top: 80px on Riset) land below it */
+  html.paper .site-header .dateline { display: none; }
 }
 
 /* ---------- Inner page header: section front ---------- */

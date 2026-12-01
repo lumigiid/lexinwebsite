@@ -61,48 +61,129 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
 ---
 <BaseLayout lang={lang} path="">
 
-<section class="hero front">
+
+<section class="front">
   <div class="container front-grid">
-    <div class="front-copy">
-      <h1 class="hero-h1">{tagA} <span class="hl">{tagB}</span></h1>
-      <div class="front-lead">
-        <p class="hero-body">{t.heroBody}</p>
+    <div class="fcol fcol--left">
+      <article class="lead">
+        <p class="kicker">Lexin · Fasilkom UI</p>
+        <h1 class="hero-h1">{t.tagline}</h1>
+        <p class="dek dek--lead">{t.heroBody}</p>
         <div class="hero-ctas">
-          <Button variant="primary" size="lg" iconRight="arrow-right" href={url(lang, 'riset/')}>{t.ctaResearch}</Button>
-          <Button variant="secondary" size="lg" href={url(lang, 'partisipasi/')}>{t.ctaPartner}</Button>
+          <Button variant="primary" iconRight="arrow-right" href={url(lang, 'riset/')}>{t.ctaResearch}</Button>
+          <Button variant="secondary" href={url(lang, 'partisipasi/')}>{t.ctaPartner}</Button>
         </div>
-      </div>
+      </article>
+      <article class="story">
+        <p class="kicker">{t.who.eyebrow}</p>
+        <h2 class="story-h"><a href={url(lang, 'anggota/')}>{t.who.title}</a></h2>
+        <p class="dek">{t.who.p1}</p>
+        <a class="story-more" href={url(lang, 'anggota/')}>{t.who.cta} <Icon name="arrow-right" size={14} /></a>
+      </article>
+      <article class="mini mini--stack">
+        <a href={products[0].href} class="mini-logo" aria-label={products[0].name}><img src={asset(products[0].meta.logo.src)} alt="" style={`height:${Math.round(products[0].meta.logo.h * 0.7)}px`} /></a>
+        <div>
+          <p class="kicker">{products[0].status}</p>
+          <h3 class="mini-h"><a href={products[0].href}>{products[0].name}</a></h3>
+          <p class="dek">{products[0].desc}</p>
+          <a class="story-more" href={products[0].href}>{products[0].cta} <Icon name="arrow-right" size={14} /></a>
+        </div>
+      </article>
     </div>
-    <figure class="front-fig" aria-hidden="true">
-      <div class="hero-photo" style={`background-image:url(${heroPhoto})`}></div>
-    </figure>
+
+    <div class="fcol fcol--center">
+      <article class="feature">
+        <a href={products[1].href} class="feature-media" aria-label={products[1].name}>
+          <video class="prod-video" data-src={asset(products[1].meta.video)} poster={asset('assets/video/home-fiskallink-poster.jpg')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <p class="kicker kicker--center">{t.productsEyebrow} · {products[1].name} · {products[1].status}</p>
+        <h2 class="feature-h"><a href={products[1].href}>{t.productsTitle}</a></h2>
+        <p class="dek dek--center">{products[1].desc}</p>
+        <p class="feature-links"><a class="story-more" href={products[1].href}>{products[1].cta} <Icon name="arrow-right" size={14} /></a><a class="story-more" href={url(lang, 'produk/')}>{t.allProducts} <Icon name="arrow-right" size={14} /></a></p>
+      </article>
+      <article class="story story--center">
+        <p class="kicker">{t.policyEyebrow}</p>
+        <h2 class="story-h"><a href={mailto('Kebijakan dan regulasi teknologi')}>{t.policyTitle}</a></h2>
+        <p class="dek">{t.policyBody}</p>
+        <ul class="story-bullets">
+          {t.policyItems.map((i: string[]) => <li>{i[0]}</li>)}
+        </ul>
+        <a class="story-more" href={mailto('Kebijakan dan regulasi teknologi')}>{t.policyCta} <Icon name="arrow-right" size={14} /></a>
+      </article>
+      <p class="fine">{t.disclaimer}</p>
+    </div>
+
+    <aside class="fcol fcol--right" aria-label={t.latestLabel}>
+      <h2 class="rail-title">{t.latestLabel}</h2>
+      <ul class="rail-list">
+        {latest.map((n) => (
+          <li>
+            <a href={n.href} class="rail-item" data-no-italic={n.type === 'WAWASAN' || n.type === 'INSIGHTS' ? undefined : ''} target={/^https?:/.test(n.href) ? '_blank' : undefined} rel={/^https?:/.test(n.href) ? 'noopener' : undefined}>
+              <span class="kicker">{n.type}</span>
+              <span class="rail-h">{n.title}</span>
+              <span class="rail-meta">{n.meta}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="rail-links">
+        <a href={url(lang, 'wawasan/')}>{t.allInsights}</a>
+        <a href={url(lang, 'publikasi/')}>{t.allPubs}</a>
+      </div>
+      <article class="forum-mini">
+        <div class="forum-mini-photo" style={`background-image:url(${forumPhoto})`} aria-hidden="true"></div>
+        <p class="kicker">{t.flagship} · {t.datesTbc}</p>
+        <h3 class="mini-h">Lexin Forum</h3>
+        <p class="dek">{t.forumBody}</p>
+        <a class="story-more" href={mailto('Lexin Forum')}>{t.forumCta} <Icon name="bell" size={14} /></a>
+      </article>
+    </aside>
   </div>
 </section>
 
-<section class="band-page who">
+<section class="band-page">
   <div class="container sec">
-    <div class="who-grid">
-      <div class="who-lead">
-        <div>
-          <div class="eyebrow">{t.who.eyebrow}</div>
-          <h2 class="h-sec">{t.who.title}</h2>
-        </div>
-        <dl class="who-facts">
-          {t.who.facts.map((f: string[]) => <div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>)}
-        </dl>
+    <div class="sec-label"><span>{t.researchEyebrow}</span><a href={url(lang, 'riset/')}>{t.researchCta}</a></div>
+    <div class="intro-grid">
+      <div>
+        <h2 class="h-sec">{t.researchTitle}</h2>
       </div>
-      <div class="who-body">
-        <p>{t.who.p1}</p>
-        <p>{t.who.p2}</p>
-        <div><Button variant="secondary" iconRight="arrow-right" href={url(lang, 'anggota/')}>{t.who.cta}</Button></div>
+      <div class="intro-side">
+        <p class="lede">{t.researchBody}</p>
       </div>
     </div>
+    <ol class="area-list">
+      {areas.map((a: any) => (
+        <li>
+          <a href={a.href} class="area-row">
+            <span class="area-num">{a.num}</span>
+            <span class="area-main">
+              <span class="area-title">{a.title}</span>
+              <span class="area-q">{a.q}</span>
+            </span>
+            <span class="area-meta">
+              <span class="mini-lbl">{t.methods}</span>
+              <span class="area-methods">{a.m}</span>
+            </span>
+            <span class="area-mitra">
+              {a.mitra && <span class="mini-lbl">{t.mitraLabel}</span>}
+              {a.mitra && (
+                <span class="mitra">
+                  {a.mitraLogo && <span role="img" aria-label={a.mitra} class="mitra-logo" style={`--w:${a.mitraLogoW};background-image:url("${asset(a.mitraLogo)}")`}></span>}
+                  <span class="mitra-name">{a.mitra}</span>
+                </span>
+              )}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
 <section class="band-mist how">
   <div class="container sec">
-    <div class="eyebrow">{t.stack.eyebrow}</div>
+    <div class="sec-label"><span>{t.stack.eyebrow}</span></div>
     <h2 class="h-sec">{t.stack.title}</h2>
     <div class="house">
       <div class="tier tier--partners">
@@ -153,101 +234,9 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
 </section>
 
 <section class="band-page">
-  <div class="container sec">
-    <div class="intro-grid">
-      <div>
-        <div class="eyebrow">{t.researchEyebrow}</div>
-        <h2 class="h-sec">{t.researchTitle}</h2>
-      </div>
-      <div class="intro-side">
-        <p class="lede">{t.researchBody}</p>
-        <Button variant="secondary" iconRight="arrow-right" href={url(lang, 'riset/')}>{t.researchCta}</Button>
-      </div>
-    </div>
-    <ol class="area-list">
-      {areas.map((a: any) => (
-        <li>
-          <a href={a.href} class="area-row">
-            <span class="area-num">{a.num}</span>
-            <span class="area-main">
-              <span class="area-title">{a.title}</span>
-              <span class="area-q">{a.q}</span>
-            </span>
-            <span class="area-meta">
-              <span class="mini-lbl">{t.methods}</span>
-              <span class="area-methods">{a.m}</span>
-            </span>
-            <span class="area-mitra">
-              {a.mitra && <span class="mini-lbl">{t.mitraLabel}</span>}
-              {a.mitra && (
-                <span class="mitra">
-                  {a.mitraLogo && <span role="img" aria-label={a.mitra} class="mitra-logo" style={`--w:${a.mitraLogoW};background-image:url("${asset(a.mitraLogo)}")`}></span>}
-                  <span class="mitra-name">{a.mitra}</span>
-                </span>
-              )}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </div>
-</section>
-
-<section class="band-mist">
-  <div class="container sec">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow">{t.productsEyebrow}</div>
-        <h2 class="h-sec">{t.productsTitle}</h2>
-      </div>
-      <Button variant="secondary" iconRight="arrow-right" href={url(lang, 'produk/')}>{t.allProducts}</Button>
-    </div>
-    <div class="prod-grid">
-      {products.map((p: any) => (
-        <div class="prod-card">
-          <div class="prod-head on-dark">
-            <video class="prod-video" data-src={asset(p.meta.video)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-            <span class="prod-veil" aria-hidden="true"></span>
-            <span class="prod-icon"><Icon name={p.icon} size={34} /></span>
-            <img class="prod-logo" src={asset(p.meta.logo.src)} alt={p.name} style={`height:${p.meta.logo.h}px`} />
-          </div>
-          <div class="prod-body">
-            <p class="prod-desc">{p.desc}</p>
-            <div class="prod-logos">
-              {p.meta.partners.length > 0 && (
-                <div class="logo-group">
-                  <span class="mini-lbl">{t.mitraLabel}</span>
-                  <ul class="logo-row">
-                    {p.meta.partners.map((l: any) => <li class="logo-chip"><img src={asset(l.src)} alt={l.alt} style={`height:${l.h}px`} loading="lazy" /></li>)}
-                  </ul>
-                </div>
-              )}
-              {(p.meta.recog.length > 0 || p.meta.recogText.length > 0) && (
-                <div class="logo-group">
-                  <span class="mini-lbl">{t.recogLabel}</span>
-                  <ul class="logo-row">
-                    {p.meta.recog.map((l: any) => <li class="logo-chip"><img src={asset(l.src)} alt={l.alt} style={`height:${l.h}px`} loading="lazy" /></li>)}
-                    {p.meta.recogText.map((r: string) => <li class="logo-chip logo-chip--text"><Icon name="award" size={14} />{r}</li>)}
-                  </ul>
-                </div>
-              )}
-            </div>
-            <div class="prod-cta"><Button variant="link" iconRight="arrow-right" href={p.href}>{p.cta}</Button></div>
-          </div>
-        </div>
-      ))}
-    </div>
-    <p class="disclaimer">
-      <Icon name="info" size={16} />
-      <span>{t.disclaimer}</span>
-    </p>
-  </div>
-</section>
-
-<section class="band-page">
   <div class="container sec train-grid">
+    <div class="sec-label"><span>{t.trainEyebrow}</span></div>
     <div>
-      <div class="eyebrow">{t.trainEyebrow}</div>
       <h2 class="h-sec h-sec--sm">{t.trainTitle}</h2>
       <p class="lede lede--spaced">{t.trainBody}</p>
       <div class="train-cta">
@@ -269,22 +258,6 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   </div>
 </section>
 
-<section class="band-mist policy">
-  <div class="container sec policy-grid">
-    <div>
-      <div class="eyebrow">{t.policyEyebrow}</div>
-      <h2 class="h-sec h-sec--sm">{t.policyTitle}</h2>
-      <p class="lede lede--spaced">{t.policyBody}</p>
-      <div class="train-cta">
-        <Button variant="primary" size="lg" iconRight="arrow-right" href={mailto('Kebijakan dan regulasi teknologi')}>{t.policyCta}</Button>
-      </div>
-    </div>
-    <ul class="policy-list">
-      {t.policyItems.map((i: string[]) => <li><h3>{i[0]}</h3><p>{i[1]}</p></li>)}
-    </ul>
-  </div>
-</section>
-
 <section class="partners">
   <div class="container partners-grid">
     <div class="eyebrow eyebrow--muted">{t.partnersLabel}</div>
@@ -300,52 +273,11 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   </div>
 </section>
 
-<section class="band-page">
-  <div class="container sec">
-    <div class="eyebrow">{t.eventsEyebrow}</div>
-    <h2 class="h-sec">{t.eventsTitle}</h2>
-    <div class="events-grid">
-      <div class="latest-col">
-        <div class="latest-head">
-          <span class="eyebrow eyebrow--muted">{t.latestLabel}</span>
-          <span class="latest-links">
-            <Button variant="link" iconRight="arrow-right" href={url(lang, 'wawasan/')}>{t.allInsights}</Button>
-            <Button variant="link" iconRight="arrow-right" href={url(lang, 'publikasi/')}>{t.allPubs}</Button>
-          </span>
-        </div>
-        <ul class="latest-list">
-          {latest.map((n) => (
-            <li>
-              <a href={n.href} class="latest" data-no-italic={n.type === 'WAWASAN' || n.type === 'INSIGHTS' ? undefined : ''} target={/^https?:/.test(n.href) ? '_blank' : undefined} rel={/^https?:/.test(n.href) ? 'noopener' : undefined}>
-                <span class="latest-meta"><span class="latest-type">{n.type}</span><span aria-hidden="true">·</span><span class="latest-date">{n.meta}</span></span>
-                <span class="latest-title">{n.title}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="forum on-dark">
-        <div class="forum-photo" style={`background-image:url(${forumPhoto})`} aria-hidden="true"></div>
-        <div class="forum-veil" aria-hidden="true"></div>
-        <img src={asset('assets/lexin-mark.png')} alt="" class="forum-mark" />
-        <div class="forum-top">
-          <span class="forum-dates">{t.datesTbc}</span>
-        </div>
-        <h3 class="forum-h">Lexin <span class="ember-text">Forum</span></h3>
-        <p class="forum-body">{t.forumBody}</p>
-        <div class="forum-cta">
-          <Button variant="inverse" iconRight="bell" href={mailto('Lexin Forum')}>{t.forumCta}</Button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band-mist">
   <div class="container sec">
+    <div class="sec-label"><span>{t.workEyebrow}</span></div>
     <div class="sec-head">
       <div class="work-head">
-        <div class="eyebrow">{t.workEyebrow}</div>
         <h2 class="h-sec">{t.workTitle}</h2>
       </div>
       <div class="work-contact">
@@ -474,7 +406,7 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   /* Section scaffolding */
   .band-page { background: var(--surface-page); }
   .band-mist { background: var(--grad-mist); }
-  .sec { padding-top: clamp(56px,9vw,96px); padding-bottom: clamp(56px,9vw,96px); }
+  .sec { padding-top: clamp(24px,3vw,36px); padding-bottom: clamp(48px,6vw,72px); }
   .h-sec { font: var(--type-h1); font-size: clamp(32px,4.6vw,48px); letter-spacing: var(--tracking-tight); color: var(--text-heading); margin: 14px 0 0; text-wrap: balance; overflow-wrap: anywhere; min-width: 0; }
   .h-sec--sm { font: var(--type-h2); font-size: clamp(28px,3.6vw,38px); letter-spacing: var(--tracking-snug); }
   .lede { font: var(--type-body-lg); color: var(--text-muted); margin: 0; text-wrap: pretty; max-width: 62ch; }
@@ -587,4 +519,77 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   .aud-title { font: var(--type-h4); font-size: 18px; color: var(--text-heading); }
   .aud-body { margin: 0; font: var(--type-body-sm); color: var(--text-muted); flex: 1; text-wrap: pretty; }
   .aud-cta { display: flex; }
+
+  /* ===== Front page, laid out like wsj.com: lead stories left, main feature centre, latest rail right ===== */
+  .front { background: var(--surface-page); }
+  .front-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; padding-top: clamp(20px,3vw,32px); padding-bottom: clamp(40px,5vw,64px); }
+  .fcol { min-width: 0; }
+  .fcol--left { container-type: inline-size; }
+  .kicker { margin: 0 0 6px; font: 600 12.5px/1.3 var(--font-ui, var(--font-display)); letter-spacing: .06em; text-transform: uppercase; color: var(--text-accent); }
+  .kicker--center { text-align: center; }
+  .dek { margin: 8px 0 0; font: var(--type-body); color: var(--text-body); text-wrap: pretty; }
+  .dek--lead { font: var(--type-body); font-size: 17px; margin-top: 14px; }
+  .dek--center { text-align: center; max-width: 60ch; margin-inline: auto; }
+  /* 'dipertanggungjawabkan.' is 10.8em wide in the headline face: 9.1cqi keeps it whole in its column */
+  .hero-h1 { margin: 0; font: 700 clamp(28px,9.1cqi,50px)/1.04 var(--font-display); letter-spacing: 0; color: var(--text-heading); text-wrap: balance; overflow-wrap: anywhere; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .lead { padding-bottom: 22px; }
+  .story { padding: 20px 0; border-top: 1px solid var(--border-subtle); }
+  .story-h, .mini-h { margin: 0; font: 700 22px/1.16 var(--font-display); color: var(--text-heading); text-wrap: balance; }
+  .mini-h { font-size: 21px; }
+  .story-h a, .mini-h a, .feature-h a { color: inherit; }
+  .story-h a:hover, .mini-h a:hover, .feature-h a:hover, .rail-item:hover .rail-h { color: var(--text-link-hover); }
+  .story-bullets { margin: 10px 0 0; padding: 0 0 0 18px; font: 500 14.5px/1.4 var(--font-ui, var(--font-display)); color: var(--text-heading); }
+  .story-bullets li + li { margin-top: 4px; }
+  .story-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font: 600 14px/1.2 var(--font-ui, var(--font-display)); color: var(--text-heading); }
+  .story-more:hover { color: var(--text-link-hover); }
+  .feature { padding-bottom: 22px; }
+  .feature-media { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--surface-subtle); overflow: hidden; }
+  .feature-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .feature-h { margin: 16px auto 0; max-width: 22ch; text-align: center; font: 700 clamp(26px,2.5vw,34px)/1.08 var(--font-display); color: var(--text-heading); text-wrap: balance; }
+  .feature .kicker--center { margin-top: 16px; }
+  .feature-links { display: flex; justify-content: center; gap: 22px; margin: 4px 0 0; }
+  .mini { padding: 20px 0; border-top: 1px solid var(--border-subtle); }
+  .mini--row { display: grid; grid-template-columns: minmax(0,180px) minmax(0,1fr); gap: 20px; align-items: start; }
+  .mini--stack .mini-logo { aspect-ratio: 16 / 7; margin-bottom: 14px; }
+  .mini-logo { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: var(--surface-inverse, var(--navy-900)); }
+  .mini-logo img { display: block; width: auto; max-width: 80%; }
+  .fine { margin: 0; padding-top: 14px; border-top: 1px solid var(--border-subtle); font: 400 13px/1.45 var(--font-ui, var(--font-display)); color: var(--text-muted); }
+  .rail-title { margin: 0 0 6px; font: 500 24px/1.2 var(--font-ui, var(--font-display)) !important; color: var(--text-accent) !important; }
+  .rail-list { list-style: none; margin: 0; padding: 0; }
+  .rail-list li + li { border-top: 1px solid var(--border-subtle); }
+  .rail-item { display: block; padding: 14px 0; color: inherit; }
+  .rail-item .kicker { margin-bottom: 4px; }
+  .rail-h { display: block; font: 700 19px/1.2 var(--font-display); color: var(--text-heading); text-wrap: balance; }
+  .rail-meta { display: block; margin-top: 6px; font: 400 13px/1.3 var(--font-ui, var(--font-display)); color: var(--text-muted); }
+  .rail-links { display: flex; gap: 18px; padding: 10px 0 18px; border-top: 1px solid var(--border-subtle); font: 600 14px/1.2 var(--font-ui, var(--font-display)); }
+  .rail-links a { color: var(--text-heading); }
+  .rail-links a:hover { color: var(--text-link-hover); }
+  .forum-mini { padding-top: 18px; border-top: 2px solid var(--text-heading); }
+  .forum-mini-photo { aspect-ratio: 16 / 9; background-size: cover; background-position: center; margin-bottom: 12px; filter: grayscale(1) contrast(1.05); }
+  @media (min-width: 760px) {
+    .front-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); column-gap: 32px; }
+    .fcol--center { padding-left: 32px; border-left: 1px solid var(--border-subtle); }
+    .fcol--right { grid-column: 1 / -1; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--text-heading); }
+    .fcol--right .rail-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 32px; }
+    .fcol--right .rail-list li + li { border-top: 0; }
+    .fcol--right .rail-list li { border-top: 1px solid var(--border-subtle); }
+  }
+  @media (min-width: 1100px) {
+    .front-grid { grid-template-columns: minmax(0,3.7fr) minmax(0,4.6fr) minmax(0,2.8fr); }
+    .fcol--right { grid-column: auto; margin-top: 0; padding: 0 0 0 32px; border-top: 0; border-left: 1px solid var(--border-subtle); }
+    .fcol--right .rail-list { display: block; }
+    .fcol--right .rail-list li { border-top: 0; }
+    .fcol--right .rail-list li + li { border-top: 1px solid var(--border-subtle); }
+  }
+  @media (max-width: 759.98px) {
+    .fcol--center { margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--text-heading); }
+    .fcol--right { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--text-heading); }
+    .mini--row { grid-template-columns: minmax(0,120px) minmax(0,1fr); gap: 14px; }
+  }
+
+  /* Section label: wsj.com section head. Small sans label left, "see all" right, strong rule above. */
+  .sec-label { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: clamp(18px,2.4vw,28px); padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); font: 500 18px/1.2 var(--font-ui, var(--font-display)); color: var(--text-heading); }
+  .sec-label a { font: 600 14px/1.2 var(--font-ui, var(--font-display)); color: var(--text-heading); }
+  .sec-label a:hover { color: var(--text-link-hover); }
 </style>
