@@ -93,10 +93,10 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
 
     <div class="fcol fcol--center">
       <article class="feature">
+        <p class="kicker">{t.productsEyebrow}</p>
         <a href={products[1].href} class="feature-media" aria-label={products[1].name}>
           <video class="prod-video" data-src={asset(products[1].meta.video)} poster={asset('assets/video/home-fiskallink-poster.jpg')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </a>
-        <p class="kicker kicker--center">{t.productsEyebrow} · {products[1].name} · {products[1].status}</p>
         <h2 class="feature-h"><a href={products[1].href}>{t.productsTitle}</a></h2>
         <p class="dek dek--center">{products[1].desc}</p>
         <p class="feature-links"><a class="story-more" href={products[1].href}>{products[1].cta} <Icon name="arrow-right" size={14} /></a><a class="story-more" href={url(lang, 'produk/')}>{t.allProducts} <Icon name="arrow-right" size={14} /></a></p>
@@ -530,8 +530,8 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   .dek { margin: 8px 0 0; font: var(--type-body); color: var(--text-body); text-wrap: pretty; }
   .dek--lead { font: var(--type-body); font-size: 17px; margin-top: 14px; }
   .dek--center { text-align: center; max-width: 60ch; margin-inline: auto; }
-  /* 'dipertanggungjawabkan.' is 10.8em wide in the headline face: 9.1cqi keeps it whole in its column */
-  .hero-h1 { margin: 0; font: 700 clamp(28px,9.1cqi,50px)/1.04 var(--font-display); letter-spacing: 0; color: var(--text-heading); text-wrap: balance; overflow-wrap: anywhere; }
+  /* 'dipertanggungjawabkan.' is 11.1em wide in the headline face: 8.9cqi keeps it whole in its column */
+  .hero-h1 { margin: 0; font: 700 clamp(28px,8.9cqi,50px)/1.06 var(--font-display); letter-spacing: 0; color: var(--text-heading); text-wrap: balance; overflow-wrap: anywhere; }
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   .lead { padding-bottom: 22px; }
   .story { padding: 20px 0; border-top: 1px solid var(--border-subtle); }
@@ -546,8 +546,7 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   .feature { padding-bottom: 22px; }
   .feature-media { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--surface-subtle); overflow: hidden; }
   .feature-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .feature-h { margin: 16px auto 0; max-width: 22ch; text-align: center; font: 700 clamp(26px,2.5vw,34px)/1.08 var(--font-display); color: var(--text-heading); text-wrap: balance; }
-  .feature .kicker--center { margin-top: 16px; }
+  .feature-h { margin: 18px auto 0; max-width: 22ch; text-align: center; font: 700 clamp(26px,2.5vw,34px)/1.08 var(--font-display); color: var(--text-heading); text-wrap: balance; }
   .feature-links { display: flex; justify-content: center; gap: 22px; margin: 4px 0 0; }
   .mini { padding: 20px 0; border-top: 1px solid var(--border-subtle); }
   .mini--row { display: grid; grid-template-columns: minmax(0,180px) minmax(0,1fr); gap: 20px; align-items: start; }
@@ -555,7 +554,7 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   .mini-logo { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: var(--surface-inverse, var(--navy-900)); }
   .mini-logo img { display: block; width: auto; max-width: 80%; }
   .fine { margin: 0; padding-top: 14px; border-top: 1px solid var(--border-subtle); font: 400 13px/1.45 var(--font-ui, var(--font-display)); color: var(--text-muted); }
-  .rail-title { margin: 0 0 6px; font: 500 24px/1.2 var(--font-ui, var(--font-display)) !important; color: var(--text-accent) !important; }
+  .rail-title { margin: 0 0 6px; padding-top: 8px; box-shadow: inset 0 3px 0 var(--yellow-400); font: 500 24px/1.2 var(--font-ui, var(--font-display)) !important; color: var(--text-accent) !important; }
   .rail-list { list-style: none; margin: 0; padding: 0; }
   .rail-list li + li { border-top: 1px solid var(--border-subtle); }
   .rail-item { display: block; padding: 14px 0; color: inherit; }
@@ -565,7 +564,7 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   .rail-links { display: flex; gap: 18px; padding: 10px 0 18px; border-top: 1px solid var(--border-subtle); font: 600 14px/1.2 var(--font-ui, var(--font-display)); }
   .rail-links a { color: var(--text-heading); }
   .rail-links a:hover { color: var(--text-link-hover); }
-  .forum-mini { padding-top: 18px; border-top: 2px solid var(--text-heading); }
+  .forum-mini { padding-top: 18px; border-top: 3px solid var(--navy-500); }
   .forum-mini-photo { aspect-ratio: 16 / 9; background-size: cover; background-position: center; margin-bottom: 12px; filter: grayscale(1) contrast(1.05); }
   @media (min-width: 760px) {
     .front-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); column-gap: 32px; }
