@@ -243,3 +243,18 @@ html.paper .ember-text { color: #F2D44A; }
 /* Home "house" diagram: solid blocks in deep navy ink, not screen blue */
 html.paper .tier--foundation { background: var(--navy-800); box-shadow: 0 -6px 0 var(--navy-300); }
 html.paper .roof-beam { background: var(--ink); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 639.98px) {
+  /* Safety net: nothing may push the sheet sideways (clip keeps the sticky header working) */
+  html.paper .sheet { overflow-x: clip; }
+  /* Uppercase tracked labels are wider than the original sans: let long buttons wrap */
+  html.paper .lx-btn {
+    white-space: normal; max-width: 100%; height: auto; min-height: var(--control-md);
+    padding-block: 11px; line-height: 1.25; text-align: left; letter-spacing: .06em;
+  }
+  html.paper .lx-btn--lg { font-size: 13px; }
+  html.paper .lx-btn .lx-btn__r, html.paper .lx-btn svg { flex-shrink: 0; }
+  /* Riset: LexID paper link stacks label over title instead of a narrow column */
+  html.paper .lexid-paper { display: flex; flex-direction: column; gap: 4px; }
+}
