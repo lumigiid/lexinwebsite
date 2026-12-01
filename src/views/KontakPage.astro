@@ -14,7 +14,7 @@ const t = dict('kontak', lang);
 const reasons = t.reasons.map((r: any) => ({ ...r, mailto: mailto('Lexin · ' + r.subject) }));
 const photo = await img('assets/people/panca-hadi-putra.png', 160);
 ---
-<BaseLayout lang={lang} path="kontak/">
+<BaseLayout lang={lang} path="kontak/" pageType="ContactPage">
 
 <PageHeader>
   <h1 class="ph-h1">{t.titleA} <span class="grad-text">{t.titleB}</span></h1>

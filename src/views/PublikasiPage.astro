@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import { dict, url, asset, type Lang } from '../lib/i18n';
 import { members, allPubs, pubKind } from '../lib/content';
 import LAYERS from '../data/publication-layers.json';
+import { abs, personId } from '../lib/schema';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -22,6 +23,34 @@ const PUBS = allPubs().map((p) => {
   const layers = [...new Set(ex.length ? ex : who.map((m) => 'f:' + m.area))];
   return { ...p, type: pubKind(p.venue), who, layers };
 }).sort((a, b) => +b.year - +a.year || a.title.localeCompare(b.title));
+
+// Structured data: every publication as a ScholarlyArticle (authors listed are Lexin members only), plus the LexID dataset.
+const pubsId = abs(url(lang, 'publikasi/')) + '#publications';
+const pubLd = {
+  '@type': 'ItemList',
+  '@id': pubsId,
+  numberOfItems: PUBS.length,
+  itemListElement: PUBS.map((p, n) => ({
+    '@type': 'ListItem',
+    position: n + 1,
+    item: {
+      '@type': 'ScholarlyArticle',
+      name: p.title,
+      datePublished: String(p.year),
+      isPartOf: p.venue ? { '@type': 'CreativeWork', name: p.venue } : undefined,
+      author: p.who.map((m) => ({ '@id': personId(m.slug) })),
+      url: (p as any).href || undefined,
+    },
+  })),
+};
+const datasetLd = {
+  '@type': 'Dataset',
+  '@id': abs(url(lang, 'publikasi/')) + '#lexid-dataset',
+  name: t.featTitle,
+  description: t.featBody,
+  url: 'https://github.com/ninggar17/dataset_lexid_pdf',
+  inLanguage: 'id',
+};
 
 const years = [...new Set(PUBS.map((p) => p.year))].map((year) => ({ year, items: PUBS.filter((p) => p.year === year) }));
 
@@ -41,7 +70,7 @@ const areasF = Object.keys(t.areas).map((k) => pill('area', 'f:' + k, t.areas[k]
 const infraF = Object.keys(t.infras).map((k) => pill('area', 'i:' + k, t.infras[k]));
 const membersF = [pill('member', 'all', t.all)].concat(members.filter((m) => m.pubs && m.pubs.length).map((m) => pill('member', m.slug, m.name)));
 ---
-<BaseLayout lang={lang} path="publikasi/" active="publikasi">
+<BaseLayout lang={lang} path="publikasi/" active="publikasi" pageType="CollectionPage" mainEntity={{ '@id': pubsId }} jsonLd={[pubLd, datasetLd]}>
 
 <PageHeader>
   <h1 class="ph-h1">{t.titleA} <span class="grad-text">{t.titleB}</span></h1>

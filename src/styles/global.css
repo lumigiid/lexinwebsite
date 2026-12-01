@@ -37,6 +37,8 @@ img { max-width: 100%; }
 .hv-red:hover { color: var(--red-500) !important; }
 .hv-ring:hover { box-shadow: inset 0 0 0 1px var(--navy-300) !important; }
 
+.skip-link { position: absolute; left: 8px; top: -48px; z-index: 1000; padding: 8px 12px; background: var(--navy-800, #0b1f3a); color: #fff; text-decoration: none; }
+.skip-link:focus { top: 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* Mist page header (see components/PageHeader.astro) */

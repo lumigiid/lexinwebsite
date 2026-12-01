@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { url, asset, MAIN_EMAIL, type Lang, NAV_ROUTES } from '../lib/i18n';
 import seo from '../data/seo.json';
+import { breadcrumbList } from '../lib/schema';
 
 const GA_ID = 'G-HL8R92BXMD';
 
@@ -26,8 +27,14 @@ interface Props {
   jsonLd?: Record<string, any>[];
   /** Keep this page out of search results (the 404 page). */
   noindex?: boolean;
+  /** schema.org type of the page itself. */
+  pageType?: 'WebPage' | 'CollectionPage' | 'ProfilePage' | 'ContactPage' | 'AboutPage';
+  /** Breadcrumb trail after Home, e.g. Anggota > name. Emitted as a BreadcrumbList. */
+  crumbs?: { name: string; href: string }[];
+  /** The main thing the page is about, as a schema.org reference such as `{ '@id': … }`. */
+  mainEntity?: Record<string, any>;
 }
-const { lang, path, active, image, type = 'website', published, jsonLd = [], noindex = false } = Astro.props;
+const { lang, path, active, image, type = 'website', published, jsonLd = [], noindex = false, pageType = 'WebPage', crumbs = [], mainEntity } = Astro.props;
 const page = (seo as any)[path.replace(/\/$/, '') || 'home']?.[lang];
 const title: string = Astro.props.title ?? page?.title ?? seo.home[lang].title;
 const desc: string = Astro.props.description ?? page?.description ?? seo.home[lang].description;
@@ -43,7 +50,7 @@ const org = {
   name: 'Lexin',
   alternateName: ['Lexin UI', 'Pusat Informatika Hukum Universitas Indonesia', 'Universitas Indonesia Center for Legal Informatics'],
   url: abs('/'),
-  logo: abs(asset('assets/logo-lexin.png')),
+  logo: { '@type': 'ImageObject', url: abs(asset('assets/logo-lexin.png')), width: 962, height: 370 },
   email: MAIN_EMAIL,
   description: seo.home[lang].description,
   parentOrganization: {
@@ -61,9 +68,25 @@ const org = {
   },
   sameAs: ['https://github.com/lab-lexin'],
 };
+// The page itself, with its language and breadcrumb trail.
+const trail = crumbs.length ? [{ name: lang === 'id' ? 'Beranda' : 'Home', href: url(lang, '') }, ...crumbs] : [];
+const webpage = {
+  '@type': pageType,
+  '@id': canonical + '#webpage',
+  url: canonical,
+  name: title,
+  description: desc,
+  inLanguage: lang,
+  isPartOf: { '@id': abs('/#website') },
+  about: path === '' ? { '@id': org['@id'] } : undefined,
+  breadcrumb: trail.length ? { '@id': canonical + '#breadcrumb' } : undefined,
+  mainEntity,
+};
 const graph = [
   org,
   { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: 'Lexin', publisher: { '@id': org['@id'] }, inLanguage: ['id', 'en'] },
+  ...(noindex ? [] : [webpage]),
+  ...(trail.length && !noindex ? [breadcrumbList(trail, canonical)] : []),
   ...jsonLd,
 ];
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
@@ -116,9 +139,10 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300..700;1,300..700&display=swap" />
   </head>
   <body>
+    <a class="skip-link" href="#main">{lang === 'id' ? 'Langsung ke konten' : 'Skip to content'}</a>
     <div class="sheet">
       <Header lang={lang} path={path} active={active} noindex={noindex} />
-      <main>
+      <main id="main">
         <slot />
       </main>
       <Footer lang={lang} />

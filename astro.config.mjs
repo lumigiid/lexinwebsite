@@ -1,6 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import posts from './src/data/posts.json' with { type: 'json' };
+
+// Publication date per Wawasan post, used as <lastmod> in the sitemap.
+const POST_DATES = Object.fromEntries(posts.map((p) => [p.slug, p.date]));
 
 // Pages from the previous (WordPress) site, which was in English, mapped to their nearest
 // page on this site. Each key also covers `<key>/` and `<key>/index.html` on a static host.
@@ -35,7 +39,13 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Link each Indonesian page to its English twin (hreflang) in the sitemap too.
-      i18n: { defaultLocale: 'id', locales: { id: 'id-ID', en: 'en-US' } },
+      // Same language codes as the hreflang links in the page <head>.
+      i18n: { defaultLocale: 'id', locales: { id: 'id', en: 'en' } },
+      serialize(item) {
+        const m = item.url.match(/\/wawasan\/([^/]+)\/$/);
+        if (m && POST_DATES[m[1]]) item.lastmod = new Date(POST_DATES[m[1]]).toISOString();
+        return item;
+      },
       filter: (page) => !Object.keys(OLD_SITE).some((from) => new URL(page).pathname.replace(/\/$/, '') === from),
     }),
   ],

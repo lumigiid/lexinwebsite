@@ -26,9 +26,9 @@ const nav = [
       {nav.map((n: any) => <a href={n.href} class:list={['nav-link', { on: n.on }]} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
     </nav>
     <div class="tools">
-      <div class="lang" role="group" aria-label="Language">
-        <a href={url('id', path)} class:list={{ on: lang === 'id' }} hreflang="id" lang="id" data-switch>ID</a>
-        <a href={url('en', path)} class:list={{ on: lang === 'en' }} hreflang="en" lang="en" data-switch>EN</a>
+      <div class="lang" role="group" aria-label={lang === 'id' ? 'Bahasa' : 'Language'}>
+        <a href={url('id', path)} class:list={{ on: lang === 'id' }} aria-current={lang === 'id' ? 'true' : undefined} hreflang="id" lang="id" data-switch>ID</a>
+        <a href={url('en', path)} class:list={{ on: lang === 'en' }} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en" data-switch>EN</a>
       </div>
       <Button variant="primary" size="sm" href={url(lang, 'kontak/')} class="contact-btn">{t.contact}</Button>
       <IconButton icon="menu" label="Menu" variant="ghost" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu">
@@ -36,8 +36,8 @@ const nav = [
       </IconButton>
     </div>
   </div>
-  <nav id="mobile-menu" class="nav-mobile" hidden>
-    {nav.map((n: any) => <a href={n.href} class:list={['m-link', { on: n.on }]}>{n.label}</a>)}
+  <nav id="mobile-menu" class="nav-mobile" aria-label={lang === 'id' ? 'Menu seluler' : 'Mobile menu'} hidden>
+    {nav.map((n: any) => <a href={n.href} class:list={['m-link', { on: n.on }]} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
     <div style="margin-top:12px">
       <Button variant="primary" fullWidth iconRight="mail" href={mailto()}>{t.contactUs}</Button>
     </div>
