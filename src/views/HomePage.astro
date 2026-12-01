@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
-import Badge from '../components/Badge.astro';
 import Icon from '../components/Icon.astro';
 import { dict, url, asset, fmtDate, mailto, type Lang } from '../lib/i18n';
 import { allPubs, postsByDate, pubKind } from '../lib/content';
@@ -75,11 +74,9 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
       </div>
     </div>
     <figure class="front-fig" aria-hidden="true">
-      <span class="tape"></span>
       <div class="hero-photo" style={`background-image:url(${heroPhoto})`}></div>
     </figure>
   </div>
-  <span class="fold" aria-hidden="true"></span>
 </section>
 
 <section class="band-page who">
@@ -332,7 +329,6 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
         <div class="forum-veil" aria-hidden="true"></div>
         <img src={asset('assets/lexin-mark.png')} alt="" class="forum-mark" />
         <div class="forum-top">
-          <Badge tone="yellow" variant="solid">{t.flagship}</Badge>
           <span class="forum-dates">{t.datesTbc}</span>
         </div>
         <h3 class="forum-h">Lexin <span class="ember-text">Forum</span></h3>
@@ -387,7 +383,7 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
 
 <style>
   /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · redesign in place, brand tokens kept (Poppins/Plus Jakarta/Lexin indigo-red-yellow) · structure: ruled-row areas, 2 product cards, captioned photos, ruled news list, ruled audience columns · gradient text removed · reduced-motion global */
-  /* Hero: front page above the fold. Headline left, a pasted-in halftone photo right, a fold crease below. */
+  /* Hero: front page above the fold. Headline left, a halftone photo printed in the column on the right. */
   .hero { background: var(--surface-page); position: relative; overflow: hidden; }
   .front-grid { position: relative; display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,.8fr); gap: clamp(28px,4.5vw,64px); padding-top: clamp(36px,6vw,72px); padding-bottom: clamp(56px,8vw,104px); align-items: stretch; }
   .front-copy { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
@@ -396,16 +392,13 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   .hero-h1 .hl { color: var(--red-700); }
   .front-lead { margin-top: clamp(24px,3vw,36px); padding-top: clamp(18px,2vw,24px); border-top: 1px solid var(--rule-strong, var(--ink-900)); display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-6); max-width: 620px; }
   .hero-body { font: var(--type-body-lg); font-size: clamp(18px,1.6vw,21px); margin: 0; color: var(--text-body); text-wrap: pretty; }
-  .hero-body::first-letter { float: left; font: 800 3.7em/.78 var(--font-display); padding: .06em .1em 0 0; color: var(--red-700); }
   .hero-ctas { display: flex; gap: var(--space-4); flex-wrap: wrap; }
-  .front-fig { position: relative; margin: 0; padding: 10px 10px 12px; background: var(--paper-0, #fff); box-shadow: var(--sheet-stack, var(--shadow-md)); transform: rotate(.8deg); align-self: start; }
+  .front-fig { position: relative; margin: 0; padding: 0; box-shadow: 0 0 0 1px var(--rule-strong, var(--ink-900)); align-self: start; }
   .front-fig .hero-photo { height: clamp(320px,34vw,500px); background-size: cover; background-position: center 30%; position: relative; }
   .front-fig .hero-photo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(28,27,25,.32) 0 .7px, transparent 1.3px) 0 0/4px 4px; mix-blend-mode: multiply; opacity: .55; }
-  .front-fig .tape { position: absolute; z-index: 2; top: -14px; left: 50%; width: 112px; height: 30px; transform: translateX(-50%) rotate(-3deg); background: rgba(236,226,196,.72); box-shadow: 0 1px 2px rgba(60,45,20,.18); clip-path: polygon(2% 8%, 98% 0, 100% 90%, 96% 100%, 0 96%); }
-  .fold { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; pointer-events: none; background: linear-gradient(to bottom, transparent, rgba(60,45,20,.05) 46%, rgba(60,45,20,.12) 50%, rgba(255,255,255,.45) 52%, transparent); }
   @media (max-width: 899.98px) {
     .front-grid { grid-template-columns: minmax(0,1fr); }
-    .front-fig { transform: rotate(.5deg); max-width: 560px; }
+    .front-fig { max-width: 560px; }
     .front-fig .hero-photo { height: clamp(200px,52vw,320px); }
   }
 
@@ -462,7 +455,7 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   .found-label { margin: var(--space-4) 0 0; text-align: center; font: 600 12px/1 var(--font-display); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
   .found-label a { display: inline-flex; align-items: center; gap: 6px; color: var(--yellow-300); }
   .found-label a:hover { color: var(--fg-on-dark); }
-  @media (min-width: 1180px) {
+  @media (min-width: 1400px) {
     .house { position: relative; }
     .tier[data-axis] { position: relative; }
     .tier[data-axis]::before { content: attr(data-axis); position: absolute; right: calc(100% + 28px); top: 50%; transform: translateY(-50%); width: 130px; text-align: right; font: 600 14px/1.3 var(--font-display); color: var(--navy-700); }

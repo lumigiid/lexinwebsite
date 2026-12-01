@@ -41,7 +41,7 @@ const ext = (h: string) => /^https?:/.test(h) ? { target: '_blank', rel: 'noopen
     <div class="u-180d23">
       {areas.map((p: any) => (
         <a href={'#' + p.id} class="area-pill" data-go={p.id}>
-          <span class="area-pill-n">{p.num}</span>{p.title}
+          <span class="area-pill-n">{p.num}</span><span>{p.title}</span>
         </a>
       ))}
     </div>
