@@ -230,11 +230,18 @@ html.paper .site-header .m-link:hover { background: var(--paper-2); }
   html.paper .site-header .dateline { display: none; }
 }
 
+/* ---------- Square corners everywhere ----------
+   Views hardcode radii on these blocks (found by sweeping every page for radius > 2px).
+   Circles stay round: avatars, status dots, the video play button. */
+html.paper :is(.collab, .forum, .u-177e56, .tier, .col-cap, .col-base, .r-found, .r-infra, .bar-col,
+  .forum-photo, .collab img, .forum img, .prod-card, .mcard, .client-photo, .wh-slide, .feat) { border-radius: 0 !important; }
+
 /* ---------- Inner page header: section front ---------- */
 html.paper .page-header { background: #fff; box-shadow: none; }
 html.paper .page-header .ph-mark { display: none; }
 html.paper .ph-h1 { font-weight: 700; font-size: clamp(40px,6vw,68px); line-height: 1.02; letter-spacing: 0; color: var(--ink); }
-html.paper .ph-rule { width: 100%; max-width: none; height: 1px; border-radius: 0; background: var(--rule-strong); border: 0; }
+/* Hairline between the page title and its intro: light grey, not a black bar */
+html.paper .ph-rule { width: 100%; max-width: none; height: 1px; border-radius: 0; background: var(--rule); border: 0; }
 
 /* ---------- Footer ---------- */
 html.paper .site-footer { background: var(--navy-900); }
