@@ -4,41 +4,39 @@
    References: Hallmark Newsprint + N6 masthead (in repo), mengto/skills skeuomorphic-ui
    (pressed states) and light-mode-paper-technical (paper surfaces, framing). */
 
-/* ---------- Material: paper, ink, desk ---------- */
+/* ---------- Material: paper and ink ---------- */
 html.paper {
   /* Newsprint and ink */
-  --paper-0: #FBF8F1;   /* fresh sheet, cards and clippings */
-  --paper-1: #F4EEE2;   /* the page */
-  --paper-2: #ECE4D3;   /* aged band, wells */
-  --paper-3: #E1D7C2;   /* fold shadow, pressed */
+  --paper-0: #FFFFFF;   /* cards, clippings */
+  --paper-1: #FAFAF8;   /* the page: broken white, no yellow cast */
+  --paper-2: #F1F1EF;   /* wells, subtle bands */
+  --paper-3: #E5E5E2;   /* pressed */
   --ink: #1C1B19;       /* black ink, slightly warm */
   --ink-soft: #3B3934;
   --ink-mute: #5A554C;  /* 4.5:1+ on --paper-2 */
   --rule: rgba(28,27,25,.22);
   --rule-strong: #1C1B19;
-  --desk: #23242E;      /* the surface the sheet lies on (wide screens only) */
-  --sheet-under: #E8E0CE; /* second sheet peeking out under the page */
   --hilite: #F5E27A;    /* text selection, highlighter yellow */
-  --hover-wash: #FFF6CF; /* light hover on paper buttons */
+  --hover-wash: #F1F1EF; /* light hover on paper buttons */
   --spot-yellow: #F2D44A; /* yellow spot ink: accent button, Forum wordmark */
   --spot-yellow-2: #F7DF6A;
 
   /* Grain: SVG fractal noise, multiplied at low opacity. Felt, not noticed. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.4  0 0 0 0 0.4  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 
   /* Remap the Lexin tokens onto paper. Navy and red stay as the two spot inks. */
   --ink-0: var(--paper-0);
   --ink-25: var(--paper-1);
   --ink-50: var(--paper-2);
-  --ink-100: #E3DBCA;
-  --ink-200: #CFC5B1;
-  --ink-300: #B3A893;
+  --ink-100: #E4E4E1;
+  --ink-200: #CDCDC9;
+  --ink-300: #AEAEA9;
   --ink-500: var(--ink-mute);
   --ink-700: var(--ink-soft);
   --ink-900: var(--ink);
   /* Navy tints pulled toward the paper so they read as ink wash, not lavender */
-  --navy-50: #E6E2DC; --navy-100: #D5D1CC; --navy-200: #B7B3B4; --navy-300: #8C8996;
+  --navy-50: #E8E8EC; --navy-100: #D6D6DD; --navy-200: #B5B5C0; --navy-300: #8A8A99;
   --text-heading: var(--ink);
   --text-body: var(--ink-soft);
   --text-muted: var(--ink-mute);
@@ -81,18 +79,18 @@ html.paper {
   --radius-xs: 0; --radius-sm: 1px; --radius-md: 2px; --radius-lg: 2px; --radius-xl: 2px; --radius-2xl: 3px; --radius-pill: 2px;
 
   /* Light from the top left; shadows are warm, never black */
-  --shadow-xs: 0 1px 0 rgba(60,45,20,.08);
-  --shadow-sm: 0 1px 1px rgba(60,45,20,.10), 0 2px 4px rgba(60,45,20,.06);
-  --shadow-md: 0 1px 1px rgba(60,45,20,.12), 0 6px 14px -6px rgba(60,45,20,.22);
-  --shadow-lg: 0 2px 2px rgba(60,45,20,.12), 0 16px 28px -12px rgba(60,45,20,.32);
-  --shadow-xl: 0 24px 50px -18px rgba(30,22,10,.45);
-  --sheet-stack: 0 1px 1px rgba(60,45,20,.12), 0 6px 14px -8px rgba(60,45,20,.25);
+  --shadow-xs: 0 1px 0 rgba(20,20,20,.08);
+  --shadow-sm: 0 1px 1px rgba(20,20,20,.10), 0 2px 4px rgba(20,20,20,.06);
+  --shadow-md: 0 1px 1px rgba(20,20,20,.12), 0 6px 14px -6px rgba(20,20,20,.22);
+  --shadow-lg: 0 2px 2px rgba(20,20,20,.12), 0 16px 28px -12px rgba(20,20,20,.32);
+  --shadow-xl: 0 24px 50px -18px rgba(20,20,20,.45);
+  --sheet-stack: 0 1px 1px rgba(20,20,20,.12), 0 6px 14px -8px rgba(20,20,20,.25);
   --focus-ring: 0 0 0 3px rgba(165,16,22,.28);
 }
 
 /* ---------- Page and sheet ---------- */
 html.paper body {
-  background: var(--desk);
+  background: var(--paper-1);
   background-image: var(--grain);
   color: var(--text-body);
   font-feature-settings: "kern", "liga";
@@ -100,29 +98,15 @@ html.paper body {
 }
 html.paper .sheet {
   position: relative;
-  max-width: 1440px;
-  margin: 0 auto;
   background-color: var(--paper-1);
   isolation: isolate;
 }
 /* Grain and long fibres over the whole sheet, under nothing interactive */
 html.paper .sheet::after {
-  content: ""; position: fixed; inset: 0; max-width: 1440px; margin: 0 auto; z-index: 30; pointer-events: none;
+  content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none;
   background-image: var(--grain), var(--fibers);
   mix-blend-mode: multiply; opacity: .55;
 }
-@media (min-width: 1500px) {
-  html.paper body { padding: 28px 0 48px; }
-  html.paper .sheet {
-    box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 2px 3px rgba(0,0,0,.25), 0 30px 60px -20px rgba(0,0,0,.6), 0 60px 120px -40px rgba(0,0,0,.5);
-  }
-  /* A second sheet peeking out underneath */
-  html.paper .sheet::before {
-    content: ""; position: absolute; inset: 6px -6px -8px 6px; z-index: -1;
-    background: var(--sheet-under); box-shadow: 0 20px 40px -18px rgba(0,0,0,.6); transform: rotate(.25deg);
-  }
-}
-
 /* Section bands: same paper, separated by printed rules instead of colour fields */
 html.paper main > section { position: relative; }
 html.paper main > section + section { box-shadow: inset 0 1px 0 var(--rule-strong), inset 0 4px 0 var(--paper-1), inset 0 5px 0 var(--rule-strong); }
@@ -147,11 +131,11 @@ html.paper .year-num { color: var(--ink); }
 
 /* ---------- Photos: printed in halftone, colour comes back on hover ---------- */
 html.paper :is(.hero-photo, .forum-photo, .client-photo, .lx-card__media, .mcard img, .ph-photo, figure img, .post-photo, .art-hero img, .gallery img) {
-  filter: grayscale(1) sepia(.18) contrast(1.12) brightness(1.02);
+  filter: grayscale(1) contrast(1.1);
   transition: filter var(--dur-slower) var(--ease-out);
 }
 @media (hover: hover) {
-  html.paper :is(.client, .mcard, figure, a):hover :is(.client-photo, img) { filter: grayscale(.15) sepia(.08) contrast(1.04); }
+  html.paper :is(.client, .mcard, figure, a):hover :is(.client-photo, img) { filter: grayscale(.15) contrast(1.04); }
 }
 /* Partner and client logos printed onto the sheet, not pasted on white */
 html.paper :is(.logo-chip img, .partner-logo, .mitra-logo, .partner-cell img, .plogo, .logo-row img) { mix-blend-mode: multiply; }
@@ -184,8 +168,8 @@ html.paper .lx-btn--link:hover:not(:disabled) { color: var(--red-700); }
 html.paper .lx-btn--link:active:not(:disabled) { transform: none; }
 
 /* ---------- Form controls, badges, tags: paper, not plastic ---------- */
-html.paper .lx-input { background: var(--paper-0); border-radius: 0; box-shadow: inset 0 0 0 1px var(--rule), inset 0 2px 3px rgba(60,45,20,.1); }
-html.paper .lx-input:focus-within { box-shadow: inset 0 0 0 1.5px var(--ink), inset 0 2px 3px rgba(60,45,20,.1), var(--focus-ring); color: var(--ink); }
+html.paper .lx-input { background: var(--paper-0); border-radius: 0; box-shadow: inset 0 0 0 1px var(--rule), inset 0 2px 3px rgba(20,20,20,.1); }
+html.paper .lx-input:focus-within { box-shadow: inset 0 0 0 1.5px var(--ink), inset 0 2px 3px rgba(20,20,20,.1), var(--focus-ring); color: var(--ink); }
 html.paper .lx-input input, html.paper .lx-input select { font: 400 16px/1 var(--font-sans); }
 html.paper .lx-check__box { background: var(--paper-0); border-radius: 0; }
 html.paper .lx-badge { border-radius: 0; font: 700 10.5px/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; }
@@ -206,7 +190,7 @@ html.paper .prod-icon { display: none; }
 html.paper .partners { background: var(--paper-1); }
 html.paper .lx-card--interactive:hover { transform: none; box-shadow: var(--sheet-stack); }
 @media (hover: hover) {
-  html.paper .prod-card:hover { transform: none; box-shadow: 0 1px 1px rgba(60,45,20,.14), 0 14px 26px -14px rgba(60,45,20,.38); }
+  html.paper .prod-card:hover { transform: none; box-shadow: 0 1px 1px rgba(20,20,20,.14), 0 14px 26px -14px rgba(20,20,20,.38); }
 }
 
 /* ---------- Header: newspaper masthead ---------- */
