@@ -44,7 +44,7 @@ const sections = t.sections.map((s, i) => ({ ...s, n: i + 1, body: fill(s.body) 
 
       {sections.map((s) => (
         <details id={s.id} class="sec">
-          <summary><span class="n">{s.n}</span><h2 set:html={s.title} /></summary>
+          <summary><h2><span class="n">{t.sectionLabel} {s.n}</span><span class="t" set:html={s.title} /></h2></summary>
           <div class="sec-body" set:html={s.body} />
         </details>
       ))}
@@ -107,13 +107,18 @@ const sections = t.sections.map((s, i) => ({ ...s, n: i + 1, body: fill(s.body) 
   .sec summary::-webkit-details-marker { display: none; }
   .sec summary::after { content: '+'; margin-left: auto; font: 400 22px/1 var(--font-display); color: var(--text-muted); }
   .sec[open] summary::after { content: '−'; }
-  .sec summary h2 { font: 700 clamp(18px, 2vw, 21px)/1.3 var(--font-display); margin: 0; color: var(--text-heading); }
-  .sec summary:hover h2 { color: var(--text-link); }
-  .sec summary .n { font: 600 15px/1.3 var(--font-display); }
+  .sec summary h2 { font: 700 clamp(18px, 2vw, 21px)/1.3 var(--font-display); margin: 0; color: var(--text-heading); display: flex; flex-direction: column; gap: 4px; }
+  .sec summary:hover .t { color: var(--text-link); }
+  .sec summary .n { font: 600 13px/1.3 var(--font-display); letter-spacing: var(--tracking-wide); text-transform: uppercase; min-width: 0; }
 
   .sec-body { padding: 0 0 24px; font: var(--type-body); color: var(--text-body); }
   .sec-body :global(p) { margin: 0 0 14px; text-wrap: pretty; }
   .sec-body :global(ul), .sec-body :global(ol) { margin: 0 0 14px; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .sec-body :global(ol.ayat) { list-style: none; padding-left: 0; counter-reset: ayat; gap: 12px; }
+  .sec-body :global(ol.ayat > li) { counter-increment: ayat; position: relative; padding-left: 2.6em; }
+  .sec-body :global(ol.ayat > li::before) { content: '(' counter(ayat) ')'; position: absolute; left: 0; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .sec-body :global(ol[type='a']) { list-style: lower-alpha; margin: 8px 0 0; padding-left: 24px; }
+  .sec-body :global(li > .tbl) { margin-top: 10px; }
   .sec-body :global(h3) { font: 700 16px/1.35 var(--font-display); margin: 22px 0 8px; color: var(--text-heading); }
   .sec-body :global(a) { text-decoration: underline; text-underline-offset: 2px; }
   .sec-body :global(.tbl) { overflow-x: auto; margin: 0 0 14px; }

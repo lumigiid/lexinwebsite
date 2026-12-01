@@ -1,10 +1,14 @@
 // Copy for the Syarat dan Ketentuan page (/syarat-ketentuan/, /en/syarat-ketentuan/).
-// Each section body is HTML. Placeholders filled in by KetentuanPage.astro:
+// Register: formal legal drafting (Pasal and ayat in Indonesian, Clause and paragraph in English),
+// at Bryan's request (2 Dec 2026). Do not simplify it into plain language.
+// Each section body is HTML. `<ol class='ayat'>` renders as (1), (2), …; `<ol type='a'>` as a., b., ….
+// Placeholders filled in by KetentuanPage.astro:
 //   {email}        the main contact mailbox (MAIN_EMAIL)
 //   {url:<path>}   an internal link in the page's language, e.g. {url:kontak/}
-// The privacy section describes only what the site really does (see BaseLayout.astro for
+// The privacy clause describes only what the site really does (see BaseLayout.astro for
 // Google Analytics and Google Fonts, ProdukPage.astro for the YouTube player, Header.astro for
-// sessionStorage). If you add a form, a tracker or a new embed, update the privacy section too.
+// sessionStorage, PublikasiPage.astro for the in-browser search). If you add a form, a tracker
+// or a new embed, update Pasal 7 and Pasal 8 too.
 // Keep the Indonesian and English versions in step, and change `updated` on every edit.
 
 export interface Section { id: string; /** HTML allowed (for <em>). */ title: string; body: string }
@@ -13,6 +17,7 @@ export interface Terms {
   intro: string;
   updatedLabel: string;
   updated: string;
+  sectionLabel: string;
   summaryTitle: string;
   summary: string[];
   tocTitle: string;
@@ -23,16 +28,17 @@ export interface Terms {
 
 const id: Terms = {
   title: 'Syarat dan Ketentuan',
-  intro: 'Ketentuan ini mengatur penggunaan situs Lexin, isinya, dan produk yang lahir dari riset Lexin. Kebijakan privasi ada di bagian 7.',
+  intro: 'Syarat dan Ketentuan ini mengatur akses dan penggunaan Situs Lexin, Konten yang dimuat di dalamnya, serta Produk Turunan yang dihasilkan dari kegiatan riset Lexin. Kebijakan Privasi diatur dalam Pasal 7.',
   updatedLabel: 'Terakhir diperbarui',
   updated: '2 Desember 2026',
-  summaryTitle: 'Ringkasan',
+  sectionLabel: 'Pasal',
+  summaryTitle: 'Ikhtisar',
   summary: [
-    'Semua isi situs ini, dan semua keluaran Klaussa, FiskalLink, LexID, serta produk turunan Lexin lain, <strong>bukan nasihat hukum</strong>. Untuk masalah hukum konkret, hubungi advokat.',
-    'Isi situs ini dilindungi <strong>hak kekayaan intelektual</strong> Lexin dan Universitas Indonesia, kecuali materi milik pihak lain yang disebut di bagian 4.',
-    '<strong>Dilarang menduplikasi</strong> isi situs ini tanpa izin tertulis, termasuk menyalin, mencerminkan, mengambil data secara otomatis, atau memakainya untuk melatih model AI.',
-    'Situs ini tidak punya akun atau formulir. Kami memakai Google Analytics di domain resmi dan menerima data Anda hanya jika Anda mengirim email.',
-    'Ringkasan ini membantu membaca. Yang mengikat adalah isi lengkap di bawah.',
+    'Seluruh Konten Situs dan setiap keluaran Klaussa, FiskalLink, LexID, maupun Produk Turunan Lexin lainnya <strong>bukan merupakan nasihat hukum</strong> dan tidak menimbulkan hubungan antara advokat dan klien (Pasal 2 dan Pasal 3).',
+    'Seluruh Konten dilindungi <strong>hak kekayaan intelektual</strong> yang dipegang oleh Lexin dan Universitas Indonesia, kecuali materi milik pihak ketiga sebagaimana dimaksud dalam Pasal 4 ayat (3).',
+    'Pengguna <strong>dilarang menggandakan</strong> Konten dalam bentuk dan dengan cara apa pun tanpa persetujuan tertulis Lexin, termasuk mencerminkan Situs, mengambil Konten secara otomatis, dan menggunakan Konten untuk melatih model kecerdasan artifisial (Pasal 5).',
+    'Situs tidak menyediakan akun maupun formulir isian. Lexin memproses Data Pribadi sebatas yang diperlukan, sebagaimana diatur dalam Kebijakan Privasi (Pasal 7).',
+    'Ikhtisar ini disediakan semata-mata untuk memudahkan pembacaan dan tidak mengikat. Ketentuan yang mengikat adalah ketentuan dalam Pasal 1 sampai dengan Pasal 18.',
   ],
   tocTitle: 'Daftar isi',
   expandAll: 'Buka semua',
@@ -40,266 +46,319 @@ const id: Terms = {
   sections: [
     {
       id: 'tentang',
-      title: 'Tentang ketentuan ini',
+      title: 'Ketentuan Umum',
       body: `
-<p>Situs <a href='https://lexin.cs.ui.ac.id'>lexin.cs.ui.ac.id</a> (“Situs”) dikelola oleh Lexin, Pusat Informatika Hukum, Fakultas Ilmu Komputer Universitas Indonesia, Kampus UI Depok, Depok, Jawa Barat 16424. Lexin adalah unit di bawah Fakultas Ilmu Komputer Universitas Indonesia dan bukan badan hukum tersendiri. Dalam ketentuan ini, “Lexin” atau “kami” berarti Lexin bersama Universitas Indonesia sebagai institusi induknya.</p>
-<p>Dengan membuka atau memakai Situs, Anda menyatakan sudah membaca, memahami, dan menyetujui Syarat dan Ketentuan ini (“Ketentuan”). Jika Anda tidak setuju, berhentilah memakai Situs.</p>
-<p>Istilah yang dipakai dalam Ketentuan ini:</p>
-<ul>
-<li><strong>Konten</strong>: semua materi di Situs, termasuk teks, artikel Wawasan, profil anggota, daftar publikasi, deskripsi riset dan produk, foto, video, grafik, ikon, logo, desain visual, susunan halaman, dan kode sumber Situs.</li>
-<li><strong>Produk Turunan</strong>: produk, prototipe, demo, model, <em>dataset</em>, perangkat lunak, kajian, <em>policy brief</em>, materi pelatihan, dan presentasi yang lahir dari riset Lexin, termasuk Klaussa, FiskalLink, dan LexID.</li>
-<li><strong>Pengguna</strong> atau <strong>Anda</strong>: setiap orang atau lembaga yang membuka atau memakai Situs.</li>
-</ul>
-<p>Ketentuan ini tunduk pada hukum Republik Indonesia, termasuk Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta (“UU Hak Cipta”), Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (“UU PDP”), dan Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik beserta perubahannya (“UU ITE”).</p>`,
+<ol class='ayat'>
+<li>Situs web <a href='https://lexin.cs.ui.ac.id'>lexin.cs.ui.ac.id</a>, yang selanjutnya disebut “Situs”, dikelola oleh Lexin, Pusat Informatika Hukum, Fakultas Ilmu Komputer, Universitas Indonesia, yang berkedudukan di Kampus UI Depok, Depok, Jawa Barat 16424.</li>
+<li>Lexin merupakan unit di lingkungan Fakultas Ilmu Komputer Universitas Indonesia dan bukan merupakan badan hukum tersendiri. Dalam Syarat dan Ketentuan ini, istilah “Lexin” atau “Kami” mencakup Lexin beserta Universitas Indonesia selaku institusi induknya.</li>
+<li>Dalam Syarat dan Ketentuan ini, yang dimaksud dengan:
+<ol type='a'>
+<li>“Syarat dan Ketentuan” adalah keseluruhan ketentuan yang dimuat dalam halaman ini, termasuk Kebijakan Privasi sebagaimana diatur dalam Pasal 7, beserta segala perubahannya;</li>
+<li>“Konten” adalah segala materi yang dimuat, ditampilkan, atau disediakan melalui Situs, termasuk namun tidak terbatas pada teks, artikel Wawasan, profil anggota, daftar publikasi, uraian riset dan produk, foto, video, grafik, ikon, logo, desain visual, susunan halaman, serta kode sumber Situs;</li>
+<li>“Produk Turunan” adalah setiap produk, prototipe, demo, model, <em>dataset</em>, perangkat lunak, kajian, <em>policy brief</em>, materi pelatihan, dan bahan presentasi yang dihasilkan dari atau dikembangkan berdasarkan kegiatan riset Lexin, termasuk namun tidak terbatas pada Klaussa, FiskalLink, dan LexID;</li>
+<li>“Pengguna” adalah setiap orang perseorangan, badan hukum, instansi, atau pihak lain yang mengakses dan/atau menggunakan Situs; dan</li>
+<li>“Data Pribadi” dan “Subjek Data Pribadi” memiliki pengertian sebagaimana dimaksud dalam UU PDP.</li>
+</ol></li>
+<li>Dengan mengakses dan/atau menggunakan Situs, Pengguna dianggap telah membaca, memahami, dan menyetujui untuk tunduk serta terikat pada Syarat dan Ketentuan ini. Pengguna yang tidak menyetujui Syarat dan Ketentuan ini wajib segera menghentikan akses dan penggunaan Situs.</li>
+<li>Syarat dan Ketentuan ini disusun dengan mengacu pada peraturan perundang-undangan Republik Indonesia, antara lain Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta (“UU Hak Cipta”), Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (“UU PDP”), serta Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik sebagaimana telah beberapa kali diubah, terakhir dengan Undang-Undang Nomor 1 Tahun 2024 (“UU ITE”).</li>
+</ol>`,
     },
     {
       id: 'bukan-nasihat-hukum',
-      title: 'Bukan nasihat hukum',
+      title: 'Penafian Nasihat Hukum',
       body: `
-<p>Semua Konten disediakan sebagai informasi umum untuk keperluan pendidikan dan riset. Konten <strong>bukan</strong> nasihat hukum, pendapat hukum (<em>legal opinion</em>), atau jasa hukum sebagaimana dimaksud Undang-Undang Nomor 18 Tahun 2003 tentang Advokat.</p>
-<p>Ketentuan berikut berlaku tanpa kecuali:</p>
-<ol>
-<li>Membuka Situs, membaca Konten, mengirim email kepada kami, atau memakai Produk Turunan <strong>tidak menimbulkan hubungan advokat dan klien</strong> antara Anda dan Lexin, Universitas Indonesia, atau anggota Lexin.</li>
-<li>Hukum terus berubah. Konten dapat tidak lengkap, sudah tidak berlaku, atau keliru. Setiap artikel menggambarkan keadaan pada tanggal terbitnya, dan kami tidak wajib memperbaruinya.</li>
-<li>Pandangan anggota Lexin dalam artikel, publikasi, presentasi, wawancara, atau acara adalah pandangan akademik pribadi. Pandangan itu bukan sikap resmi Universitas Indonesia atau Fakultas Ilmu Komputer.</li>
-<li>Jangan mengambil, menunda, atau membatalkan tindakan hukum hanya berdasarkan Konten. Untuk masalah hukum konkret, konsultasikan advokat atau profesional hukum yang berwenang.</li>
-<li>Kutipan peraturan, putusan, atau dokumen resmi di Situs bisa berbeda dari naskah resminya. Yang berlaku adalah naskah resmi yang diterbitkan instansi berwenang, misalnya Lembaran Negara, Berita Negara, JDIH, atau direktori putusan Mahkamah Agung.</li>
+<ol class='ayat'>
+<li>Seluruh Konten disediakan semata-mata sebagai informasi umum untuk kepentingan pendidikan dan penelitian. Dalam keadaan apa pun, Konten tidak dapat ditafsirkan sebagai nasihat hukum, pendapat hukum (<em>legal opinion</em>), maupun jasa hukum sebagaimana dimaksud dalam Undang-Undang Nomor 18 Tahun 2003 tentang Advokat.</li>
+<li>Akses terhadap Situs, pembacaan Konten, pengiriman surat elektronik kepada Lexin, maupun penggunaan Produk Turunan <strong>tidak menimbulkan hubungan antara advokat dan klien</strong> antara Pengguna dengan Lexin, Universitas Indonesia, atau anggota Lexin mana pun.</li>
+<li>Mengingat sifat hukum yang senantiasa berkembang, Konten dapat tidak lengkap, tidak mutakhir, atau mengandung kekeliruan. Setiap artikel mencerminkan keadaan hukum pada tanggal penerbitannya, dan Lexin tidak berkewajiban untuk memperbaruinya.</li>
+<li>Pandangan yang dikemukakan oleh anggota Lexin dalam artikel, publikasi, presentasi, wawancara, atau kegiatan merupakan pandangan akademik pribadi yang bersangkutan dan tidak mencerminkan sikap resmi Universitas Indonesia maupun Fakultas Ilmu Komputer.</li>
+<li>Setiap tindakan hukum yang diambil, ditunda, atau diurungkan oleh Pengguna semata-mata berdasarkan Konten sepenuhnya menjadi risiko dan tanggung jawab Pengguna. Untuk permasalahan hukum yang bersifat konkret, Pengguna wajib berkonsultasi dengan advokat atau profesional hukum yang berwenang.</li>
+<li>Dalam hal terdapat perbedaan antara kutipan peraturan perundang-undangan, putusan pengadilan, atau dokumen resmi dalam Konten dengan naskah resminya, yang berlaku adalah naskah resmi yang diterbitkan oleh instansi yang berwenang, antara lain Lembaran Negara Republik Indonesia, Berita Negara Republik Indonesia, Jaringan Dokumentasi dan Informasi Hukum (JDIH), atau Direktori Putusan Mahkamah Agung Republik Indonesia.</li>
 </ol>`,
     },
     {
       id: 'produk-turunan',
-      title: 'Produk turunan dan keluaran AI',
+      title: 'Produk Turunan dan Keluaran Kecerdasan Artifisial',
       body: `
-<p>Penegasan di bagian 2 berlaku juga untuk semua Produk Turunan. Keluaran Klaussa, FiskalLink, LexID, model, prototipe, dan demo Lexin <strong>bukan nasihat hukum</strong>, dalam bentuk apa pun. Ini mencakup jawaban, ringkasan, analisis regulasi, telaah dokumen, klasifikasi atau prediksi putusan, atribusi anggaran, dan rekomendasi.</p>
-<p>Banyak Produk Turunan memakai kecerdasan artifisial (AI). Keluaran AI dapat keliru. Contohnya: salah mengutip pasal, merujuk peraturan yang sudah dicabut, melewatkan pengecualian, atau menyimpulkan hal yang tidak ada di sumbernya. Karena itu:</p>
-<ul>
-<li>periksa setiap keluaran terhadap sumber hukum primer sebelum Anda memakainya;</li>
-<li>keputusan dan akibatnya tetap menjadi tanggung jawab Anda;</li>
-<li>jangan memakai keluaran sebagai satu-satunya dasar keputusan yang berdampak hukum, keuangan, atau pada hak orang lain.</li>
-</ul>
-<p>Klaussa, FiskalLink, dan Produk Turunan lain yang dioperasikan sebagai layanan tersendiri memiliki syarat penggunaan dan kebijakan privasi masing-masing. Untuk penggunaan produk tersebut, syarat produk itulah yang berlaku. Ketentuan ini tetap berlaku untuk informasi tentang produk tersebut yang ada di Situs.</p>
-<p>Kajian, rekomendasi kebijakan, atau pendampingan yang Lexin berikan kepada instansi berdasarkan perjanjian tertulis tunduk pada perjanjian itu. Kajian tersebut adalah kajian akademik. Kajian itu tidak termasuk nasihat hukum dari advokat.</p>`,
+<ol class='ayat'>
+<li>Ketentuan sebagaimana dimaksud dalam Pasal 2 berlaku pula secara <em>mutatis mutandis</em> terhadap seluruh Produk Turunan. Keluaran Klaussa, FiskalLink, LexID, serta model, prototipe, dan demo Lexin, dalam bentuk apa pun, termasuk namun tidak terbatas pada jawaban, ringkasan, analisis regulasi, telaah dokumen, klasifikasi atau prediksi putusan, atribusi anggaran, dan rekomendasi, <strong>bukan merupakan nasihat hukum</strong>.</li>
+<li>Pengguna mengakui dan menyadari bahwa Produk Turunan yang memanfaatkan kecerdasan artifisial (<em>artificial intelligence</em>) dapat menghasilkan keluaran yang keliru, antara lain kesalahan pengutipan pasal, rujukan terhadap peraturan yang telah dicabut atau dinyatakan tidak berlaku, pengabaian terhadap ketentuan pengecualian, atau penarikan kesimpulan yang tidak didukung oleh sumbernya.</li>
+<li>Sehubungan dengan ketentuan sebagaimana dimaksud pada ayat (2), Pengguna wajib:
+<ol type='a'>
+<li>memverifikasi setiap keluaran terhadap sumber hukum primer sebelum menggunakannya;</li>
+<li>menanggung sendiri segala keputusan yang diambil berdasarkan keluaran tersebut beserta seluruh akibat hukumnya; dan</li>
+<li>tidak menjadikan keluaran tersebut sebagai satu-satunya dasar bagi keputusan yang menimbulkan akibat hukum, akibat keuangan, atau yang memengaruhi hak pihak lain.</li>
+</ol></li>
+<li>Klaussa, FiskalLink, dan Produk Turunan lain yang diselenggarakan sebagai layanan tersendiri tunduk pada syarat penggunaan dan kebijakan privasinya masing-masing. Dalam hal terdapat pertentangan, syarat penggunaan produk yang bersangkutan berlaku terhadap penggunaan produk tersebut, sedangkan Syarat dan Ketentuan ini tetap berlaku terhadap informasi mengenai produk tersebut yang dimuat dalam Situs.</li>
+<li>Kajian, rekomendasi kebijakan, atau pendampingan yang diberikan Lexin kepada suatu instansi berdasarkan perjanjian tertulis tunduk pada perjanjian tersebut. Kajian demikian merupakan karya akademik dan tidak dapat dipersamakan dengan nasihat hukum yang diberikan oleh advokat.</li>
+</ol>`,
     },
     {
       id: 'kekayaan-intelektual',
-      title: 'Hak kekayaan intelektual',
+      title: 'Hak Kekayaan Intelektual',
       body: `
-<p>Seluruh Konten dilindungi hak kekayaan intelektual, antara lain berdasarkan UU Hak Cipta dan Undang-Undang Nomor 20 Tahun 2016 tentang Merek dan Indikasi Geografis. Kecuali disebutkan lain, hak tersebut dipegang oleh Lexin dan Universitas Indonesia, bersama para anggota Lexin yang menciptakan Konten itu.</p>
-<p>Hak tersebut mencakup:</p>
-<ul>
-<li>teks, artikel, deskripsi riset, dan terjemahannya;</li>
-<li>pemilihan, susunan, dan anotasi materi, termasuk kompilasi data dan rangkuman peraturan atau putusan;</li>
-<li>desain visual, tata letak, grafik, ilustrasi, foto, dan video karya tim Lexin;</li>
-<li>kode sumber Situs, kecuali bagian yang dirilis dengan lisensi terbuka;</li>
-<li>nama “Lexin”, logo Lexin, simbol simpul Lexin, dan identitas visual Lexin lainnya.</li>
-</ul>
-<p>Materi berikut <strong>bukan</strong> milik Lexin dan tetap menjadi hak pemiliknya masing-masing:</p>
-<ul>
-<li>nama, logo, dan lambang Universitas Indonesia, yang dipakai sesuai ketentuan Universitas Indonesia;</li>
-<li>nama dan logo mitra, pemberi dana, dan lembaga yang ditampilkan di Situs, misalnya kementerian, lembaga pemerintah, perusahaan, dan program inkubasi. Logo tersebut ditampilkan untuk menyebut kerja sama atau pengakuan. Penampilan itu tidak berarti pemilik logo mendukung isi Situs;</li>
-<li>nama dan logo Klaussa dan FiskalLink, yang dimiliki oleh pengelola produk masing-masing;</li>
-<li>publikasi ilmiah yang terdaftar di Situs. Hak ciptanya dapat dipegang penulis, penerbit, atau penyelenggara konferensi;</li>
-<li>video dan materi yang dimuat dari layanan pihak ketiga, misalnya YouTube.</li>
-</ul>
-<p>Teks peraturan perundang-undangan dan putusan pengadilan tidak dilindungi hak cipta (Pasal 42 UU Hak Cipta). Pemilihan, susunan, anotasi, dan analisis Lexin atas teks tersebut tetap dilindungi.</p>
-<p>Ketentuan ini tidak memberi Anda lisensi atau hak apa pun atas Konten, selain hak terbatas untuk membuka dan membaca Konten untuk keperluan pribadi yang tidak komersial, serta penggunaan yang diizinkan di bagian 6.</p>`,
+<ol class='ayat'>
+<li>Seluruh Konten dilindungi oleh hak kekayaan intelektual berdasarkan peraturan perundang-undangan, antara lain UU Hak Cipta dan Undang-Undang Nomor 20 Tahun 2016 tentang Merek dan Indikasi Geografis. Kecuali dinyatakan lain secara tegas, hak tersebut dipegang oleh Lexin dan Universitas Indonesia bersama para anggota Lexin selaku pencipta Konten yang bersangkutan.</li>
+<li>Hak sebagaimana dimaksud pada ayat (1) meliputi:
+<ol type='a'>
+<li>teks, artikel, dan uraian riset, beserta terjemahannya;</li>
+<li>pemilihan, penyusunan, dan anotasi materi, termasuk kompilasi data serta ringkasan peraturan perundang-undangan atau putusan pengadilan;</li>
+<li>desain visual, tata letak, grafik, ilustrasi, foto, dan video yang dibuat oleh tim Lexin;</li>
+<li>kode sumber Situs, kecuali bagian yang dirilis berdasarkan lisensi terbuka; dan</li>
+<li>nama “Lexin”, logo Lexin, simbol simpul Lexin, serta identitas visual Lexin lainnya.</li>
+</ol></li>
+<li>Materi sebagai berikut bukan merupakan milik Lexin dan tetap menjadi hak pemiliknya masing-masing:
+<ol type='a'>
+<li>nama, logo, dan lambang Universitas Indonesia, yang penggunaannya tunduk pada ketentuan Universitas Indonesia;</li>
+<li>nama dan logo mitra, pemberi dana, serta lembaga yang ditampilkan dalam Situs, antara lain kementerian, lembaga pemerintah, perusahaan, dan program inkubasi. Nama dan logo tersebut ditampilkan semata-mata untuk menunjukkan adanya kerja sama atau pengakuan, dan tidak dapat ditafsirkan sebagai dukungan pemiliknya terhadap Konten;</li>
+<li>nama dan logo Klaussa serta FiskalLink, yang dimiliki oleh pengelola produk masing-masing;</li>
+<li>publikasi ilmiah yang tercantum dalam Situs, yang hak ciptanya dapat dipegang oleh penulis, penerbit, atau penyelenggara konferensi; dan</li>
+<li>video dan materi lain yang dimuat dari layanan pihak ketiga, termasuk YouTube.</li>
+</ol></li>
+<li>Sesuai dengan Pasal 42 UU Hak Cipta, tidak ada hak cipta atas peraturan perundang-undangan dan putusan pengadilan. Namun demikian, pemilihan, penyusunan, anotasi, dan analisis yang dilakukan Lexin terhadap materi tersebut tetap dilindungi.</li>
+<li>Syarat dan Ketentuan ini tidak memberikan lisensi atau hak apa pun kepada Pengguna atas Konten, selain hak yang bersifat terbatas, noneksklusif, dan tidak dapat dialihkan untuk mengakses dan membaca Konten guna keperluan pribadi yang bersifat nonkomersial, serta penggunaan yang diperkenankan sebagaimana diatur dalam Pasal 6.</li>
+</ol>`,
     },
     {
       id: 'larangan',
-      title: 'Larangan menduplikasi dan penggunaan terlarang',
+      title: 'Larangan Penggandaan dan Penggunaan yang Dilarang',
       body: `
-<p>Tanpa izin tertulis dari Lexin, Anda <strong>dilarang</strong>:</p>
-<ol>
-<li>menyalin, memperbanyak, menerbitkan ulang, mengunggah ulang, mendistribusikan, menjual, menyewakan, atau melisensikan sebagian atau seluruh Konten, dalam media atau format apa pun;</li>
-<li>mencerminkan (<em>mirroring</em>) Situs, atau menampilkan Situs di dalam bingkai (<em>framing</em>) situs atau aplikasi lain;</li>
-<li>membuat situs, produk, publikasi, atau materi yang meniru tampilan, susunan, atau isi Situs, atau yang dapat membuat orang mengira materi itu berasal dari Lexin;</li>
-<li>mengambil Konten secara otomatis atau dalam jumlah besar, misalnya dengan <em>scraping</em>, <em>crawling</em>, <em>bot</em>, atau skrip. Mesin pencari boleh mengindeks halaman Situs agar muncul di hasil pencarian;</li>
-<li>memakai Konten untuk melatih, menyetel (<em>fine-tuning</em>), atau mengevaluasi model AI atau <em>machine learning</em>, atau untuk membangun <em>dataset</em>, basis pengetahuan, atau indeks <em>retrieval</em>;</li>
-<li>memakai nama, logo, atau identitas visual Lexin atau Universitas Indonesia dengan cara yang menyiratkan kerja sama, dukungan, atau afiliasi yang tidak ada;</li>
-<li>menghapus, menyembunyikan, atau mengubah pemberitahuan hak cipta, atribusi, kredit foto, atau keterangan sumber;</li>
-<li>mengganggu keamanan atau kinerja Situs, termasuk mencoba masuk ke sistem tanpa hak, menyebarkan perangkat lunak berbahaya, membebani <em>server</em> secara berlebihan, atau melakukan uji penetrasi tanpa izin;</li>
-<li>memakai Situs atau Konten untuk perbuatan yang melanggar hukum, menyesatkan, atau merugikan orang lain.</li>
-</ol>
-<p>Pelanggaran atas larangan ini dapat ditindak dengan upaya hukum perdata maupun pidana sesuai UU Hak Cipta, UU ITE, dan peraturan lain yang berlaku. Kami juga dapat memblokir akses dari pihak yang melanggar.</p>`,
+<ol class='ayat'>
+<li>Kecuali dengan persetujuan tertulis terlebih dahulu dari Lexin, Pengguna <strong>dilarang</strong>:
+<ol type='a'>
+<li>menyalin, menggandakan, mengumumkan, menerbitkan ulang, mengunggah ulang, mendistribusikan, menjual, menyewakan, atau melisensikan Konten, baik sebagian maupun seluruhnya, dalam bentuk, media, dan dengan cara apa pun;</li>
+<li>mencerminkan (<em>mirroring</em>) Situs atau menampilkan Situs di dalam bingkai (<em>framing</em>) situs web atau aplikasi lain;</li>
+<li>membuat situs web, produk, publikasi, atau materi yang meniru tampilan, susunan, atau isi Situs, atau yang dapat menimbulkan kesan bahwa materi tersebut berasal dari atau disetujui oleh Lexin;</li>
+<li>mengambil Konten secara otomatis atau dalam jumlah besar dengan sarana apa pun, termasuk <em>scraping</em>, <em>crawling</em>, <em>bot</em>, atau skrip, kecuali pengindeksan oleh mesin pencari untuk keperluan penampilan halaman Situs dalam hasil pencarian;</li>
+<li>menggunakan Konten untuk melatih, menyetel (<em>fine-tuning</em>), atau mengevaluasi model kecerdasan artifisial atau <em>machine learning</em>, maupun untuk membangun <em>dataset</em>, basis pengetahuan, atau indeks <em>retrieval</em>;</li>
+<li>menggunakan nama, logo, atau identitas visual Lexin maupun Universitas Indonesia dengan cara yang menyiratkan adanya kerja sama, dukungan, atau afiliasi yang tidak pernah ada;</li>
+<li>menghapus, menyamarkan, atau mengubah pemberitahuan hak cipta, atribusi, keterangan kredit foto, atau keterangan sumber;</li>
+<li>mengganggu keamanan, keutuhan, atau kinerja Situs, termasuk melakukan akses tanpa hak, menyebarkan perangkat lunak berbahaya, membebani <em>server</em> secara berlebihan, atau melakukan uji penetrasi tanpa izin; dan/atau</li>
+<li>menggunakan Situs atau Konten untuk perbuatan yang melanggar hukum, menyesatkan, atau merugikan pihak lain.</li>
+</ol></li>
+<li>Setiap pelanggaran terhadap ketentuan sebagaimana dimaksud pada ayat (1) dapat dikenai upaya hukum, baik secara perdata maupun pidana, berdasarkan UU Hak Cipta, UU ITE, dan peraturan perundang-undangan lain yang berlaku.</li>
+<li>Tanpa mengurangi ketentuan sebagaimana dimaksud pada ayat (2), Lexin berhak membatasi, menangguhkan, atau memblokir akses pihak yang melakukan pelanggaran terhadap Situs, tanpa pemberitahuan terlebih dahulu.</li>
+</ol>`,
     },
     {
       id: 'penggunaan-diizinkan',
-      title: 'Penggunaan yang diizinkan',
+      title: 'Penggunaan yang Diperkenankan',
       body: `
-<p>Larangan di bagian 5 tidak menghapus hak yang diberikan undang-undang. Anda boleh:</p>
-<ul>
-<li><strong>mengutip sebagian kecil</strong> Konten untuk pendidikan, penelitian, penulisan karya ilmiah, laporan, kritik, atau tinjauan, dengan menyebut sumber secara lengkap dan tanpa merugikan kepentingan yang wajar dari Lexin (Pasal 44 ayat (1) UU Hak Cipta). Sebutkan judul, “Lexin, Universitas Indonesia”, alamat URL halaman, dan tanggal akses;</li>
-<li><strong>membagikan tautan</strong> ke halaman Situs, termasuk di media sosial, selama tautan itu tidak menyiratkan dukungan dari Lexin;</li>
-<li><strong>memakai data dan kode terbuka</strong> yang Lexin rilis, misalnya <em>dataset</em> LexID dan repositori di <a href='https://github.com/lab-lexin'>github.com/lab-lexin</a>, sesuai lisensi yang tercantum di masing-masing repositori. Untuk materi tersebut, bagian 5 tidak berlaku dan lisensinya yang menentukan;</li>
-<li><strong>mencetak atau menyimpan</strong> satu salinan halaman untuk keperluan pribadi yang tidak komersial.</li>
-</ul>
-<p>Untuk penggunaan lain, misalnya menerbitkan ulang artikel, memakai foto, atau memakai Konten dalam bahan ajar atau produk, kirim permintaan izin ke <a href='mailto:{email}'>{email}</a>. Sebutkan materi yang ingin dipakai, tujuan, dan medianya. Izin hanya sah jika diberikan secara tertulis.</p>`,
+<ol class='ayat'>
+<li>Ketentuan sebagaimana dimaksud dalam Pasal 5 tidak mengurangi pembatasan hak cipta yang ditentukan oleh undang-undang. Sepanjang memenuhi ketentuan peraturan perundang-undangan, Pengguna diperkenankan untuk:
+<ol type='a'>
+<li>mengutip sebagian Konten untuk keperluan pendidikan, penelitian, penulisan karya ilmiah, penyusunan laporan, penulisan kritik, atau tinjauan suatu masalah, dengan menyebutkan atau mencantumkan sumbernya secara lengkap dan tanpa merugikan kepentingan yang wajar dari Lexin, sebagaimana dimaksud dalam Pasal 44 ayat (1) UU Hak Cipta. Sumber dicantumkan sekurang-kurangnya dengan memuat judul, “Lexin, Universitas Indonesia”, alamat URL halaman, dan tanggal akses;</li>
+<li>membagikan tautan ke halaman Situs, termasuk melalui media sosial, sepanjang tautan tersebut tidak menyiratkan adanya dukungan dari Lexin;</li>
+<li>menggunakan data dan kode yang dirilis Lexin secara terbuka, antara lain <em>dataset</em> LexID dan repositori pada <a href='https://github.com/lab-lexin'>github.com/lab-lexin</a>, berdasarkan lisensi yang tercantum pada masing-masing repositori. Terhadap materi tersebut, ketentuan Pasal 5 tidak berlaku dan lisensi yang bersangkutan yang menentukan; dan</li>
+<li>mencetak atau menyimpan satu salinan halaman Situs untuk keperluan pribadi yang bersifat nonkomersial.</li>
+</ol></li>
+<li>Penggunaan di luar ketentuan sebagaimana dimaksud pada ayat (1), termasuk penerbitan ulang artikel, penggunaan foto, atau pemanfaatan Konten dalam bahan ajar maupun produk, wajib didahului dengan permohonan izin tertulis yang disampaikan ke <a href='mailto:{email}'>{email}</a> dengan menyebutkan materi yang akan digunakan, tujuan, dan media penggunaannya.</li>
+<li>Izin sebagaimana dimaksud pada ayat (2) hanya sah apabila diberikan secara tertulis oleh Lexin.</li>
+</ol>`,
     },
     {
       id: 'privasi',
-      title: 'Kebijakan privasi',
+      title: 'Kebijakan Privasi',
       body: `
-<p>Bagian ini menjelaskan data pribadi apa yang diproses saat Anda memakai Situs, untuk apa, dan apa hak Anda berdasarkan UU PDP. Prinsip kami: kumpulkan sesedikit mungkin.</p>
-<h3>7.1 Yang tidak kami lakukan</h3>
-<p>Situs tidak punya akun, pendaftaran, formulir, kolom komentar, atau pembayaran. Kami tidak menjual data pribadi, tidak memasang iklan, dan tidak memakai data Anda untuk profil iklan.</p>
-<h3>7.2 Data yang diproses</h3>
-<ul>
-<li><strong>Statistik kunjungan (Google Analytics 4).</strong> Hanya aktif di domain lexin.cs.ui.ac.id. Data yang tercatat: halaman yang dibuka, waktu kunjungan, perkiraan lokasi (negara dan kota), jenis perangkat, peramban (<em>browser</em>), sistem operasi, situs asal kunjungan (<em>referrer</em>), dan pengenal acak yang disimpan dalam <em>cookie</em>. Menurut Google, Google Analytics 4 tidak mencatat atau menyimpan alamat IP. Kami memakai data ini dalam bentuk agregat untuk mengetahui halaman mana yang dibaca dan memperbaiki isi Situs. Kami tidak menggabungkannya dengan data yang dapat mengidentifikasi Anda.</li>
-<li><strong>Log <em>server</em>.</strong> Situs di-<em>host</em> oleh Fakultas Ilmu Komputer Universitas Indonesia. <em>Server</em> web dapat mencatat alamat IP, waktu akses, halaman yang diminta, dan <em>user agent</em> peramban. Log ini dipakai untuk keamanan dan pemecahan masalah teknis.</li>
-<li><strong>Huruf (Google Fonts).</strong> Saat halaman dibuka, peramban Anda memuat huruf dari <em>server</em> Google. Google menerima alamat IP dan <em>user agent</em> peramban Anda.</li>
-<li><strong>Video YouTube.</strong> Di halaman <a href='{url:produk/}'>Produk</a>, video Klaussa dimuat dari youtube-nocookie.com hanya setelah Anda menekan tombol putar. Setelah itu, YouTube (Google) dapat memproses data Anda sesuai kebijakannya. Video lain di Situs disimpan di <em>server</em> Situs sendiri.</li>
-<li><strong>Email.</strong> Jika Anda mengirim email ke alamat kontak Lexin, kami menerima alamat email, nama, isi pesan, dan lampiran Anda. Data ini dipakai untuk membalas dan menindaklanjuti pesan Anda. Email dikelola di layanan email Universitas Indonesia.</li>
-<li><strong>Data anggota dan peserta.</strong> Profil anggota (nama, foto, jabatan, pendidikan, publikasi) ditampilkan dengan persetujuan anggota yang bersangkutan. Foto kegiatan di Wawasan dapat memperlihatkan peserta acara.</li>
-</ul>
-<h3>7.3 Dasar pemrosesan</h3>
-<p>Sesuai Pasal 20 ayat (2) UU PDP, kami memproses data atas dasar:</p>
-<ul>
-<li><strong>kepentingan yang sah</strong> (huruf f) untuk statistik kunjungan, log <em>server</em>, pemuatan huruf, dan membalas email yang Anda kirim. Kepentingan itu adalah menjaga Situs tetap aman dan berguna serta menanggapi pesan Anda;</li>
-<li><strong>persetujuan</strong> (huruf a) untuk memuat video YouTube setelah Anda menekan tombol putar, serta untuk profil anggota dan foto yang dipublikasikan.</li>
-</ul>
-<h3>7.4 Pihak yang menerima data</h3>
-<ul>
-<li>Google LLC dan afiliasinya, untuk Google Analytics, Google Fonts, dan YouTube. Google dapat memproses data di luar wilayah Indonesia, termasuk di Amerika Serikat. Pemrosesan oleh Google tunduk pada <a href='https://policies.google.com/privacy'>Kebijakan Privasi Google</a>.</li>
-<li>Fakultas Ilmu Komputer dan Universitas Indonesia, sebagai pengelola <em>hosting</em> dan email.</li>
-<li>Instansi penegak hukum atau pihak lain, hanya jika diwajibkan peraturan perundang-undangan atau perintah pengadilan.</li>
-</ul>
-<h3>7.5 Lama penyimpanan</h3>
-<p>Data statistik disimpan sesuai batas retensi yang diatur di Google Analytics, lalu dihapus otomatis. Log <em>server</em> disimpan sesuai kebijakan Fakultas Ilmu Komputer. Email disimpan selama diperlukan untuk menindaklanjuti pesan Anda dan sesuai kebijakan arsip Universitas Indonesia.</p>
+<h3>7.1 Ruang Lingkup dan Prinsip</h3>
+<ol class='ayat'>
+<li>Pasal ini mengatur jenis Data Pribadi yang diproses dalam rangka penggunaan Situs, tujuan pemrosesannya, serta hak Pengguna selaku Subjek Data Pribadi berdasarkan UU PDP.</li>
+<li>Lexin menerapkan prinsip pembatasan pemrosesan, yaitu hanya memproses Data Pribadi sebatas yang diperlukan untuk tujuan yang ditetapkan.</li>
+<li>Situs tidak menyediakan fitur akun, pendaftaran, formulir isian, kolom komentar, maupun pembayaran. Lexin tidak memperjualbelikan Data Pribadi, tidak menayangkan iklan, dan tidak menggunakan Data Pribadi Pengguna untuk pembentukan profil periklanan.</li>
+</ol>
+<h3>7.2 Data Pribadi yang Diproses</h3>
+<p>Data Pribadi yang diproses melalui Situs meliputi:</p>
+<ol type='a'>
+<li><strong>Statistik kunjungan.</strong> Situs menggunakan Google Analytics 4 yang hanya diaktifkan pada domain lexin.cs.ui.ac.id. Data yang dicatat meliputi halaman yang diakses, waktu kunjungan, perkiraan lokasi pada tingkat negara dan kota, jenis perangkat, peramban (<em>browser</em>), sistem operasi, situs asal kunjungan (<em>referrer</em>), serta pengenal acak yang disimpan dalam <em>cookie</em>. Berdasarkan keterangan Google, Google Analytics 4 tidak mencatat maupun menyimpan alamat IP. Data tersebut digunakan dalam bentuk agregat untuk mengetahui halaman yang dibaca dan untuk meningkatkan mutu Situs, serta tidak digabungkan dengan data yang dapat mengidentifikasi Pengguna.</li>
+<li><strong>Catatan <em>server</em>.</strong> Situs diselenggarakan (<em>hosting</em>) oleh Fakultas Ilmu Komputer Universitas Indonesia. <em>Server</em> web dapat mencatat alamat IP, waktu akses, halaman yang diminta, dan <em>user agent</em> peramban, yang digunakan untuk keperluan keamanan dan penanganan gangguan teknis.</li>
+<li><strong>Pemuatan huruf.</strong> Pada saat halaman dibuka, peramban Pengguna memuat berkas huruf dari <em>server</em> Google Fonts, sehingga Google menerima alamat IP dan <em>user agent</em> peramban Pengguna.</li>
+<li><strong>Video YouTube.</strong> Pada halaman <a href='{url:produk/}'>Produk</a>, video Klaussa dimuat dari youtube-nocookie.com hanya setelah Pengguna menekan tombol putar. Sejak saat itu, YouTube (Google) dapat memproses Data Pribadi Pengguna berdasarkan kebijakannya sendiri. Video lain pada Situs disimpan pada <em>server</em> Situs.</li>
+<li><strong>Surat elektronik.</strong> Dalam hal Pengguna mengirimkan surat elektronik ke alamat kontak Lexin, Lexin menerima alamat surat elektronik, nama, isi pesan, dan lampiran Pengguna, yang digunakan untuk menanggapi dan menindaklanjuti pesan tersebut. Surat elektronik dikelola melalui layanan surat elektronik Universitas Indonesia.</li>
+<li><strong>Data anggota dan peserta kegiatan.</strong> Profil anggota, yang memuat nama, foto, jabatan, riwayat pendidikan, dan publikasi, ditampilkan berdasarkan persetujuan anggota yang bersangkutan. Foto kegiatan pada rubrik Wawasan dapat memperlihatkan peserta kegiatan.</li>
+</ol>
+<p>Kata kunci yang dimasukkan pada kotak pencarian halaman Publikasi diproses di dalam peramban Pengguna dan tidak dikirimkan kepada Lexin.</p>
+<h3>7.3 Dasar Pemrosesan</h3>
+<p>Sesuai dengan Pasal 20 ayat (2) UU PDP, Lexin memproses Data Pribadi berdasarkan:</p>
+<ol type='a'>
+<li>pemenuhan kepentingan yang sah sebagaimana dimaksud dalam huruf f, untuk statistik kunjungan, catatan <em>server</em>, pemuatan huruf, dan penanggapan surat elektronik, dengan tujuan menjaga keamanan dan kebermanfaatan Situs serta menanggapi pesan Pengguna; dan</li>
+<li>persetujuan yang sah secara eksplisit sebagaimana dimaksud dalam huruf a, untuk pemuatan video YouTube setelah Pengguna menekan tombol putar, serta untuk publikasi profil anggota dan foto.</li>
+</ol>
+<h3>7.4 Pengungkapan kepada Pihak Lain</h3>
+<p>Data Pribadi dapat diakses atau diterima oleh:</p>
+<ol type='a'>
+<li>Google LLC beserta afiliasinya, selaku penyedia Google Analytics, Google Fonts, dan YouTube, yang dapat memproses Data Pribadi di luar wilayah hukum Negara Republik Indonesia, termasuk di Amerika Serikat, dan yang pemrosesannya tunduk pada <a href='https://policies.google.com/privacy'>Kebijakan Privasi Google</a>;</li>
+<li>Fakultas Ilmu Komputer dan Universitas Indonesia, selaku penyelenggara <em>hosting</em> dan layanan surat elektronik; dan</li>
+<li>aparat penegak hukum atau pihak lain, semata-mata apabila diwajibkan oleh peraturan perundang-undangan atau berdasarkan perintah pengadilan.</li>
+</ol>
+<h3>7.5 Jangka Waktu Penyimpanan</h3>
+<p>Data statistik kunjungan disimpan selama jangka waktu retensi yang ditetapkan dalam pengaturan Google Analytics, dan selanjutnya dihapus secara otomatis. Catatan <em>server</em> disimpan sesuai dengan kebijakan Fakultas Ilmu Komputer. Surat elektronik disimpan selama diperlukan untuk menindaklanjuti pesan Pengguna dan sesuai dengan kebijakan kearsipan Universitas Indonesia.</p>
 <h3>7.6 Keamanan</h3>
-<p>Kami membatasi data yang dikumpulkan dan membatasi akses ke data tersebut. Tidak ada sistem yang sepenuhnya aman. Jika terjadi kegagalan pelindungan data pribadi, kami akan memberi tahu sesuai Pasal 46 UU PDP.</p>
-<h3>7.7 Hak Anda</h3>
-<p>Berdasarkan Pasal 5 sampai Pasal 13 UU PDP, Anda berhak:</p>
-<ul>
-<li>mendapat informasi tentang pemrosesan data pribadi Anda;</li>
-<li>mengakses dan mendapat salinan data pribadi Anda;</li>
-<li>melengkapi, memperbarui, dan memperbaiki data yang keliru;</li>
-<li>meminta pemrosesan dihentikan, atau data dihapus atau dimusnahkan;</li>
-<li>menarik kembali persetujuan yang sudah Anda berikan;</li>
-<li>menunda atau membatasi pemrosesan;</li>
-<li>mengajukan keberatan atas keputusan yang diambil hanya berdasarkan pemrosesan otomatis;</li>
-<li>menggugat dan menerima ganti rugi atas pelanggaran pemrosesan data pribadi Anda;</li>
-<li>mendapatkan dan menggunakan data pribadi Anda dalam format yang lazim dipakai atau dapat dibaca sistem elektronik.</li>
-</ul>
-<p>Untuk memakai hak ini, kirim email ke <a href='mailto:{email}'>{email}</a> dengan subjek “Lexin · Data pribadi”. Anggota atau peserta acara yang ingin profil atau fotonya diubah atau dihapus dapat memakai alamat yang sama. Kami dapat meminta informasi tambahan untuk memastikan permintaan datang dari pemilik data. Untuk data yang dipegang Google, Anda juga dapat memakai pengaturan di akun Google Anda.</p>
-<h3>7.8 Anak</h3>
-<p>Situs tidak ditujukan untuk anak. Kami tidak dengan sengaja mengumpulkan data pribadi anak. Jika Anda orang tua atau wali dan mengetahui anak Anda mengirim data pribadi kepada kami, hubungi kami agar data itu kami hapus.</p>`,
+<p>Lexin membatasi Data Pribadi yang dikumpulkan serta membatasi pihak yang dapat mengaksesnya. Pengguna memahami bahwa tidak ada sistem elektronik yang sepenuhnya bebas dari risiko. Dalam hal terjadi kegagalan Pelindungan Data Pribadi, Lexin akan menyampaikan pemberitahuan sesuai dengan ketentuan Pasal 46 UU PDP.</p>
+<h3>7.7 Hak Subjek Data Pribadi</h3>
+<ol class='ayat'>
+<li>Berdasarkan Pasal 5 sampai dengan Pasal 13 UU PDP, Pengguna selaku Subjek Data Pribadi berhak:
+<ol type='a'>
+<li>mendapatkan informasi mengenai pemrosesan Data Pribadi miliknya;</li>
+<li>melengkapi, memperbarui, dan/atau memperbaiki kesalahan dan/atau ketidakakuratan Data Pribadi miliknya;</li>
+<li>mendapatkan akses dan memperoleh salinan Data Pribadi miliknya;</li>
+<li>mengakhiri pemrosesan, menghapus, dan/atau memusnahkan Data Pribadi miliknya;</li>
+<li>menarik kembali persetujuan pemrosesan Data Pribadi yang telah diberikan;</li>
+<li>mengajukan keberatan atas tindakan pengambilan keputusan yang hanya didasarkan pada pemrosesan secara otomatis;</li>
+<li>menunda atau membatasi pemrosesan Data Pribadi secara proporsional sesuai dengan tujuan pemrosesan;</li>
+<li>menggugat dan menerima ganti rugi atas pelanggaran pemrosesan Data Pribadi miliknya; dan</li>
+<li>mendapatkan dan/atau menggunakan Data Pribadi miliknya dalam bentuk yang sesuai dengan struktur dan/atau format yang lazim digunakan atau dapat dibaca oleh sistem elektronik.</li>
+</ol></li>
+<li>Permohonan pelaksanaan hak sebagaimana dimaksud pada ayat (1) disampaikan melalui surat elektronik ke <a href='mailto:{email}'>{email}</a> dengan perihal “Lexin · Data Pribadi”. Anggota atau peserta kegiatan yang menghendaki perubahan atau penghapusan profil maupun foto dirinya dapat menyampaikan permohonan melalui alamat yang sama.</li>
+<li>Lexin berhak meminta keterangan tambahan yang diperlukan untuk memastikan bahwa permohonan diajukan oleh Subjek Data Pribadi yang bersangkutan.</li>
+<li>Terhadap Data Pribadi yang dikuasai oleh Google, Pengguna dapat pula menggunakan pengaturan yang tersedia pada akun Google Pengguna.</li>
+</ol>
+<h3>7.8 Data Pribadi Anak</h3>
+<p>Situs tidak ditujukan bagi anak, dan Lexin tidak secara sengaja memproses Data Pribadi anak. Dalam hal orang tua atau wali mengetahui bahwa anak di bawah perwaliannya telah menyampaikan Data Pribadi kepada Lexin, orang tua atau wali tersebut dapat menghubungi Lexin untuk meminta penghapusan Data Pribadi dimaksud.</p>`,
     },
     {
       id: 'cookie',
-      title: '<em>Cookie</em> dan penyimpanan di peramban',
+      title: '<em>Cookie</em> dan Penyimpanan pada Peramban',
       body: `
-<p>Situs memakai sedikit <em>cookie</em> dan penyimpanan peramban:</p>
+<ol class='ayat'>
+<li>Situs menggunakan <em>cookie</em> dan penyimpanan pada peramban dalam jumlah terbatas sebagaimana tercantum dalam tabel berikut:
 <div class='tbl'><table>
-<thead><tr><th>Nama</th><th>Pemasang</th><th>Fungsi</th><th>Masa berlaku</th></tr></thead>
+<thead><tr><th>Nama</th><th>Penyedia</th><th>Fungsi</th><th>Masa berlaku</th></tr></thead>
 <tbody>
-<tr><td><code>_ga</code></td><td>Google Analytics</td><td>Membedakan pengunjung secara acak untuk statistik</td><td>2 tahun</td></tr>
+<tr><td><code>_ga</code></td><td>Google Analytics</td><td>Membedakan pengunjung secara acak untuk keperluan statistik</td><td>2 tahun</td></tr>
 <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google Analytics</td><td>Menyimpan status sesi kunjungan</td><td>2 tahun</td></tr>
-<tr><td>Penyimpanan sesi</td><td>Situs</td><td>Mengingat posisi gulir saat Anda berganti bahasa. Tidak dikirim ke <em>server</em></td><td>Sampai <em>tab</em> ditutup</td></tr>
-<tr><td><em>Cookie</em> YouTube</td><td>YouTube</td><td>Hanya setelah Anda memutar video di halaman Produk</td><td>Menurut kebijakan YouTube</td></tr>
-</tbody></table></div>
-<p><em>Cookie</em> Google Analytics hanya dipasang di domain resmi lexin.cs.ui.ac.id. Anda dapat menolak atau menghapus <em>cookie</em> lewat pengaturan peramban, memblokir <em>cookie</em> pihak ketiga, atau memasang <a href='https://tools.google.com/dlpage/gaoptout'>Google Analytics Opt-out Browser Add-on</a>. Situs tetap dapat dipakai sepenuhnya tanpa <em>cookie</em>.</p>`,
+<tr><td>Penyimpanan sesi</td><td>Situs</td><td>Menyimpan posisi gulir pada saat Pengguna mengganti bahasa, tanpa dikirimkan ke <em>server</em></td><td>Hingga <em>tab</em> peramban ditutup</td></tr>
+<tr><td><em>Cookie</em> YouTube</td><td>YouTube</td><td>Hanya dipasang setelah Pengguna memutar video pada halaman Produk</td><td>Sesuai kebijakan YouTube</td></tr>
+</tbody></table></div></li>
+<li><em>Cookie</em> Google Analytics hanya dipasang pada domain resmi lexin.cs.ui.ac.id.</li>
+<li>Pengguna dapat menolak atau menghapus <em>cookie</em> melalui pengaturan peramban, memblokir <em>cookie</em> pihak ketiga, atau memasang <a href='https://tools.google.com/dlpage/gaoptout'>Google Analytics Opt-out Browser Add-on</a>. Penolakan <em>cookie</em> tidak mengurangi fungsi Situs.</li>
+</ol>`,
     },
     {
       id: 'pihak-ketiga',
-      title: 'Tautan dan layanan pihak ketiga',
+      title: 'Tautan dan Layanan Pihak Ketiga',
       body: `
-<p>Situs memuat tautan ke situs dan layanan pihak lain, misalnya GitHub, penerbit jurnal, situs instansi pemerintah, situs mitra, YouTube, serta situs Klaussa dan FiskalLink. Tautan disediakan untuk memudahkan Anda. Kami tidak mengendalikan dan tidak bertanggung jawab atas isi, keamanan, ketersediaan, atau praktik privasi situs tersebut. Penggunaan situs pihak ketiga tunduk pada ketentuan situs itu sendiri.</p>`,
+<ol class='ayat'>
+<li>Situs memuat tautan ke situs web dan layanan pihak ketiga, antara lain GitHub, penerbit jurnal, situs web instansi pemerintah, situs web mitra, YouTube, serta situs web Klaussa dan FiskalLink. Tautan tersebut disediakan semata-mata untuk kemudahan Pengguna.</li>
+<li>Lexin tidak mengendalikan dan tidak bertanggung jawab atas isi, keamanan, ketersediaan, maupun praktik pelindungan data pribadi pada situs web dan layanan pihak ketiga.</li>
+<li>Penggunaan situs web dan layanan pihak ketiga tunduk pada syarat dan ketentuan yang ditetapkan oleh pihak ketiga yang bersangkutan.</li>
+</ol>`,
     },
     {
       id: 'akurasi',
-      title: 'Akurasi dan ketersediaan',
+      title: 'Keakuratan dan Ketersediaan Konten',
       body: `
-<p>Konten disediakan “sebagaimana adanya” dan “sebagaimana tersedia”. Kami berusaha menjaga Konten tetap benar, tetapi tidak menjamin Konten lengkap, akurat, terbaru, atau cocok untuk tujuan tertentu.</p>
-<p>Informasi tentang status produk, uji coba, mitra, pendanaan, acara, dan kesempatan partisipasi dapat berubah tanpa pemberitahuan. Kami dapat mengubah, memindahkan, atau menghapus Konten, serta menghentikan sebagian atau seluruh Situs sementara atau seterusnya, tanpa pemberitahuan dan tanpa kewajiban kepada Anda.</p>
-<p>Jika Anda menemukan kesalahan, beri tahu kami di <a href='mailto:{email}'>{email}</a>.</p>`,
+<ol class='ayat'>
+<li>Konten disediakan “sebagaimana adanya” (<em>as is</em>) dan “sebagaimana tersedia” (<em>as available</em>). Lexin berupaya menjaga kebenaran Konten, tetapi tidak memberikan jaminan, baik tersurat maupun tersirat, bahwa Konten lengkap, akurat, mutakhir, atau sesuai untuk tujuan tertentu.</li>
+<li>Informasi mengenai status produk, uji coba, mitra, pendanaan, kegiatan, dan kesempatan partisipasi dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.</li>
+<li>Lexin berhak mengubah, memindahkan, atau menghapus Konten, serta menghentikan sebagian atau seluruh Situs, baik untuk sementara maupun secara permanen, tanpa pemberitahuan terlebih dahulu dan tanpa kewajiban apa pun kepada Pengguna.</li>
+<li>Pengguna yang menemukan kekeliruan dalam Konten dapat menyampaikan laporan ke <a href='mailto:{email}'>{email}</a>.</li>
+</ol>`,
     },
     {
       id: 'tanggung-jawab',
-      title: 'Batasan tanggung jawab',
+      title: 'Pembatasan Tanggung Jawab',
       body: `
-<p>Sejauh diizinkan hukum yang berlaku, Lexin, Universitas Indonesia, Fakultas Ilmu Komputer, serta anggota, peneliti, dan mitra Lexin tidak bertanggung jawab atas kerugian apa pun yang timbul dari atau terkait dengan:</p>
-<ul>
-<li>penggunaan atau ketidakmampuan memakai Situs;</li>
-<li>keputusan atau tindakan yang Anda ambil berdasarkan Konten atau keluaran Produk Turunan;</li>
+<ol class='ayat'>
+<li>Sepanjang diperkenankan oleh peraturan perundang-undangan yang berlaku, Lexin, Universitas Indonesia, Fakultas Ilmu Komputer, serta anggota, peneliti, dan mitra Lexin tidak bertanggung jawab atas kerugian dalam bentuk apa pun yang timbul dari atau berkaitan dengan:
+<ol type='a'>
+<li>penggunaan atau ketidakmampuan menggunakan Situs;</li>
+<li>keputusan atau tindakan yang diambil Pengguna berdasarkan Konten atau keluaran Produk Turunan;</li>
 <li>kesalahan, kekurangan, atau keterlambatan pembaruan Konten;</li>
-<li>gangguan, virus, atau akses tanpa hak ke Situs;</li>
-<li>isi atau tindakan pihak ketiga, termasuk situs yang ditautkan.</li>
-</ul>
-<p>Batasan ini mencakup kerugian langsung, tidak langsung, insidental, khusus, atau konsekuensial, termasuk kehilangan keuntungan, data, kesempatan, atau reputasi, walaupun kami sudah diberi tahu kemungkinan kerugian tersebut. Batasan ini tidak membatasi tanggung jawab yang menurut hukum tidak boleh dibatasi.</p>`,
+<li>gangguan, virus, atau akses tanpa hak terhadap Situs; dan/atau</li>
+<li>isi atau tindakan pihak ketiga, termasuk situs web yang ditautkan.</li>
+</ol></li>
+<li>Pembatasan sebagaimana dimaksud pada ayat (1) mencakup kerugian langsung, tidak langsung, insidental, khusus, maupun konsekuensial, termasuk kehilangan keuntungan, data, kesempatan, atau reputasi, sekalipun Lexin telah diberi tahu mengenai kemungkinan timbulnya kerugian tersebut.</li>
+<li>Ketentuan dalam Pasal ini tidak membatasi tanggung jawab yang menurut peraturan perundang-undangan tidak dapat dibatasi.</li>
+</ol>`,
     },
     {
       id: 'ganti-rugi',
-      title: 'Ganti rugi',
+      title: 'Pembebasan dan Ganti Rugi',
       body: `
-<p>Anda setuju membebaskan Lexin, Universitas Indonesia, serta anggota dan peneliti Lexin dari tuntutan, kerugian, dan biaya, termasuk biaya advokat yang wajar, yang timbul karena Anda melanggar Ketentuan ini, melanggar hak pihak lain, atau melanggar hukum saat memakai Situs atau Konten.</p>`,
+<p>Pengguna setuju untuk membebaskan dan melepaskan Lexin, Universitas Indonesia, serta anggota dan peneliti Lexin dari segala tuntutan, gugatan, kerugian, dan biaya, termasuk biaya jasa advokat dalam jumlah yang wajar, serta mengganti kerugian yang timbul sebagai akibat dari pelanggaran Pengguna terhadap Syarat dan Ketentuan ini, pelanggaran terhadap hak pihak lain, atau pelanggaran terhadap peraturan perundang-undangan dalam penggunaan Situs atau Konten.</p>`,
     },
     {
       id: 'kiriman',
-      title: 'Masukan dan materi yang Anda kirim',
+      title: 'Masukan dan Materi yang Disampaikan Pengguna',
       body: `
-<p>Jika Anda mengirim masukan, ide, usulan riset, data, atau materi lain kepada kami tanpa perjanjian tertulis:</p>
-<ul>
-<li>Anda menjamin bahwa Anda berhak mengirim materi itu dan bahwa materi itu tidak melanggar hak pihak lain;</li>
-<li>kami tidak wajib menjaga kerahasiaan materi tersebut;</li>
-<li>kami boleh memakai masukan dan ide umum untuk memperbaiki Situs, riset, atau Produk Turunan, tanpa kewajiban membayar imbalan;</li>
-<li>hak cipta atas karya yang Anda kirim tetap milik Anda.</li>
-</ul>
-<p>Jangan mengirim informasi rahasia, dokumen perkara, atau data pribadi orang lain melalui email umum. Jika kolaborasi memerlukan pertukaran informasi rahasia, kami akan menandatangani perjanjian kerahasiaan terlebih dahulu.</p>`,
+<ol class='ayat'>
+<li>Dalam hal Pengguna menyampaikan masukan, gagasan, usulan riset, data, atau materi lain kepada Lexin tanpa didasari perjanjian tertulis, berlaku ketentuan sebagai berikut:
+<ol type='a'>
+<li>Pengguna menjamin bahwa Pengguna berhak menyampaikan materi tersebut dan bahwa materi tersebut tidak melanggar hak pihak mana pun;</li>
+<li>Lexin tidak berkewajiban menjaga kerahasiaan materi tersebut;</li>
+<li>Lexin berhak memanfaatkan masukan dan gagasan yang bersifat umum untuk pengembangan Situs, riset, atau Produk Turunan, tanpa kewajiban memberikan imbalan; dan</li>
+<li>hak cipta atas ciptaan yang disampaikan Pengguna tetap berada pada Pengguna.</li>
+</ol></li>
+<li>Pengguna dilarang menyampaikan informasi rahasia, dokumen perkara, atau Data Pribadi pihak lain melalui alamat surat elektronik umum Lexin.</li>
+<li>Dalam hal suatu kerja sama memerlukan pertukaran informasi rahasia, para pihak wajib terlebih dahulu menandatangani perjanjian kerahasiaan.</li>
+</ol>`,
     },
     {
       id: 'kerja-sama',
-      title: 'Acara, kerja sama, dan partisipasi',
+      title: 'Kegiatan, Kerja Sama, dan Partisipasi',
       body: `
-<p>Informasi acara, program partisipasi, dan peluang kerja sama di Situs adalah undangan untuk berdiskusi. Informasi tersebut tidak merupakan penawaran yang mengikat. Kerja sama riset, pelatihan, kajian, atau penggunaan produk baru mengikat setelah ada perjanjian tertulis yang ditandatangani pihak yang berwenang. Jika ada perbedaan antara perjanjian tersebut dan Ketentuan ini, perjanjian tersebut yang berlaku.</p>`,
+<ol class='ayat'>
+<li>Informasi mengenai kegiatan, program partisipasi, dan peluang kerja sama yang dimuat dalam Situs merupakan ajakan untuk berdiskusi. Informasi tersebut tidak merupakan penawaran yang mengikat.</li>
+<li>Kerja sama riset, pelatihan, kajian, atau penggunaan produk baru hanya mengikat setelah dituangkan dalam perjanjian tertulis yang ditandatangani oleh pihak yang berwenang.</li>
+<li>Dalam hal terdapat perbedaan antara perjanjian sebagaimana dimaksud pada ayat (2) dan Syarat dan Ketentuan ini, yang berlaku adalah perjanjian tersebut.</li>
+</ol>`,
     },
     {
       id: 'hukum',
-      title: 'Hukum yang berlaku dan penyelesaian sengketa',
+      title: 'Hukum yang Berlaku dan Penyelesaian Sengketa',
       body: `
-<p>Ketentuan ini diatur dan ditafsirkan berdasarkan hukum Republik Indonesia.</p>
-<p>Setiap sengketa yang timbul dari atau terkait Ketentuan ini lebih dulu diselesaikan secara musyawarah. Pihak yang mengajukan sengketa memberi tahu pihak lain secara tertulis. Jika sengketa tidak selesai dalam 30 hari sejak pemberitahuan itu, sengketa diselesaikan melalui Pengadilan Negeri Depok.</p>`,
+<ol class='ayat'>
+<li>Syarat dan Ketentuan ini diatur oleh dan ditafsirkan berdasarkan hukum Negara Republik Indonesia.</li>
+<li>Setiap sengketa yang timbul dari atau berkaitan dengan Syarat dan Ketentuan ini wajib terlebih dahulu diselesaikan secara musyawarah untuk mufakat. Pihak yang mengajukan sengketa wajib menyampaikan pemberitahuan secara tertulis kepada pihak lainnya.</li>
+<li>Dalam hal sengketa tidak dapat diselesaikan dalam jangka waktu 30 (tiga puluh) hari kalender terhitung sejak tanggal pemberitahuan sebagaimana dimaksud pada ayat (2), para pihak sepakat untuk menyelesaikan sengketa tersebut melalui Pengadilan Negeri Depok.</li>
+</ol>`,
     },
     {
       id: 'perubahan',
-      title: 'Perubahan ketentuan',
+      title: 'Perubahan Syarat dan Ketentuan',
       body: `
-<p>Kami dapat mengubah Ketentuan ini sewaktu-waktu. Versi terbaru selalu ada di halaman ini, dengan tanggal “Terakhir diperbarui” di bagian atas. Untuk perubahan penting, kami akan menampilkan pemberitahuan di Situs. Jika Anda tetap memakai Situs setelah perubahan berlaku, Anda dianggap menyetujui Ketentuan yang baru.</p>`,
+<ol class='ayat'>
+<li>Lexin berhak mengubah, menambah, atau mencabut sebagian atau seluruh Syarat dan Ketentuan ini sewaktu-waktu.</li>
+<li>Versi terbaru Syarat dan Ketentuan senantiasa dimuat pada halaman ini, dengan tanggal pembaruan yang tercantum pada bagian atas halaman. Atas perubahan yang bersifat material, Lexin akan menyampaikan pemberitahuan melalui Situs.</li>
+<li>Penggunaan Situs secara berkelanjutan setelah perubahan berlaku dianggap sebagai persetujuan Pengguna terhadap Syarat dan Ketentuan yang telah diubah.</li>
+</ol>`,
     },
     {
       id: 'lain-lain',
-      title: 'Ketentuan lain',
+      title: 'Ketentuan Lain-Lain',
       body: `
-<ul>
-<li><strong>Bahasa.</strong> Ketentuan ini tersedia dalam bahasa Indonesia dan bahasa Inggris. Jika ada perbedaan tafsir, versi bahasa Indonesia yang berlaku.</li>
-<li><strong>Keterpisahan.</strong> Jika satu bagian Ketentuan ini dinyatakan tidak sah atau tidak dapat dilaksanakan, bagian lainnya tetap berlaku.</li>
-<li><strong>Tidak ada pengesampingan.</strong> Jika kami tidak menegakkan suatu hak atau ketentuan, itu tidak berarti kami melepaskan hak atau ketentuan tersebut.</li>
-<li><strong>Pengalihan.</strong> Anda tidak boleh mengalihkan hak atau kewajiban berdasarkan Ketentuan ini tanpa persetujuan tertulis kami.</li>
-<li><strong>Keseluruhan.</strong> Ketentuan ini, bersama syarat produk dan perjanjian tertulis yang disebut di atas, merupakan keseluruhan pengaturan antara Anda dan Lexin mengenai Situs.</li>
-</ul>`,
+<ol class='ayat'>
+<li><strong>Bahasa.</strong> Syarat dan Ketentuan ini dibuat dalam bahasa Indonesia dan bahasa Inggris. Dalam hal terdapat perbedaan penafsiran, yang berlaku adalah versi bahasa Indonesia.</li>
+<li><strong>Keterpisahan.</strong> Dalam hal suatu ketentuan dalam Syarat dan Ketentuan ini dinyatakan tidak sah, batal, atau tidak dapat dilaksanakan, ketentuan lainnya tetap berlaku dan mengikat.</li>
+<li><strong>Pengesampingan.</strong> Tidak dilaksanakannya atau tertundanya pelaksanaan suatu hak atau ketentuan oleh Lexin tidak dapat ditafsirkan sebagai pelepasan atas hak atau ketentuan tersebut.</li>
+<li><strong>Pengalihan.</strong> Pengguna dilarang mengalihkan hak dan/atau kewajibannya berdasarkan Syarat dan Ketentuan ini kepada pihak lain tanpa persetujuan tertulis dari Lexin.</li>
+<li><strong>Keseluruhan.</strong> Syarat dan Ketentuan ini, bersama dengan syarat penggunaan produk dan perjanjian tertulis sebagaimana dimaksud dalam Pasal 3 dan Pasal 14, merupakan keseluruhan pengaturan antara Pengguna dan Lexin sehubungan dengan Situs.</li>
+</ol>`,
     },
     {
       id: 'kontak',
-      title: 'Kontak',
+      title: 'Alamat Korespondensi',
       body: `
-<p>Pertanyaan tentang Ketentuan ini, permintaan izin, laporan pelanggaran hak cipta, dan permintaan terkait data pribadi dapat dikirim ke:</p>
-<p><strong>Lexin, Pusat Informatika Hukum</strong><br />Fakultas Ilmu Komputer, Universitas Indonesia<br />Kampus UI Depok, Depok, Jawa Barat 16424<br />Email: <a href='mailto:{email}'>{email}</a></p>
-<p>Lihat juga halaman <a href='{url:kontak/}'>Kontak</a>.</p>`,
+<p>Pertanyaan mengenai Syarat dan Ketentuan ini, permohonan izin, laporan pelanggaran hak cipta, dan permohonan yang berkaitan dengan Data Pribadi disampaikan kepada:</p>
+<p><strong>Lexin, Pusat Informatika Hukum</strong><br />Fakultas Ilmu Komputer, Universitas Indonesia<br />Kampus UI Depok, Depok, Jawa Barat 16424<br />Surat elektronik: <a href='mailto:{email}'>{email}</a></p>
+<p>Informasi kontak lebih lanjut tersedia pada halaman <a href='{url:kontak/}'>Kontak</a>.</p>`,
     },
   ],
 };
 
 const en: Terms = {
   title: 'Terms and Conditions',
-  intro: 'These terms govern the use of the Lexin website, its content, and the products that come from Lexin research. The privacy policy is section 7.',
+  intro: 'These Terms and Conditions govern access to and use of the Lexin Site, the Content made available on it, and the Derivative Products arising from Lexin research. The Privacy Policy is set out in Clause 7.',
   updatedLabel: 'Last updated',
   updated: 'December 2, 2026',
-  summaryTitle: 'Summary',
+  sectionLabel: 'Clause',
+  summaryTitle: 'Overview',
   summary: [
-    'Nothing on this site, and no output of Klaussa, FiskalLink, LexID or any other Lexin derivative product, is <strong>legal advice</strong>. For a specific legal matter, consult an advocate.',
-    'The content of this site is protected by the <strong>intellectual property rights</strong> of Lexin and Universitas Indonesia, except third-party material listed in section 4.',
-    '<strong>Do not duplicate</strong> the content of this site without written permission. This includes copying, mirroring, automated collection, and use to train AI models.',
-    'The site has no accounts or forms. We use Google Analytics on the official domain, and we receive your data only if you send us an email.',
-    'This summary is a reading aid. The full text below is what applies.',
+    'No Content of the Site, and no output of Klaussa, FiskalLink, LexID or any other Lexin Derivative Product, <strong>constitutes legal advice</strong>, and none of it gives rise to an advocate–client relationship (Clauses 2 and 3).',
+    'All Content is protected by <strong>intellectual property rights</strong> held by Lexin and Universitas Indonesia, save for the third-party material referred to in Clause 4(3).',
+    'Users are <strong>prohibited from reproducing</strong> the Content in any form or by any means without Lexin’s prior written consent, including by mirroring the Site, collecting Content by automated means, or using Content to train artificial intelligence models (Clause 5).',
+    'The Site provides no accounts or forms. Lexin processes Personal Data only to the extent necessary, as set out in the Privacy Policy (Clause 7).',
+    'This overview is provided for ease of reference only and is not binding. The binding provisions are those of Clauses 1 to 18.',
   ],
   tocTitle: 'Contents',
   expandAll: 'Expand all',
@@ -307,250 +366,302 @@ const en: Terms = {
   sections: [
     {
       id: 'tentang',
-      title: 'About these terms',
+      title: 'General Provisions',
       body: `
-<p>The website <a href='https://lexin.cs.ui.ac.id'>lexin.cs.ui.ac.id</a> (the “Site”) is operated by Lexin, the Center for Legal Informatics, Faculty of Computer Science, Universitas Indonesia, Kampus UI Depok, Depok, West Java 16424, Indonesia. Lexin is a unit of the Faculty of Computer Science, Universitas Indonesia, and is not a separate legal entity. In these terms, “Lexin”, “we” and “us” mean Lexin together with Universitas Indonesia as its parent institution.</p>
-<p>By opening or using the Site, you confirm that you have read, understood and accepted these Terms and Conditions (the “Terms”). If you do not accept them, stop using the Site.</p>
-<p>Defined terms:</p>
-<ul>
-<li><strong>Content</strong>: all material on the Site, including text, Wawasan articles, member profiles, publication lists, research and product descriptions, photos, videos, graphics, icons, logos, visual design, page layout, and the Site’s source code.</li>
-<li><strong>Derivative Products</strong>: products, prototypes, demos, models, datasets, software, studies, policy briefs, training material and presentations that come from Lexin research, including Klaussa, FiskalLink and LexID.</li>
-<li><strong>User</strong> or <strong>you</strong>: any person or organisation that opens or uses the Site.</li>
-</ul>
-<p>These Terms are governed by the laws of the Republic of Indonesia, including Law No. 28 of 2014 on Copyright (the “Copyright Law”), Law No. 27 of 2022 on Personal Data Protection (the “PDP Law”), and Law No. 11 of 2008 on Electronic Information and Transactions as amended (the “ITE Law”).</p>`,
+<ol class='ayat'>
+<li>The website <a href='https://lexin.cs.ui.ac.id'>lexin.cs.ui.ac.id</a> (hereinafter the “Site”) is operated by Lexin, the Center for Legal Informatics, Faculty of Computer Science, Universitas Indonesia, domiciled at Kampus UI Depok, Depok, West Java 16424, Indonesia.</li>
+<li>Lexin is a unit within the Faculty of Computer Science, Universitas Indonesia, and is not a separate legal entity. In these Terms and Conditions, “Lexin”, “we” and “us” shall include Lexin together with Universitas Indonesia as its parent institution.</li>
+<li>In these Terms and Conditions:
+<ol type='a'>
+<li>“Terms and Conditions” means all provisions set out on this page, including the Privacy Policy in Clause 7, as amended from time to time;</li>
+<li>“Content” means any and all material published, displayed or made available through the Site, including without limitation text, Wawasan articles, member profiles, publication lists, research and product descriptions, photographs, videos, graphics, icons, logos, visual design, page layout and the Site’s source code;</li>
+<li>“Derivative Products” means any product, prototype, demo, model, dataset, software, study, policy brief, training material or presentation arising from or developed on the basis of Lexin research, including without limitation Klaussa, FiskalLink and LexID;</li>
+<li>“User” means any natural person, legal entity, government institution or other party that accesses and/or uses the Site; and</li>
+<li>“Personal Data” and “Data Subject” have the meanings given to them in the PDP Law.</li>
+</ol></li>
+<li>By accessing and/or using the Site, the User is deemed to have read, understood and agreed to be bound by these Terms and Conditions. A User who does not agree to these Terms and Conditions shall immediately cease accessing and using the Site.</li>
+<li>These Terms and Conditions have been drawn up with reference to the laws and regulations of the Republic of Indonesia, including Law No. 28 of 2014 on Copyright (the “Copyright Law”), Law No. 27 of 2022 on Personal Data Protection (the “PDP Law”), and Law No. 11 of 2008 on Electronic Information and Transactions as last amended by Law No. 1 of 2024 (the “ITE Law”).</li>
+</ol>`,
     },
     {
       id: 'bukan-nasihat-hukum',
-      title: 'Not legal advice',
+      title: 'Disclaimer of Legal Advice',
       body: `
-<p>All Content is general information for education and research. It is <strong>not</strong> legal advice, a legal opinion, or a legal service within the meaning of Law No. 18 of 2003 on Advocates.</p>
-<p>The following applies without exception:</p>
-<ol>
-<li>Opening the Site, reading the Content, emailing us, or using a Derivative Product <strong>does not create an advocate–client relationship</strong> between you and Lexin, Universitas Indonesia, or any Lexin member.</li>
-<li>The law changes. Content may be incomplete, out of date, or wrong. Each article reflects the position on its publication date, and we have no duty to update it.</li>
-<li>Views of Lexin members in articles, publications, presentations, interviews or events are their personal academic views. They are not the official position of Universitas Indonesia or the Faculty of Computer Science.</li>
-<li>Do not take, delay or abandon any legal action on the basis of the Content alone. For a specific legal matter, consult a qualified advocate or legal professional.</li>
-<li>Quotations of regulations, court decisions or official documents on the Site may differ from the official text. The official text issued by the competent authority prevails, for example the State Gazette, JDIH legal databases, or the Supreme Court decision directory.</li>
+<ol class='ayat'>
+<li>All Content is provided solely as general information for educational and research purposes. Under no circumstances shall the Content be construed as legal advice, a legal opinion, or a legal service within the meaning of Law No. 18 of 2003 on Advocates.</li>
+<li>Accessing the Site, reading the Content, sending electronic mail to Lexin, or using any Derivative Product <strong>shall not give rise to an advocate–client relationship</strong> between the User and Lexin, Universitas Indonesia, or any member of Lexin.</li>
+<li>Given that the law is subject to continual change, the Content may be incomplete, outdated or inaccurate. Each article reflects the state of the law as at its date of publication, and Lexin is under no obligation to update it.</li>
+<li>Views expressed by Lexin members in articles, publications, presentations, interviews or events are the personal academic views of the persons concerned and do not represent the official position of Universitas Indonesia or the Faculty of Computer Science.</li>
+<li>Any legal action taken, deferred or abandoned by the User in reliance solely on the Content shall be entirely at the User’s own risk and responsibility. For any specific legal matter, the User shall consult a qualified advocate or legal professional.</li>
+<li>In the event of any discrepancy between a quotation of a statute, regulation, court decision or official document in the Content and its official text, the official text published by the competent authority shall prevail, including the State Gazette of the Republic of Indonesia, the Official Bulletin of the Republic of Indonesia, the Legal Documentation and Information Network (JDIH), or the Supreme Court Decision Directory of the Republic of Indonesia.</li>
 </ol>`,
     },
     {
       id: 'produk-turunan',
-      title: 'Derivative products and AI output',
+      title: 'Derivative Products and Artificial Intelligence Output',
       body: `
-<p>Section 2 also applies to every Derivative Product. Output from Klaussa, FiskalLink, LexID, and Lexin models, prototypes and demos is <strong>not legal advice</strong>, in any form. This covers answers, summaries, regulatory analysis, document review, classification or prediction of court decisions, budget attribution, and recommendations.</p>
-<p>Many Derivative Products use artificial intelligence (AI). AI output can be wrong. For example, it can misquote an article, cite a revoked regulation, miss an exception, or state something that is not in its source. Therefore:</p>
-<ul>
-<li>check every output against the primary legal source before you use it;</li>
-<li>you remain responsible for your decisions and their consequences;</li>
-<li>do not use any output as the only basis for a decision with legal or financial effect, or one that affects the rights of others.</li>
-</ul>
-<p>Klaussa, FiskalLink and other Derivative Products that run as separate services have their own terms of use and privacy policies. Those terms govern your use of the product. These Terms still apply to the information about those products on the Site.</p>
-<p>Studies, policy recommendations or assistance that Lexin provides to an institution under a written agreement are governed by that agreement. Such studies are academic work. They are not legal advice from an advocate.</p>`,
+<ol class='ayat'>
+<li>Clause 2 shall apply <em>mutatis mutandis</em> to all Derivative Products. Output generated by Klaussa, FiskalLink, LexID, or any Lexin model, prototype or demo, in whatever form, including without limitation answers, summaries, regulatory analyses, document reviews, classifications or predictions of court decisions, budget attributions and recommendations, <strong>does not constitute legal advice</strong>.</li>
+<li>The User acknowledges that Derivative Products employing artificial intelligence may generate inaccurate output, including misquotation of statutory provisions, reference to regulations that have been revoked or declared invalid, omission of applicable exceptions, or conclusions unsupported by their sources.</li>
+<li>In view of paragraph (2), the User shall:
+<ol type='a'>
+<li>verify all output against primary legal sources prior to any use;</li>
+<li>bear sole responsibility for any decision made in reliance on such output and for all legal consequences thereof; and</li>
+<li>refrain from using such output as the sole basis for any decision having legal or financial effect or affecting the rights of others.</li>
+</ol></li>
+<li>Klaussa, FiskalLink and any other Derivative Product operated as a separate service are governed by their own terms of use and privacy policies. In the event of conflict, the terms of the relevant product shall govern the use of that product, whereas these Terms and Conditions shall continue to govern the information about that product published on the Site.</li>
+<li>Studies, policy recommendations or assistance provided by Lexin to an institution under a written agreement are governed by that agreement. Such studies constitute academic work and shall not be equated with legal advice rendered by an advocate.</li>
+</ol>`,
     },
     {
       id: 'kekayaan-intelektual',
-      title: 'Intellectual property',
+      title: 'Intellectual Property Rights',
       body: `
-<p>All Content is protected by intellectual property rights, including under the Copyright Law and Law No. 20 of 2016 on Trademarks and Geographical Indications. Unless stated otherwise, these rights are held by Lexin and Universitas Indonesia, together with the Lexin members who created the Content.</p>
-<p>These rights cover:</p>
-<ul>
-<li>text, articles, research descriptions and their translations;</li>
-<li>the selection, arrangement and annotation of material, including data compilations and summaries of regulations or court decisions;</li>
-<li>visual design, layout, graphics, illustrations, photos and videos made by the Lexin team;</li>
-<li>the Site’s source code, except parts released under an open licence;</li>
-<li>the name “Lexin”, the Lexin logo, the Lexin knot symbol, and other Lexin visual identity.</li>
-</ul>
-<p>The following material is <strong>not</strong> owned by Lexin and remains the property of its owners:</p>
-<ul>
-<li>the name, logo and emblem of Universitas Indonesia, used in line with Universitas Indonesia rules;</li>
-<li>names and logos of partners, funders and institutions shown on the Site, such as ministries, government agencies, companies and incubation programmes. They are shown to identify a collaboration or recognition. Showing them does not mean their owners endorse the Content;</li>
-<li>the Klaussa and FiskalLink names and logos, which belong to the operators of those products;</li>
-<li>scientific publications listed on the Site. Their copyright may be held by the authors, publishers or conference organisers;</li>
-<li>videos and material loaded from third-party services such as YouTube.</li>
-</ul>
-<p>The text of statutes, regulations and court decisions is not protected by copyright (Article 42 of the Copyright Law). Lexin’s selection, arrangement, annotation and analysis of that text remain protected.</p>
-<p>These Terms grant you no licence or right in the Content, other than a limited right to open and read it for personal, non-commercial purposes and the permitted uses in section 6.</p>`,
+<ol class='ayat'>
+<li>All Content is protected by intellectual property rights under applicable law, including the Copyright Law and Law No. 20 of 2016 on Trademarks and Geographical Indications. Unless expressly stated otherwise, such rights are held by Lexin and Universitas Indonesia together with the Lexin members who authored the relevant Content.</li>
+<li>The rights referred to in paragraph (1) extend to:
+<ol type='a'>
+<li>text, articles and research descriptions, together with their translations;</li>
+<li>the selection, arrangement and annotation of material, including data compilations and summaries of statutes, regulations or court decisions;</li>
+<li>visual design, layout, graphics, illustrations, photographs and videos produced by the Lexin team;</li>
+<li>the Site’s source code, save for any part released under an open licence; and</li>
+<li>the name “Lexin”, the Lexin logo, the Lexin knot symbol and all other elements of the Lexin visual identity.</li>
+</ol></li>
+<li>The following material is not owned by Lexin and remains the property of its respective owners:
+<ol type='a'>
+<li>the name, logo and emblem of Universitas Indonesia, the use of which is subject to the rules of Universitas Indonesia;</li>
+<li>the names and logos of partners, funders and institutions displayed on the Site, including ministries, government agencies, companies and incubation programmes. These are displayed solely to indicate a collaboration or recognition and shall not be construed as an endorsement of the Content by their owners;</li>
+<li>the Klaussa and FiskalLink names and logos, which belong to the operators of the respective products;</li>
+<li>scientific publications listed on the Site, the copyright in which may be held by their authors, publishers or conference organisers; and</li>
+<li>videos and other material loaded from third-party services, including YouTube.</li>
+</ol></li>
+<li>Pursuant to Article 42 of the Copyright Law, no copyright subsists in statutes, regulations or court decisions. Notwithstanding the foregoing, Lexin’s selection, arrangement, annotation and analysis of such material remain protected.</li>
+<li>Nothing in these Terms and Conditions grants the User any licence or right in the Content, other than a limited, non-exclusive and non-transferable right to access and read the Content for personal, non-commercial purposes and the permitted uses set out in Clause 6.</li>
+</ol>`,
     },
     {
       id: 'larangan',
-      title: 'No duplication and prohibited use',
+      title: 'Prohibition of Reproduction and Prohibited Use',
       body: `
-<p>Without written permission from Lexin, you <strong>must not</strong>:</p>
-<ol>
-<li>copy, reproduce, republish, re-upload, distribute, sell, rent or license any part of the Content, in any medium or format;</li>
-<li>mirror the Site, or display it inside a frame on another site or app;</li>
-<li>make a site, product, publication or material that imitates the look, structure or content of the Site, or that could lead people to believe it comes from Lexin;</li>
-<li>collect Content automatically or in bulk, for example by scraping, crawling, bots or scripts. Search engines may index Site pages so that they appear in search results;</li>
-<li>use Content to train, fine-tune or evaluate AI or machine learning models, or to build datasets, knowledge bases or retrieval indexes;</li>
-<li>use the name, logo or visual identity of Lexin or Universitas Indonesia in a way that suggests a collaboration, endorsement or affiliation that does not exist;</li>
-<li>remove, hide or alter copyright notices, attributions, photo credits or source notes;</li>
-<li>interfere with the security or performance of the Site, including attempting unauthorised access, spreading malicious software, overloading the server, or running penetration tests without permission;</li>
-<li>use the Site or Content for anything unlawful, misleading or harmful to others.</li>
-</ol>
-<p>A breach of these prohibitions may lead to civil and criminal action under the Copyright Law, the ITE Law and other applicable laws. We may also block access from anyone in breach.</p>`,
+<ol class='ayat'>
+<li>Save with Lexin’s prior written consent, the User is <strong>prohibited</strong> from:
+<ol type='a'>
+<li>copying, reproducing, communicating to the public, republishing, re-uploading, distributing, selling, renting or licensing the Content, in whole or in part, in any form, in any medium and by any means;</li>
+<li>mirroring the Site, or displaying the Site within a frame on any other website or application;</li>
+<li>creating any website, product, publication or material that imitates the appearance, structure or content of the Site, or that may create the impression that such material originates from or is endorsed by Lexin;</li>
+<li>extracting Content by automated means or in bulk by any method, including scraping, crawling, bots or scripts, save for indexing by search engines for the purpose of displaying Site pages in search results;</li>
+<li>using the Content to train, fine-tune or evaluate any artificial intelligence or machine learning model, or to build any dataset, knowledge base or retrieval index;</li>
+<li>using the name, logo or visual identity of Lexin or Universitas Indonesia in any manner that implies a collaboration, endorsement or affiliation that does not exist;</li>
+<li>removing, obscuring or altering any copyright notice, attribution, photo credit or source reference;</li>
+<li>interfering with the security, integrity or performance of the Site, including unauthorised access, distribution of malicious software, placing an excessive load on the server, or conducting penetration testing without permission; and/or</li>
+<li>using the Site or the Content for any unlawful, misleading or harmful purpose.</li>
+</ol></li>
+<li>Any breach of paragraph (1) may give rise to civil and/or criminal proceedings under the Copyright Law, the ITE Law and other applicable laws and regulations.</li>
+<li>Without prejudice to paragraph (2), Lexin reserves the right to restrict, suspend or block access to the Site by any party in breach, without prior notice.</li>
+</ol>`,
     },
     {
       id: 'penggunaan-diizinkan',
-      title: 'Permitted use',
+      title: 'Permitted Use',
       body: `
-<p>Section 5 does not remove rights given by law. You may:</p>
-<ul>
-<li><strong>quote small parts</strong> of the Content for education, research, academic writing, reports, criticism or review, with full attribution and without unreasonably harming Lexin’s legitimate interests (Article 44(1) of the Copyright Law). Cite the title, “Lexin, Universitas Indonesia”, the page URL, and the date of access;</li>
-<li><strong>share links</strong> to Site pages, including on social media, provided the link does not suggest endorsement by Lexin;</li>
-<li><strong>use open data and code</strong> released by Lexin, such as the LexID dataset and the repositories at <a href='https://github.com/lab-lexin'>github.com/lab-lexin</a>, under the licence stated in each repository. For that material, section 5 does not apply and its licence governs;</li>
-<li><strong>print or save</strong> one copy of a page for personal, non-commercial use.</li>
-</ul>
-<p>For any other use, such as republishing an article, using a photo, or using Content in teaching material or a product, email a permission request to <a href='mailto:{email}'>{email}</a>. State the material, the purpose and the medium. Permission is valid only in writing.</p>`,
+<ol class='ayat'>
+<li>Clause 5 is without prejudice to the limitations on copyright provided by law. To the extent permitted by applicable law, the User may:
+<ol type='a'>
+<li>quote part of the Content for the purposes of education, research, scientific writing, the preparation of reports, criticism or the review of an issue, provided that the source is fully cited and the legitimate interests of Lexin are not unreasonably prejudiced, as provided in Article 44(1) of the Copyright Law. The citation shall at a minimum state the title, “Lexin, Universitas Indonesia”, the page URL and the date of access;</li>
+<li>share links to Site pages, including on social media, provided that such links do not imply any endorsement by Lexin;</li>
+<li>use data and code released openly by Lexin, including the LexID dataset and the repositories at <a href='https://github.com/lab-lexin'>github.com/lab-lexin</a>, in accordance with the licence stated in each repository. Clause 5 shall not apply to such material, which shall be governed by its licence; and</li>
+<li>print or save a single copy of a Site page for personal, non-commercial use.</li>
+</ol></li>
+<li>Any use beyond paragraph (1), including the republication of articles, the use of photographs, or the use of Content in teaching material or products, shall be preceded by a written request for permission sent to <a href='mailto:{email}'>{email}</a>, specifying the material concerned, the purpose and the medium of use.</li>
+<li>Permission under paragraph (2) shall be valid only if granted by Lexin in writing.</li>
+</ol>`,
     },
     {
       id: 'privasi',
-      title: 'Privacy policy',
+      title: 'Privacy Policy',
       body: `
-<p>This section explains what personal data is processed when you use the Site, why, and your rights under the PDP Law. Our principle is to collect as little as possible.</p>
-<h3>7.1 What we do not do</h3>
-<p>The Site has no accounts, sign-ups, forms, comments or payments. We do not sell personal data, show advertising, or use your data for advertising profiles.</p>
-<h3>7.2 Data we process</h3>
-<ul>
-<li><strong>Visit statistics (Google Analytics 4).</strong> Active only on the lexin.cs.ui.ac.id domain. It records the pages you open, the time of the visit, approximate location (country and city), device type, browser, operating system, referring site, and a random identifier stored in a cookie. According to Google, Google Analytics 4 does not log or store IP addresses. We use this data in aggregate to see which pages are read and to improve the Site. We do not combine it with data that identifies you.</li>
-<li><strong>Server logs.</strong> The Site is hosted by the Faculty of Computer Science, Universitas Indonesia. The web server may record your IP address, time of access, requested page, and browser user agent. These logs are used for security and troubleshooting.</li>
-<li><strong>Fonts (Google Fonts).</strong> When a page opens, your browser loads a font from Google’s servers. Google receives your IP address and browser user agent.</li>
-<li><strong>YouTube video.</strong> On the <a href='{url:produk/}'>Products</a> page, the Klaussa video loads from youtube-nocookie.com only after you press play. From then on, YouTube (Google) may process your data under its own policies. Other videos on the Site are served from the Site’s own server.</li>
-<li><strong>Email.</strong> If you email Lexin’s contact address, we receive your email address, name, message and attachments. We use them to reply to and follow up on your message. Email is handled on the Universitas Indonesia email service.</li>
-<li><strong>Members and participants.</strong> Member profiles (name, photo, role, education, publications) are published with the consent of the member. Event photos in Wawasan may show event participants.</li>
-</ul>
-<h3>7.3 Legal basis</h3>
-<p>Under Article 20(2) of the PDP Law, we process data on the basis of:</p>
-<ul>
-<li><strong>legitimate interest</strong> (point f) for visit statistics, server logs, font loading, and replying to emails you send. That interest is keeping the Site secure and useful and answering your messages;</li>
-<li><strong>consent</strong> (point a) for loading the YouTube video after you press play, and for published member profiles and photos.</li>
-</ul>
-<h3>7.4 Who receives data</h3>
-<ul>
-<li>Google LLC and its affiliates, for Google Analytics, Google Fonts and YouTube. Google may process data outside Indonesia, including in the United States. Google’s processing is governed by the <a href='https://policies.google.com/privacy'>Google Privacy Policy</a>.</li>
-<li>The Faculty of Computer Science and Universitas Indonesia, as operators of the hosting and email.</li>
-<li>Law enforcement or other parties, only when required by law or a court order.</li>
-</ul>
-<h3>7.5 Retention</h3>
-<p>Statistics are kept for the retention period set in Google Analytics and then deleted automatically. Server logs are kept under the Faculty of Computer Science’s policy. Emails are kept as long as needed to follow up on your message and under the Universitas Indonesia archive policy.</p>
+<h3>7.1 Scope and Principles</h3>
+<ol class='ayat'>
+<li>This Clause sets out the categories of Personal Data processed in connection with the use of the Site, the purposes of such processing, and the rights of the User as a Data Subject under the PDP Law.</li>
+<li>Lexin applies the principle of purpose limitation and processes Personal Data only to the extent necessary for the stated purposes.</li>
+<li>The Site does not provide accounts, registration, forms, comment sections or payments. Lexin does not sell Personal Data, display advertising, or use the User’s Personal Data for advertising profiles.</li>
+</ol>
+<h3>7.2 Personal Data Processed</h3>
+<p>The Personal Data processed through the Site comprises:</p>
+<ol type='a'>
+<li><strong>Visit statistics.</strong> The Site uses Google Analytics 4, which is enabled only on the lexin.cs.ui.ac.id domain. The data recorded comprises the pages accessed, the time of the visit, approximate location at country and city level, device type, browser, operating system, referring site, and a random identifier stored in a cookie. According to Google, Google Analytics 4 does not log or store IP addresses. Such data is used in aggregate form to determine which pages are read and to improve the Site, and is not combined with any data capable of identifying the User.</li>
+<li><strong>Server logs.</strong> The Site is hosted by the Faculty of Computer Science, Universitas Indonesia. The web server may record the IP address, time of access, requested page and browser user agent, which are used for security and technical troubleshooting purposes.</li>
+<li><strong>Font loading.</strong> When a page is opened, the User’s browser loads font files from Google Fonts servers, as a result of which Google receives the User’s IP address and browser user agent.</li>
+<li><strong>YouTube video.</strong> On the <a href='{url:produk/}'>Products</a> page, the Klaussa video is loaded from youtube-nocookie.com only after the User presses play. From that point, YouTube (Google) may process the User’s Personal Data under its own policies. Other videos on the Site are served from the Site’s own server.</li>
+<li><strong>Electronic mail.</strong> Where the User sends electronic mail to Lexin’s contact address, Lexin receives the User’s email address, name, message and attachments, which are used to respond to and follow up on the message. Electronic mail is handled through the Universitas Indonesia email service.</li>
+<li><strong>Member and participant data.</strong> Member profiles, comprising name, photograph, position, education and publications, are published with the consent of the member concerned. Event photographs in the Wawasan section may depict event participants.</li>
+</ol>
+<p>Search terms entered in the search box on the Publications page are processed within the User’s browser and are not transmitted to Lexin.</p>
+<h3>7.3 Legal Basis for Processing</h3>
+<p>Pursuant to Article 20(2) of the PDP Law, Lexin processes Personal Data on the basis of:</p>
+<ol type='a'>
+<li>the fulfilment of legitimate interests under point f, for visit statistics, server logs, font loading and responding to electronic mail, for the purpose of maintaining the security and usefulness of the Site and responding to the User’s messages; and</li>
+<li>valid explicit consent under point a, for loading the YouTube video after the User presses play, and for the publication of member profiles and photographs.</li>
+</ol>
+<h3>7.4 Disclosure to Other Parties</h3>
+<p>Personal Data may be accessed or received by:</p>
+<ol type='a'>
+<li>Google LLC and its affiliates, as providers of Google Analytics, Google Fonts and YouTube, which may process Personal Data outside the jurisdiction of the Republic of Indonesia, including in the United States, and whose processing is governed by the <a href='https://policies.google.com/privacy'>Google Privacy Policy</a>;</li>
+<li>the Faculty of Computer Science and Universitas Indonesia, as operators of the hosting and electronic mail services; and</li>
+<li>law enforcement authorities or other parties, solely where required by law or pursuant to a court order.</li>
+</ol>
+<h3>7.5 Retention Period</h3>
+<p>Visit statistics are retained for the retention period configured in Google Analytics and are thereafter deleted automatically. Server logs are retained in accordance with the policy of the Faculty of Computer Science. Electronic mail is retained for as long as necessary to follow up on the User’s message and in accordance with the records management policy of Universitas Indonesia.</p>
 <h3>7.6 Security</h3>
-<p>We limit the data we collect and who can access it. No system is fully secure. If a personal data protection failure occurs, we will give notice as required by Article 46 of the PDP Law.</p>
-<h3>7.7 Your rights</h3>
-<p>Under Articles 5 to 13 of the PDP Law, you have the right to:</p>
-<ul>
-<li>be informed about the processing of your personal data;</li>
-<li>access and obtain a copy of your personal data;</li>
-<li>complete, update and correct inaccurate data;</li>
-<li>have processing stopped, or have your data deleted or destroyed;</li>
-<li>withdraw consent you have given;</li>
-<li>delay or restrict processing;</li>
+<p>Lexin limits the Personal Data it collects and the persons who may access it. The User acknowledges that no electronic system is entirely free from risk. In the event of a failure of Personal Data protection, Lexin shall give notice in accordance with Article 46 of the PDP Law.</p>
+<h3>7.7 Rights of the Data Subject</h3>
+<ol class='ayat'>
+<li>Pursuant to Articles 5 to 13 of the PDP Law, the User as a Data Subject has the right to:
+<ol type='a'>
+<li>obtain information concerning the processing of their Personal Data;</li>
+<li>complete, update and/or rectify errors and/or inaccuracies in their Personal Data;</li>
+<li>access and obtain a copy of their Personal Data;</li>
+<li>terminate the processing of, delete and/or destroy their Personal Data;</li>
+<li>withdraw consent previously given to the processing of their Personal Data;</li>
 <li>object to decisions based solely on automated processing;</li>
-<li>sue and receive compensation for violations in the processing of your personal data;</li>
-<li>obtain and use your personal data in a commonly used or machine-readable format.</li>
-</ul>
-<p>To use these rights, email <a href='mailto:{email}'>{email}</a> with the subject “Lexin · Personal data”. Members or event participants who want their profile or photo changed or removed can use the same address. We may ask for more information to confirm that the request comes from the data subject. For data held by Google, you can also use the settings in your Google account.</p>
-<h3>7.8 Children</h3>
-<p>The Site is not directed at children. We do not knowingly collect personal data from children. If you are a parent or guardian and learn that your child has sent us personal data, contact us and we will delete it.</p>`,
+<li>suspend or restrict the processing of their Personal Data proportionately to the purpose of processing;</li>
+<li>sue and receive compensation for violations in the processing of their Personal Data; and</li>
+<li>obtain and/or use their Personal Data in a structured and/or commonly used or machine-readable format.</li>
+</ol></li>
+<li>Requests to exercise the rights referred to in paragraph (1) shall be submitted by electronic mail to <a href='mailto:{email}'>{email}</a> under the subject “Lexin · Personal Data”. Members or event participants wishing to have their profile or photograph amended or removed may submit a request to the same address.</li>
+<li>Lexin reserves the right to request such additional information as is necessary to verify that a request has been made by the Data Subject concerned.</li>
+<li>In respect of Personal Data held by Google, the User may also use the settings available in the User’s Google account.</li>
+</ol>
+<h3>7.8 Personal Data of Children</h3>
+<p>The Site is not directed at children, and Lexin does not knowingly process the Personal Data of children. Where a parent or guardian becomes aware that a child in their care has provided Personal Data to Lexin, that parent or guardian may contact Lexin to request its deletion.</p>`,
     },
     {
       id: 'cookie',
-      title: 'Cookies and browser storage',
+      title: 'Cookies and Browser Storage',
       body: `
-<p>The Site uses a small number of cookies and browser storage:</p>
+<ol class='ayat'>
+<li>The Site uses a limited number of cookies and browser storage items, as set out in the following table:
 <div class='tbl'><table>
-<thead><tr><th>Name</th><th>Set by</th><th>Purpose</th><th>Duration</th></tr></thead>
+<thead><tr><th>Name</th><th>Provider</th><th>Purpose</th><th>Duration</th></tr></thead>
 <tbody>
-<tr><td><code>_ga</code></td><td>Google Analytics</td><td>Distinguishes visitors at random for statistics</td><td>2 years</td></tr>
-<tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google Analytics</td><td>Keeps the state of a visit session</td><td>2 years</td></tr>
-<tr><td>Session storage</td><td>The Site</td><td>Remembers your scroll position when you switch language. Never sent to a server</td><td>Until the tab closes</td></tr>
-<tr><td>YouTube cookies</td><td>YouTube</td><td>Only after you play the video on the Products page</td><td>Per YouTube’s policy</td></tr>
-</tbody></table></div>
-<p>Google Analytics cookies are set only on the official lexin.cs.ui.ac.id domain. You can refuse or delete cookies in your browser settings, block third-party cookies, or install the <a href='https://tools.google.com/dlpage/gaoptout'>Google Analytics Opt-out Browser Add-on</a>. The Site works fully without cookies.</p>`,
+<tr><td><code>_ga</code></td><td>Google Analytics</td><td>Distinguishes visitors at random for statistical purposes</td><td>2 years</td></tr>
+<tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google Analytics</td><td>Maintains the state of a visit session</td><td>2 years</td></tr>
+<tr><td>Session storage</td><td>The Site</td><td>Retains the scroll position when the User switches language, without transmission to any server</td><td>Until the browser tab is closed</td></tr>
+<tr><td>YouTube cookies</td><td>YouTube</td><td>Set only after the User plays the video on the Products page</td><td>In accordance with YouTube’s policy</td></tr>
+</tbody></table></div></li>
+<li>Google Analytics cookies are set only on the official lexin.cs.ui.ac.id domain.</li>
+<li>The User may refuse or delete cookies through the browser settings, block third-party cookies, or install the <a href='https://tools.google.com/dlpage/gaoptout'>Google Analytics Opt-out Browser Add-on</a>. Refusing cookies does not impair the functionality of the Site.</li>
+</ol>`,
     },
     {
       id: 'pihak-ketiga',
-      title: 'Third-party links and services',
+      title: 'Third-Party Links and Services',
       body: `
-<p>The Site links to other sites and services, such as GitHub, journal publishers, government websites, partner websites, YouTube, and the Klaussa and FiskalLink websites. These links are provided for convenience. We do not control and are not responsible for their content, security, availability or privacy practices. Your use of a third-party site is governed by that site’s own terms.</p>`,
+<ol class='ayat'>
+<li>The Site contains links to third-party websites and services, including GitHub, journal publishers, government websites, partner websites, YouTube, and the Klaussa and FiskalLink websites. Such links are provided solely for the User’s convenience.</li>
+<li>Lexin neither controls nor accepts responsibility for the content, security, availability or personal data protection practices of third-party websites and services.</li>
+<li>The use of third-party websites and services is governed by the terms and conditions of the relevant third party.</li>
+</ol>`,
     },
     {
       id: 'akurasi',
-      title: 'Accuracy and availability',
+      title: 'Accuracy and Availability of Content',
       body: `
-<p>Content is provided “as is” and “as available”. We try to keep it correct, but we do not guarantee that it is complete, accurate, current, or fit for any particular purpose.</p>
-<p>Information about product status, pilots, partners, funding, events and participation opportunities may change without notice. We may change, move or remove Content, and suspend or discontinue all or part of the Site, temporarily or permanently, without notice and without liability to you.</p>
-<p>If you find an error, tell us at <a href='mailto:{email}'>{email}</a>.</p>`,
+<ol class='ayat'>
+<li>The Content is provided on an “as is” and “as available” basis. Lexin endeavours to keep the Content accurate but gives no warranty, whether express or implied, that the Content is complete, accurate, current or fit for any particular purpose.</li>
+<li>Information concerning product status, pilots, partners, funding, events and participation opportunities is subject to change at any time without prior notice.</li>
+<li>Lexin reserves the right to amend, relocate or remove any Content, and to suspend or discontinue all or any part of the Site, whether temporarily or permanently, without prior notice and without any liability to the User.</li>
+<li>Any User who identifies an error in the Content may report it to <a href='mailto:{email}'>{email}</a>.</li>
+</ol>`,
     },
     {
       id: 'tanggung-jawab',
-      title: 'Limitation of liability',
+      title: 'Limitation of Liability',
       body: `
-<p>To the extent permitted by applicable law, Lexin, Universitas Indonesia, the Faculty of Computer Science, and Lexin’s members, researchers and partners are not liable for any loss arising from or related to:</p>
-<ul>
+<ol class='ayat'>
+<li>To the fullest extent permitted by applicable law, Lexin, Universitas Indonesia, the Faculty of Computer Science, and Lexin’s members, researchers and partners shall not be liable for any loss of any kind arising out of or in connection with:
+<ol type='a'>
 <li>the use of, or inability to use, the Site;</li>
-<li>decisions or actions you take based on the Content or on Derivative Product output;</li>
-<li>errors, omissions or delayed updates in the Content;</li>
-<li>disruption, viruses or unauthorised access to the Site;</li>
-<li>third-party content or conduct, including linked sites.</li>
-</ul>
-<p>This covers direct, indirect, incidental, special and consequential loss, including loss of profit, data, opportunity or reputation, even if we were told such loss was possible. It does not limit any liability that cannot be limited by law.</p>`,
+<li>any decision or action taken by the User in reliance on the Content or on the output of any Derivative Product;</li>
+<li>any error, omission or delay in updating the Content;</li>
+<li>any disruption, virus or unauthorised access affecting the Site; and/or</li>
+<li>the content or conduct of any third party, including linked websites.</li>
+</ol></li>
+<li>The limitation in paragraph (1) extends to direct, indirect, incidental, special and consequential loss, including loss of profit, data, opportunity or reputation, even where Lexin has been advised of the possibility of such loss.</li>
+<li>Nothing in this Clause shall limit any liability that cannot be limited under applicable law.</li>
+</ol>`,
     },
     {
       id: 'ganti-rugi',
-      title: 'Indemnity',
+      title: 'Release and Indemnity',
       body: `
-<p>You agree to hold harmless Lexin, Universitas Indonesia, and Lexin’s members and researchers from claims, losses and costs, including reasonable legal fees, arising from your breach of these Terms, your infringement of the rights of others, or your breach of the law while using the Site or Content.</p>`,
+<p>The User agrees to release and hold harmless Lexin, Universitas Indonesia, and Lexin’s members and researchers from and against any and all claims, actions, losses and costs, including reasonable legal fees, and to indemnify them for any loss, arising from the User’s breach of these Terms and Conditions, infringement of the rights of any third party, or breach of any law or regulation in connection with the use of the Site or the Content.</p>`,
     },
     {
       id: 'kiriman',
-      title: 'Feedback and material you send',
+      title: 'Feedback and Material Submitted by Users',
       body: `
-<p>If you send us feedback, ideas, research proposals, data or other material without a written agreement:</p>
-<ul>
-<li>you warrant that you have the right to send it and that it does not infringe anyone’s rights;</li>
-<li>we have no duty to keep it confidential;</li>
-<li>we may use feedback and general ideas to improve the Site, our research or Derivative Products, with no obligation to pay you;</li>
-<li>you keep the copyright in any work you send.</li>
-</ul>
-<p>Do not send confidential information, case files, or other people’s personal data through a general email address. If a collaboration needs an exchange of confidential information, we will sign a confidentiality agreement first.</p>`,
+<ol class='ayat'>
+<li>Where the User submits feedback, ideas, research proposals, data or other material to Lexin in the absence of a written agreement, the following shall apply:
+<ol type='a'>
+<li>the User warrants that the User is entitled to submit such material and that it does not infringe the rights of any party;</li>
+<li>Lexin shall be under no obligation to keep such material confidential;</li>
+<li>Lexin may use general feedback and ideas to develop the Site, its research or Derivative Products, without any obligation to provide compensation; and</li>
+<li>copyright in any work submitted by the User shall remain with the User.</li>
+</ol></li>
+<li>The User is prohibited from submitting confidential information, case files or the Personal Data of third parties through Lexin’s general electronic mail address.</li>
+<li>Where a collaboration requires the exchange of confidential information, the parties shall first execute a confidentiality agreement.</li>
+</ol>`,
     },
     {
       id: 'kerja-sama',
-      title: 'Events, collaboration and participation',
+      title: 'Events, Collaboration and Participation',
       body: `
-<p>Information on events, participation programmes and collaboration opportunities on the Site is an invitation to talk. It is not a binding offer. Research collaboration, training, studies or use of a new product become binding only under a written agreement signed by authorised parties. If that agreement differs from these Terms, the agreement prevails.</p>`,
+<ol class='ayat'>
+<li>Information concerning events, participation programmes and collaboration opportunities published on the Site constitutes an invitation to enter into discussion. Such information does not constitute a binding offer.</li>
+<li>Research collaboration, training, studies or the use of new products shall become binding only upon the execution of a written agreement signed by duly authorised parties.</li>
+<li>In the event of any inconsistency between an agreement referred to in paragraph (2) and these Terms and Conditions, that agreement shall prevail.</li>
+</ol>`,
     },
     {
       id: 'hukum',
-      title: 'Governing law and disputes',
+      title: 'Governing Law and Dispute Resolution',
       body: `
-<p>These Terms are governed by and interpreted under the laws of the Republic of Indonesia.</p>
-<p>Any dispute arising from or related to these Terms is first settled by consultation. The party raising the dispute notifies the other party in writing. If the dispute is not settled within 30 days of that notice, it is settled by the Depok District Court (Pengadilan Negeri Depok).</p>`,
+<ol class='ayat'>
+<li>These Terms and Conditions shall be governed by and construed in accordance with the laws of the Republic of Indonesia.</li>
+<li>Any dispute arising out of or in connection with these Terms and Conditions shall first be settled amicably through deliberation to reach consensus. The party raising the dispute shall give written notice thereof to the other party.</li>
+<li>Should the dispute not be resolved within 30 (thirty) calendar days of the date of the notice referred to in paragraph (2), the parties agree to submit the dispute to the Depok District Court (Pengadilan Negeri Depok).</li>
+</ol>`,
     },
     {
       id: 'perubahan',
-      title: 'Changes to these terms',
+      title: 'Amendments to these Terms and Conditions',
       body: `
-<p>We may change these Terms at any time. The latest version is always on this page, with the “Last updated” date at the top. For material changes, we will show a notice on the Site. If you keep using the Site after a change takes effect, you accept the new Terms.</p>`,
+<ol class='ayat'>
+<li>Lexin reserves the right to amend, supplement or revoke all or any part of these Terms and Conditions at any time.</li>
+<li>The current version of these Terms and Conditions shall at all times be published on this page, with the date of the latest update shown at the top of the page. In the case of material amendments, Lexin shall give notice through the Site.</li>
+<li>Continued use of the Site after an amendment takes effect shall constitute the User’s acceptance of the amended Terms and Conditions.</li>
+</ol>`,
     },
     {
       id: 'lain-lain',
-      title: 'General',
+      title: 'Miscellaneous',
       body: `
-<ul>
-<li><strong>Language.</strong> These Terms are available in Indonesian and English. If the two versions differ, the Indonesian version prevails.</li>
-<li><strong>Severability.</strong> If any part of these Terms is held invalid or unenforceable, the rest remains in effect.</li>
-<li><strong>No waiver.</strong> If we do not enforce a right or provision, we do not waive it.</li>
-<li><strong>Assignment.</strong> You may not transfer your rights or obligations under these Terms without our written consent.</li>
-<li><strong>Entire terms.</strong> These Terms, together with the product terms and written agreements referred to above, are the entire arrangement between you and Lexin about the Site.</li>
-</ul>`,
+<ol class='ayat'>
+<li><strong>Language.</strong> These Terms and Conditions are made in the Indonesian and English languages. In the event of any discrepancy in interpretation, the Indonesian version shall prevail.</li>
+<li><strong>Severability.</strong> If any provision of these Terms and Conditions is held to be invalid, void or unenforceable, the remaining provisions shall remain in full force and effect.</li>
+<li><strong>Waiver.</strong> No failure or delay by Lexin in exercising any right or enforcing any provision shall operate as a waiver of that right or provision.</li>
+<li><strong>Assignment.</strong> The User is prohibited from assigning or transferring any of its rights and/or obligations under these Terms and Conditions to any other party without Lexin’s prior written consent.</li>
+<li><strong>Entire Arrangement.</strong> These Terms and Conditions, together with the product terms of use and the written agreements referred to in Clauses 3 and 14, constitute the entire arrangement between the User and Lexin in respect of the Site.</li>
+</ol>`,
     },
     {
       id: 'kontak',
-      title: 'Contact',
+      title: 'Correspondence Address',
       body: `
-<p>Send questions about these Terms, permission requests, copyright infringement reports and personal data requests to:</p>
+<p>Enquiries concerning these Terms and Conditions, requests for permission, reports of copyright infringement and requests relating to Personal Data shall be addressed to:</p>
 <p><strong>Lexin, Center for Legal Informatics</strong><br />Faculty of Computer Science, Universitas Indonesia<br />Kampus UI Depok, Depok, West Java 16424, Indonesia<br />Email: <a href='mailto:{email}'>{email}</a></p>
-<p>See also the <a href='{url:kontak/}'>Contact</a> page.</p>`,
+<p>Further contact details are available on the <a href='{url:kontak/}'>Contact</a> page.</p>`,
     },
   ],
 };
