@@ -7,7 +7,7 @@
 // sessionStorage). If you add a form, a tracker or a new embed, update the privacy section too.
 // Keep the Indonesian and English versions in step, and change `updated` on every edit.
 
-export interface Section { id: string; title: string; body: string }
+export interface Section { id: string; /** HTML allowed (for <em>). */ title: string; body: string }
 export interface Terms {
   title: string;
   intro: string;
@@ -78,7 +78,7 @@ const id: Terms = {
 <li>jangan memakai keluaran sebagai satu-satunya dasar keputusan yang berdampak hukum, keuangan, atau pada hak orang lain.</li>
 </ul>
 <p>Klaussa, FiskalLink, dan Produk Turunan lain yang dioperasikan sebagai layanan tersendiri memiliki syarat penggunaan dan kebijakan privasi masing-masing. Untuk penggunaan produk tersebut, syarat produk itulah yang berlaku. Ketentuan ini tetap berlaku untuk informasi tentang produk tersebut yang ada di Situs.</p>
-<p>Kajian, rekomendasi kebijakan, atau pendampingan yang Lexin berikan kepada instansi berdasarkan perjanjian tertulis tunduk pada perjanjian itu. Kajian tersebut adalah kajian akademik, bukan nasihat hukum dari advokat.</p>`,
+<p>Kajian, rekomendasi kebijakan, atau pendampingan yang Lexin berikan kepada instansi berdasarkan perjanjian tertulis tunduk pada perjanjian itu. Kajian tersebut adalah kajian akademik. Kajian itu tidak termasuk nasihat hukum dari advokat.</p>`,
     },
     {
       id: 'kekayaan-intelektual',
@@ -117,7 +117,7 @@ const id: Terms = {
 <li>memakai Konten untuk melatih, menyetel (<em>fine-tuning</em>), atau mengevaluasi model AI atau <em>machine learning</em>, atau untuk membangun <em>dataset</em>, basis pengetahuan, atau indeks <em>retrieval</em>;</li>
 <li>memakai nama, logo, atau identitas visual Lexin atau Universitas Indonesia dengan cara yang menyiratkan kerja sama, dukungan, atau afiliasi yang tidak ada;</li>
 <li>menghapus, menyembunyikan, atau mengubah pemberitahuan hak cipta, atribusi, kredit foto, atau keterangan sumber;</li>
-<li>mengganggu keamanan atau kinerja Situs, termasuk mencoba masuk ke sistem tanpa hak, menyebarkan perangkat lunak berbahaya, membebani server secara berlebihan, atau melakukan uji penetrasi tanpa izin;</li>
+<li>mengganggu keamanan atau kinerja Situs, termasuk mencoba masuk ke sistem tanpa hak, menyebarkan perangkat lunak berbahaya, membebani <em>server</em> secara berlebihan, atau melakukan uji penetrasi tanpa izin;</li>
 <li>memakai Situs atau Konten untuk perbuatan yang melanggar hukum, menyesatkan, atau merugikan orang lain.</li>
 </ol>
 <p>Pelanggaran atas larangan ini dapat ditindak dengan upaya hukum perdata maupun pidana sesuai UU Hak Cipta, UU ITE, dan peraturan lain yang berlaku. Kami juga dapat memblokir akses dari pihak yang melanggar.</p>`,
@@ -130,7 +130,7 @@ const id: Terms = {
 <ul>
 <li><strong>mengutip sebagian kecil</strong> Konten untuk pendidikan, penelitian, penulisan karya ilmiah, laporan, kritik, atau tinjauan, dengan menyebut sumber secara lengkap dan tanpa merugikan kepentingan yang wajar dari Lexin (Pasal 44 ayat (1) UU Hak Cipta). Sebutkan judul, “Lexin, Universitas Indonesia”, alamat URL halaman, dan tanggal akses;</li>
 <li><strong>membagikan tautan</strong> ke halaman Situs, termasuk di media sosial, selama tautan itu tidak menyiratkan dukungan dari Lexin;</li>
-<li><strong>memakai data dan kode terbuka</strong> yang Lexin rilis, misalnya <em>dataset</em> LexID dan repositori di <a href='https://github.com/lab-lexin'>github.com/lab-lexin</a>, sesuai lisensi yang tercantum di masing-masing repositori. Untuk materi tersebut, lisensinya yang berlaku, bukan bagian 5;</li>
+<li><strong>memakai data dan kode terbuka</strong> yang Lexin rilis, misalnya <em>dataset</em> LexID dan repositori di <a href='https://github.com/lab-lexin'>github.com/lab-lexin</a>, sesuai lisensi yang tercantum di masing-masing repositori. Untuk materi tersebut, bagian 5 tidak berlaku dan lisensinya yang menentukan;</li>
 <li><strong>mencetak atau menyimpan</strong> satu salinan halaman untuk keperluan pribadi yang tidak komersial.</li>
 </ul>
 <p>Untuk penggunaan lain, misalnya menerbitkan ulang artikel, memakai foto, atau memakai Konten dalam bahan ajar atau produk, kirim permintaan izin ke <a href='mailto:{email}'>{email}</a>. Sebutkan materi yang ingin dipakai, tujuan, dan medianya. Izin hanya sah jika diberikan secara tertulis.</p>`,
@@ -145,18 +145,17 @@ const id: Terms = {
 <h3>7.2 Data yang diproses</h3>
 <ul>
 <li><strong>Statistik kunjungan (Google Analytics 4).</strong> Hanya aktif di domain lexin.cs.ui.ac.id. Data yang tercatat: halaman yang dibuka, waktu kunjungan, perkiraan lokasi (negara dan kota), jenis perangkat, peramban (<em>browser</em>), sistem operasi, situs asal kunjungan (<em>referrer</em>), dan pengenal acak yang disimpan dalam <em>cookie</em>. Menurut Google, Google Analytics 4 tidak mencatat atau menyimpan alamat IP. Kami memakai data ini dalam bentuk agregat untuk mengetahui halaman mana yang dibaca dan memperbaiki isi Situs. Kami tidak menggabungkannya dengan data yang dapat mengidentifikasi Anda.</li>
-<li><strong>Log server.</strong> Situs di-<em>host</em> oleh Fakultas Ilmu Komputer Universitas Indonesia. Server web dapat mencatat alamat IP, waktu akses, halaman yang diminta, dan <em>user agent</em> peramban. Log ini dipakai untuk keamanan dan pemecahan masalah teknis.</li>
-<li><strong>Huruf (Google Fonts).</strong> Saat halaman dibuka, peramban Anda memuat huruf dari server Google. Google menerima alamat IP dan <em>user agent</em> peramban Anda.</li>
-<li><strong>Video YouTube.</strong> Di halaman <a href='{url:produk/}'>Produk</a>, video Klaussa dimuat dari youtube-nocookie.com hanya setelah Anda menekan tombol putar. Setelah itu, YouTube (Google) dapat memproses data Anda sesuai kebijakannya. Video lain di Situs disimpan di server Situs sendiri.</li>
+<li><strong>Log <em>server</em>.</strong> Situs di-<em>host</em> oleh Fakultas Ilmu Komputer Universitas Indonesia. <em>Server</em> web dapat mencatat alamat IP, waktu akses, halaman yang diminta, dan <em>user agent</em> peramban. Log ini dipakai untuk keamanan dan pemecahan masalah teknis.</li>
+<li><strong>Huruf (Google Fonts).</strong> Saat halaman dibuka, peramban Anda memuat huruf dari <em>server</em> Google. Google menerima alamat IP dan <em>user agent</em> peramban Anda.</li>
+<li><strong>Video YouTube.</strong> Di halaman <a href='{url:produk/}'>Produk</a>, video Klaussa dimuat dari youtube-nocookie.com hanya setelah Anda menekan tombol putar. Setelah itu, YouTube (Google) dapat memproses data Anda sesuai kebijakannya. Video lain di Situs disimpan di <em>server</em> Situs sendiri.</li>
 <li><strong>Email.</strong> Jika Anda mengirim email ke alamat kontak Lexin, kami menerima alamat email, nama, isi pesan, dan lampiran Anda. Data ini dipakai untuk membalas dan menindaklanjuti pesan Anda. Email dikelola di layanan email Universitas Indonesia.</li>
 <li><strong>Data anggota dan peserta.</strong> Profil anggota (nama, foto, jabatan, pendidikan, publikasi) ditampilkan dengan persetujuan anggota yang bersangkutan. Foto kegiatan di Wawasan dapat memperlihatkan peserta acara.</li>
 </ul>
 <h3>7.3 Dasar pemrosesan</h3>
-<p>Sesuai Pasal 20 UU PDP, kami memproses data atas dasar:</p>
+<p>Sesuai Pasal 20 ayat (2) UU PDP, kami memproses data atas dasar:</p>
 <ul>
-<li><strong>kepentingan yang sah</strong> untuk statistik kunjungan, log server, dan pemuatan huruf, yaitu menjaga Situs tetap aman dan berguna;</li>
-<li><strong>permintaan atau tindakan Anda sendiri</strong> saat Anda mengirim email atau memutar video;</li>
-<li><strong>persetujuan</strong> untuk profil anggota dan foto yang dipublikasikan.</li>
+<li><strong>kepentingan yang sah</strong> (huruf f) untuk statistik kunjungan, log <em>server</em>, pemuatan huruf, dan membalas email yang Anda kirim. Kepentingan itu adalah menjaga Situs tetap aman dan berguna serta menanggapi pesan Anda;</li>
+<li><strong>persetujuan</strong> (huruf a) untuk memuat video YouTube setelah Anda menekan tombol putar, serta untuk profil anggota dan foto yang dipublikasikan.</li>
 </ul>
 <h3>7.4 Pihak yang menerima data</h3>
 <ul>
@@ -165,7 +164,7 @@ const id: Terms = {
 <li>Instansi penegak hukum atau pihak lain, hanya jika diwajibkan peraturan perundang-undangan atau perintah pengadilan.</li>
 </ul>
 <h3>7.5 Lama penyimpanan</h3>
-<p>Data statistik disimpan sesuai batas retensi yang diatur di Google Analytics, lalu dihapus otomatis. Log server disimpan sesuai kebijakan Fakultas Ilmu Komputer. Email disimpan selama diperlukan untuk menindaklanjuti pesan Anda dan sesuai kebijakan arsip Universitas Indonesia.</p>
+<p>Data statistik disimpan sesuai batas retensi yang diatur di Google Analytics, lalu dihapus otomatis. Log <em>server</em> disimpan sesuai kebijakan Fakultas Ilmu Komputer. Email disimpan selama diperlukan untuk menindaklanjuti pesan Anda dan sesuai kebijakan arsip Universitas Indonesia.</p>
 <h3>7.6 Keamanan</h3>
 <p>Kami membatasi data yang dikumpulkan dan membatasi akses ke data tersebut. Tidak ada sistem yang sepenuhnya aman. Jika terjadi kegagalan pelindungan data pribadi, kami akan memberi tahu sesuai Pasal 46 UU PDP.</p>
 <h3>7.7 Hak Anda</h3>
@@ -178,7 +177,8 @@ const id: Terms = {
 <li>menarik kembali persetujuan yang sudah Anda berikan;</li>
 <li>menunda atau membatasi pemrosesan;</li>
 <li>mengajukan keberatan atas keputusan yang diambil hanya berdasarkan pemrosesan otomatis;</li>
-<li>menggugat dan menerima ganti rugi atas pelanggaran pemrosesan data pribadi Anda.</li>
+<li>menggugat dan menerima ganti rugi atas pelanggaran pemrosesan data pribadi Anda;</li>
+<li>mendapatkan dan menggunakan data pribadi Anda dalam format yang lazim dipakai atau dapat dibaca sistem elektronik.</li>
 </ul>
 <p>Untuk memakai hak ini, kirim email ke <a href='mailto:{email}'>{email}</a> dengan subjek “Lexin · Data pribadi”. Anggota atau peserta acara yang ingin profil atau fotonya diubah atau dihapus dapat memakai alamat yang sama. Kami dapat meminta informasi tambahan untuk memastikan permintaan datang dari pemilik data. Untuk data yang dipegang Google, Anda juga dapat memakai pengaturan di akun Google Anda.</p>
 <h3>7.8 Anak</h3>
@@ -186,7 +186,7 @@ const id: Terms = {
     },
     {
       id: 'cookie',
-      title: 'Cookie dan penyimpanan di peramban',
+      title: '<em>Cookie</em> dan penyimpanan di peramban',
       body: `
 <p>Situs memakai sedikit <em>cookie</em> dan penyimpanan peramban:</p>
 <div class='tbl'><table>
@@ -194,7 +194,7 @@ const id: Terms = {
 <tbody>
 <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Membedakan pengunjung secara acak untuk statistik</td><td>2 tahun</td></tr>
 <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google Analytics</td><td>Menyimpan status sesi kunjungan</td><td>2 tahun</td></tr>
-<tr><td>Penyimpanan sesi</td><td>Situs</td><td>Mengingat posisi gulir saat Anda berganti bahasa. Tidak dikirim ke server</td><td>Sampai tab ditutup</td></tr>
+<tr><td>Penyimpanan sesi</td><td>Situs</td><td>Mengingat posisi gulir saat Anda berganti bahasa. Tidak dikirim ke <em>server</em></td><td>Sampai <em>tab</em> ditutup</td></tr>
 <tr><td><em>Cookie</em> YouTube</td><td>YouTube</td><td>Hanya setelah Anda memutar video di halaman Produk</td><td>Menurut kebijakan YouTube</td></tr>
 </tbody></table></div>
 <p><em>Cookie</em> Google Analytics hanya dipasang di domain resmi lexin.cs.ui.ac.id. Anda dapat menolak atau menghapus <em>cookie</em> lewat pengaturan peramban, memblokir <em>cookie</em> pihak ketiga, atau memasang <a href='https://tools.google.com/dlpage/gaoptout'>Google Analytics Opt-out Browser Add-on</a>. Situs tetap dapat dipakai sepenuhnya tanpa <em>cookie</em>.</p>`,
@@ -250,7 +250,7 @@ const id: Terms = {
       id: 'kerja-sama',
       title: 'Acara, kerja sama, dan partisipasi',
       body: `
-<p>Informasi acara, program partisipasi, dan peluang kerja sama di Situs adalah undangan untuk berdiskusi, bukan penawaran yang mengikat. Kerja sama riset, pelatihan, kajian, atau penggunaan produk baru mengikat setelah ada perjanjian tertulis yang ditandatangani pihak yang berwenang. Jika ada perbedaan antara perjanjian tersebut dan Ketentuan ini, perjanjian tersebut yang berlaku.</p>`,
+<p>Informasi acara, program partisipasi, dan peluang kerja sama di Situs adalah undangan untuk berdiskusi. Informasi tersebut tidak merupakan penawaran yang mengikat. Kerja sama riset, pelatihan, kajian, atau penggunaan produk baru mengikat setelah ada perjanjian tertulis yang ditandatangani pihak yang berwenang. Jika ada perbedaan antara perjanjian tersebut dan Ketentuan ini, perjanjian tersebut yang berlaku.</p>`,
     },
     {
       id: 'hukum',
@@ -345,7 +345,7 @@ const en: Terms = {
 <li>do not use any output as the only basis for a decision with legal or financial effect, or one that affects the rights of others.</li>
 </ul>
 <p>Klaussa, FiskalLink and other Derivative Products that run as separate services have their own terms of use and privacy policies. Those terms govern your use of the product. These Terms still apply to the information about those products on the Site.</p>
-<p>Studies, policy recommendations or assistance that Lexin provides to an institution under a written agreement are governed by that agreement. Such studies are academic work, not legal advice from an advocate.</p>`,
+<p>Studies, policy recommendations or assistance that Lexin provides to an institution under a written agreement are governed by that agreement. Such studies are academic work. They are not legal advice from an advocate.</p>`,
     },
     {
       id: 'kekayaan-intelektual',
@@ -397,7 +397,7 @@ const en: Terms = {
 <ul>
 <li><strong>quote small parts</strong> of the Content for education, research, academic writing, reports, criticism or review, with full attribution and without unreasonably harming Lexin’s legitimate interests (Article 44(1) of the Copyright Law). Cite the title, “Lexin, Universitas Indonesia”, the page URL, and the date of access;</li>
 <li><strong>share links</strong> to Site pages, including on social media, provided the link does not suggest endorsement by Lexin;</li>
-<li><strong>use open data and code</strong> released by Lexin, such as the LexID dataset and the repositories at <a href='https://github.com/lab-lexin'>github.com/lab-lexin</a>, under the licence stated in each repository. For that material, its licence applies instead of section 5;</li>
+<li><strong>use open data and code</strong> released by Lexin, such as the LexID dataset and the repositories at <a href='https://github.com/lab-lexin'>github.com/lab-lexin</a>, under the licence stated in each repository. For that material, section 5 does not apply and its licence governs;</li>
 <li><strong>print or save</strong> one copy of a page for personal, non-commercial use.</li>
 </ul>
 <p>For any other use, such as republishing an article, using a photo, or using Content in teaching material or a product, email a permission request to <a href='mailto:{email}'>{email}</a>. State the material, the purpose and the medium. Permission is valid only in writing.</p>`,
@@ -419,11 +419,10 @@ const en: Terms = {
 <li><strong>Members and participants.</strong> Member profiles (name, photo, role, education, publications) are published with the consent of the member. Event photos in Wawasan may show event participants.</li>
 </ul>
 <h3>7.3 Legal basis</h3>
-<p>Under Article 20 of the PDP Law, we process data on the basis of:</p>
+<p>Under Article 20(2) of the PDP Law, we process data on the basis of:</p>
 <ul>
-<li><strong>legitimate interest</strong> for visit statistics, server logs and font loading, namely keeping the Site secure and useful;</li>
-<li><strong>your own request or action</strong> when you send an email or play a video;</li>
-<li><strong>consent</strong> for published member profiles and photos.</li>
+<li><strong>legitimate interest</strong> (point f) for visit statistics, server logs, font loading, and replying to emails you send. That interest is keeping the Site secure and useful and answering your messages;</li>
+<li><strong>consent</strong> (point a) for loading the YouTube video after you press play, and for published member profiles and photos.</li>
 </ul>
 <h3>7.4 Who receives data</h3>
 <ul>
@@ -445,7 +444,8 @@ const en: Terms = {
 <li>withdraw consent you have given;</li>
 <li>delay or restrict processing;</li>
 <li>object to decisions based solely on automated processing;</li>
-<li>sue and receive compensation for violations in the processing of your personal data.</li>
+<li>sue and receive compensation for violations in the processing of your personal data;</li>
+<li>obtain and use your personal data in a commonly used or machine-readable format.</li>
 </ul>
 <p>To use these rights, email <a href='mailto:{email}'>{email}</a> with the subject “Lexin · Personal data”. Members or event participants who want their profile or photo changed or removed can use the same address. We may ask for more information to confirm that the request comes from the data subject. For data held by Google, you can also use the settings in your Google account.</p>
 <h3>7.8 Children</h3>
@@ -517,7 +517,7 @@ const en: Terms = {
       id: 'kerja-sama',
       title: 'Events, collaboration and participation',
       body: `
-<p>Information on events, participation programmes and collaboration opportunities on the Site is an invitation to talk, not a binding offer. Research collaboration, training, studies or use of a new product become binding only under a written agreement signed by authorised parties. If that agreement differs from these Terms, the agreement prevails.</p>`,
+<p>Information on events, participation programmes and collaboration opportunities on the Site is an invitation to talk. It is not a binding offer. Research collaboration, training, studies or use of a new product become binding only under a written agreement signed by authorised parties. If that agreement differs from these Terms, the agreement prevails.</p>`,
     },
     {
       id: 'hukum',
