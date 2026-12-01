@@ -116,6 +116,16 @@
     "credit": {
       "id": "Dok. AIPS",
       "en": "Documentation: AIPS"
+    },
+    "seo": {
+      "en": {
+        "title": "FiskalLink among five AIPS 2026 finalists | Lexin UI",
+        "description": "FiskalLink, a budget-tracing AI from the Klaussa team at Lexin, was presented at AIPS Demo Day 2026 and made the five finalists who received awards."
+      },
+      "id": {
+        "title": "FiskalLink masuk lima finalis AIPS 2026 | Lexin UI",
+        "description": "FiskalLink, sistem AI penelusur anggaran dari tim Klaussa di Lexin, dipresentasikan di AIPS Demo Day 2026 dan masuk lima finalis penerima penghargaan."
+      }
     }
   },
   {
@@ -148,12 +158,12 @@
       "id": [
         "Asas fiksi hukum menuntut semua peraturan bisa diakses publik. Tetapi pencarian berbasis teks sering gagal saat pertanyaannya bergantung pada hubungan antardokumen, misalnya peraturan mana yang mengubah atau mencabut peraturan lain. Penyebabnya, hubungan itu tidak tercatat secara eksplisit.",
         "LexID menjawabnya lewat knowledge graph yang memuat metadata hukum sekaligus isi semantik pasal-pasalnya, dimodelkan dengan ontologi LexID. Karena tata cara penulisan peraturan di Indonesia sudah baku, graf ini dibangun dengan pendekatan berbasis aturan dari ribuan dokumen hukum.",
-        "Saat diuji menjawab pertanyaan, LexID mencapai skor F1 makro sekitar 0,91. Makalahnya terbit di Jurnal Ilmu Komputer dan Informasi (JIKI)."
+        "Saat diuji menjawab pertanyaan, LexID mencapai skor F1 makro sekitar 0,91. Makalahnya terbit di Jurnal Ilmu Komputer dan Informasi (JIKI) volume 16 nomor 1 pada 2023."
       ],
       "en": [
         "The legal fiction principle requires all regulations to be publicly available. Yet text-based search often fails when a question depends on how documents relate, such as which regulation amends or revokes another, because those relationships are not represented explicitly.",
         "LexID addresses this with a knowledge graph holding both legal metadata and the semantic content of articles, modelled with the LexID ontology. Because Indonesian regulations follow a fixed drafting procedure, the graph is built with a rule-based approach from thousands of legal documents.",
-        "Evaluated on question answering, LexID reaches a macro-average F1 score of about 0.91. The paper is published in the Jurnal Ilmu Komputer dan Informasi (JIKI)."
+        "Evaluated on question answering, LexID reaches a macro-average F1 score of about 0.91. The paper was published in the Jurnal Ilmu Komputer dan Informasi (JIKI), volume 16 issue 1, in 2023."
       ]
     },
     "people": [],
@@ -173,6 +183,16 @@
     "credit": {
       "id": "Dok. Lexin",
       "en": "Documentation: Lexin"
+    },
+    "seo": {
+      "en": {
+        "title": "LexID: knowledge graph of Indonesian legal texts | Lexin UI",
+        "description": "LexID stores the metadata and article content of Indonesian regulations in a knowledge graph, so relationships between legal documents can be queried."
+      },
+      "id": {
+        "title": "LexID: knowledge graph dokumen hukum Indonesia | Lexin UI",
+        "description": "LexID menyimpan metadata dan isi pasal peraturan Indonesia dalam knowledge graph, sehingga hubungan antardokumen hukum bisa dicari dan dijawab."
+      }
     }
   },
   {
@@ -214,6 +234,16 @@
     "credit": {
       "id": "Dok. Lexin",
       "en": "Documentation: Lexin"
+    },
+    "seo": {
+      "en": {
+        "title": "Tax Court ruling classification, IndoBERT | Lexin UI",
+        "description": "Extreme multilabel text classification with CNN and IndoBERT predicts the relevant paragraphs, articles and laws from Indonesian Tax Court rulings."
+      },
+      "id": {
+        "title": "Klasifikasi putusan Pengadilan Pajak, IndoBERT | Lexin UI",
+        "description": "Klasifikasi teks multilabel ekstrem dengan CNN dan IndoBERT memprediksi ayat, pasal, dan undang-undang yang relevan dari dokumen putusan Pengadilan Pajak."
+      }
     }
   },
   {
@@ -263,6 +293,16 @@
     "credit": {
       "id": "Dok. Lexin",
       "en": "Documentation: Lexin"
+    },
+    "seo": {
+      "en": {
+        "title": "Lexin launches at Fasilkom UI anniversary | Lexin UI",
+        "description": "Lexin, the legal informatics research center at Fasilkom UI, launched on 18 and 19 November 2025 at the faculty’s 39th anniversary celebrations."
+      },
+      "id": {
+        "title": "Peluncuran Lexin di Dies Natalis Fasilkom UI | Lexin UI",
+        "description": "Lexin, pusat riset informatika hukum Fasilkom UI, diluncurkan pada 18 dan 19 November 2025 dalam Dies Natalis ke-39 dan peresmian Gedung Baru Zona III."
+      }
     }
   },
   {
@@ -322,7 +362,17 @@
           "en": "The Klaussa team pose together at Fasilkom UI."
         }
       }
-    ]
+    ],
+    "seo": {
+      "en": {
+        "title": "Klaussa receives UI Incubate funding | Lexin UI",
+        "description": "Klaussa, a Lexin spin-off building a legal AI app on LLMs and RAG, received Rp300 million in incubation funding from UI Incubate in 2025."
+      },
+      "id": {
+        "title": "Klaussa raih pendanaan UI Incubate | Lexin UI",
+        "description": "Klaussa, spin-off Lexin yang membangun aplikasi AI hukum berbasis LLM dan RAG, memperoleh pendanaan inkubasi Rp300 juta dari UI Incubate pada 2025."
+      }
+    }
   },
   {
     "slug": "yarsi-navigating-ai-era",
@@ -390,6 +440,16 @@
     "credit": {
       "id": "Dok. YARSI",
       "en": "Documentation: YARSI"
+    },
+    "seo": {
+      "en": {
+        "title": "Seminar Navigating the AI Era at YARSI | Lexin UI",
+        "description": "Dr. Panca Hadi Putra opened the Navigating the AI Era seminar at Universitas YARSI on 21 May 2026. Five speakers took part and 106 people attended."
+      },
+      "id": {
+        "title": "Seminar Navigating the AI Era di YARSI | Lexin UI",
+        "description": "Dr. Panca Hadi Putra membuka seminar Navigating the AI Era di Universitas YARSI pada 21 Mei 2026. Lima pembicara mengisi acara dan 106 peserta hadir."
+      }
     }
   }
 ]

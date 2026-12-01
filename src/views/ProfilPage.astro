@@ -35,7 +35,7 @@ const prev = nb(-1), next = nb(1);
 const at = lang === 'id' ? 'di' : 'at';
 const fullDesc = [`${fullName(m)}, ${p.role} ${at} Lexin, Universitas Indonesia.`, p.position && p.position + '.', !p.position && m.tags?.length && (m.tags as string[]).slice(0, 4).join(', ') + '.']
   .filter(Boolean).join(' ');
-const metaDesc = fullDesc.length <= 160 ? fullDesc : fullDesc.slice(0, 157).replace(/[\s,·.]+\S*$/, '') + '…';
+const metaDesc = (m as any).seoDesc?.[lang] ?? (fullDesc.length <= 155 ? fullDesc : fullDesc.slice(0, 152).replace(/[\s,·.]+\S*$/, '') + '…');
 const pageUrl = new URL(url(lang, 'anggota/' + m.slug + '/'), Astro.site).href;
 const sameAs = ((m.links || []) as { href: string }[]).map((l) => l.href);
 const person = {

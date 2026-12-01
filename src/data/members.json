@@ -23,12 +23,12 @@
     },
     "bio": {
       "id": [
-        "Dr. Panca Hadi Putra adalah associate professor di Fakultas Ilmu Komputer Universitas Indonesia. Ia meneliti sistem informasi, user experience, bisnis digital, dan informatika hukum. Di bidang informatika hukum, ia memimpin Lexin, tempat peneliti lintas disiplin mengembangkan platform teknologi hukum.",
+        "Dr. Panca Hadi Putra adalah Direktur Lexin dan associate professor di Fakultas Ilmu Komputer Universitas Indonesia. Ia meneliti sistem informasi, user experience, bisnis digital, dan informatika hukum. Di bidang informatika hukum, ia memimpin Lexin, tempat peneliti lintas disiplin mengembangkan platform teknologi hukum.",
         "Di UI ia mengajar di program Magister Teknologi Informasi Fasilkom dan Magister Manajemen FEB, antara lain mata kuliah Analisis dan Perancangan Sistem, Metodologi Penelitian, Manajemen Strategis Sistem Informasi, Technology Entrepreneurship, dan Business Analytics. Di luar UI ia mengajar mata kuliah hukum terkait TI di program Magister Kenotariatan.",
         "Sebelum menjadi akademisi, ia berwirausaha dan menjadi konsultan bagi berbagai merek: perusahaan Fortune 500 seperti PT Sony Indonesia dan PT Tupperware Indonesia, pemimpin kategori seperti PT Kalbe Nutritionals, PT Darya Varia Tbk., dan Del Monte Indonesia, hingga organisasi nirlaba seperti British Council dan Yayasan Sayap Ibu."
       ],
       "en": [
-        "Dr. Panca Hadi Putra is an associate professor at the Faculty of Computer Science, Universitas Indonesia. His research interests are information systems, user experience, digital business and legal informatics. For legal informatics, he leads Lexin, where multidisciplinary researchers develop legal technology platforms.",
+        "Dr. Panca Hadi Putra is the Director of Lexin and an associate professor at the Faculty of Computer Science, Universitas Indonesia. His research interests are information systems, user experience, digital business and legal informatics. For legal informatics, he leads Lexin, where multidisciplinary researchers develop legal technology platforms.",
         "At UI he teaches in the Master of Information Technology program at Fasilkom and the Master of Management program at the Faculty of Economics and Business, including Systems Analysis and Design, Research Methodology, Strategic Information Systems Management, Technology Entrepreneurship and Business Analytics. Outside UI, he teaches IT-related law courses in Master of Notarial Law programs.",
         "Before academia, he was an entrepreneur and consultant for brands ranging from Fortune 500 companies such as PT Sony Indonesia and PT Tupperware Indonesia, category leaders such as PT Kalbe Nutritionals, PT Darya Varia Tbk. and Del Monte Indonesia, to non-profits such as the British Council and the Sayap Ibu Foundation."
       ]
@@ -132,7 +132,11 @@
           "en": "Studies how small and medium businesses in Indonesia use e-business and what it does for their performance."
         }
       }
-    ]
+    ],
+    "seoDesc": {
+      "en": "Director of Lexin. Associate Professor and Head of the Master of Information Technology program at Fasilkom UI. Researches legal tech and AI governance.",
+      "id": "Direktur Lexin. Associate Professor dan Ketua Program Magister Teknologi Informasi Fasilkom UI; meneliti legal tech, hukum kenotariatan, tata kelola AI."
+    }
   },
   {
     "slug": "adila-alfa-krisnadhi",
@@ -251,7 +255,11 @@
           "en": "A tool called ProWD that measures how complete the data on a topic is in Wikidata."
         }
       }
-    ]
+    ],
+    "seoDesc": {
+      "en": "Chief Scientist at Lexin. Head of the Bachelor of Artificial Intelligence program at Fasilkom UI; researches ontology and knowledge representation.",
+      "id": "Chief Scientist Lexin. Kepala Program Studi Sarjana Kecerdasan Artifisial Fasilkom UI; meneliti ontologi dan representasi pengetahuan."
+    }
   },
   {
     "slug": "indra-budi",
@@ -350,7 +358,11 @@
           "en": "Analyzes Twitter users’ opinions of online transportation service providers."
         }
       }
-    ]
+    ],
+    "seoDesc": {
+      "en": "Advisor and Research Scientist at Lexin. Professor and Head of the Master and Doctoral programs in Computer Science at Fasilkom UI; researches text mining.",
+      "id": "Penasihat dan Research Scientist Lexin. Guru Besar dan Kepala Program Studi Magister dan Doktor Ilmu Komputer Fasilkom UI; meneliti text mining."
+    }
   },
   {
     "slug": "alfan-farizki-wicaksono",
@@ -463,7 +475,11 @@
           "en": "A part-of-speech tagger for Indonesian built on a Hidden Markov Model."
         }
       }
-    ]
+    ],
+    "seoDesc": {
+      "en": "Research Scientist at Lexin. Coordinates the Computer Science Undergraduate and International Class programs at Fasilkom UI. Researches retrieval.",
+      "id": "Research Scientist Lexin. Koordinator Program Studi Sarjana Ilmu Komputer dan Kelas Internasional Fasilkom UI; meneliti information retrieval."
+    }
   },
   {
     "slug": "rahmad-mahendra",
@@ -668,7 +684,11 @@
           "en": "A journal paper on modelling morality and ethical decisions with logic programming."
         }
       }
-    ]
+    ],
+    "seoDesc": {
+      "en": "Research Scientist at Lexin; Vice Dean for Education, Research and Student Affairs at Fasilkom UI. Researches knowledge representation and machine ethics.",
+      "id": "Research Scientist Lexin; Wakil Dekan Bidang Pendidikan, Penelitian, dan Kemahasiswaan Fasilkom UI. Meneliti representasi pengetahuan dan machine ethics."
+    }
   },
   {
     "slug": "bryan-jeshua",
@@ -828,7 +848,10 @@
           "en": "Led partnerships with Amana Solutions, the British Embassy Jakarta and the Directorate General of Fiscal Balance at the Ministry of Finance for FiskalLink, a government budget analysis platform. Project value Rp 20,000,000 over 2 months, ending in the Top 5 of 197 applicants."
         }
       }
-    ]
+    ],
+    "seoDesc": {
+      "en": "Research Associate & Ventures at Lexin, Universitas Indonesia. Focus areas: legal tech ventures, product evaluation and public sector partnerships."
+    }
   },
   {
     "slug": "p-s-evans-simanjuntak",
@@ -1052,7 +1075,11 @@
           "en": "Problem: Indonesian law is spread across 37 government sites and hard to trace. Result: 297 thousand regulations acquired and indexed into about 3.48 million vectors, 2.57 million citation relations mapped at about 99% precision, self-hosted OCR on a 16-GPU RTX 5090 cluster saving about 92% of OCR cost, and serving about 100 daily active users in production."
         }
       }
-    ]
+    ],
+    "seoDesc": {
+      "en": "Applied Research Engineer at Lexin, Universitas Indonesia. Works on model evaluation and MLOps, and presented FiskalLink at AIPS Demo Day 2026 in Jakarta.",
+      "id": "Applied Research Engineer di Lexin, Universitas Indonesia. Mengerjakan evaluasi model dan MLOps, dan memaparkan FiskalLink di AIPS Demo Day 2026."
+    }
   },
   {
     "slug": "salma-kurnia-dewi",
@@ -1121,6 +1148,10 @@
           "en": "Leads marketing strategy end to end: social media growth, paid advertising and business development. Runs founder-led and educational content for legal audiences, manages Meta Ads campaigns for user acquisition, and reaches out to early user segments to drive adoption."
         }
       }
-    ]
+    ],
+    "seoDesc": {
+      "en": "Commercial & Partnerships at Lexin, Universitas Indonesia. Focuses on business development and partnerships; Marketing Lead at Klaussa since August 2025.",
+      "id": "Commercial & Partnerships di Lexin, Universitas Indonesia. Fokus pada business development dan kemitraan; Marketing Lead Klaussa sejak Agustus 2025."
+    }
   }
 ]
