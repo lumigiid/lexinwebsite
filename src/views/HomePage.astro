@@ -105,7 +105,15 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
         </ul>
         <a class="story-more" href={mailto('Kebijakan dan regulasi teknologi')}>{t.policyCta} <Icon name="arrow-right" size={14} /></a>
       </article>
-      <p class="fine">{t.disclaimer}</p>
+      <article class="mini mini--row forum-mini">
+        <div class="forum-mini-photo" style={`background-image:url(${forumPhoto})`} aria-hidden="true"></div>
+        <div>
+          <h3 class="mini-h">Lexin Forum</h3>
+          <p class="rail-meta">{t.flagship} · {t.datesTbc}</p>
+          <p class="dek">{t.forumBody}</p>
+          <a class="story-more" href={mailto('Lexin Forum')}>{t.forumCta} <Icon name="bell" size={14} /></a>
+        </div>
+      </article>
     </div>
 
     <aside class="fcol fcol--right" aria-label={t.latestLabel}>
@@ -128,14 +136,9 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
         <a href={url(lang, 'wawasan/')}>{t.allInsights}</a>
         <a href={url(lang, 'publikasi/')}>{t.allPubs}</a>
       </div>
-      <article class="forum-mini">
-        <div class="forum-mini-photo" style={`background-image:url(${forumPhoto})`} aria-hidden="true"></div>
-        <h3 class="mini-h">Lexin Forum</h3>
-        <p class="rail-meta">{t.flagship} · {t.datesTbc}</p>
-        <p class="dek">{t.forumBody}</p>
-        <a class="story-more" href={mailto('Lexin Forum')}>{t.forumCta} <Icon name="bell" size={14} /></a>
-      </article>
     </aside>
+
+    <p class="fine">{t.disclaimer}</p>
   </div>
 </section>
 
@@ -566,8 +569,12 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   .rail-links { display: flex; gap: 18px; padding: 10px 0 18px; border-top: 1px solid var(--border-subtle); font: 600 14px/1.2 var(--font-ui, var(--font-display)); }
   .rail-links a { color: var(--text-heading); }
   .rail-links a:hover { color: var(--text-link-hover); }
-  .forum-mini { padding-top: 18px; border-top: 3px solid var(--navy-500); }
-  .forum-mini-photo { aspect-ratio: 16 / 9; background-size: cover; background-position: center; margin-bottom: 12px; filter: grayscale(1) contrast(1.05); }
+  /* Lexin Forum sits in the centre column (photo left, text right) so the three columns end near one baseline */
+  .forum-mini { padding-bottom: 0; }
+  .forum-mini-photo { aspect-ratio: 4 / 3; background-size: cover; background-position: center; filter: grayscale(1) contrast(1.05); }
+  .forum-mini .mini-h { font-size: 21px; }
+  /* Disclaimer: one full-width line under all columns */
+  .front-grid > .fine { grid-column: 1 / -1; margin-top: 28px; }
   @media (min-width: 760px) {
     .front-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); column-gap: 32px; }
     .fcol--center { padding-left: 32px; border-left: 1px solid var(--border-subtle); }
