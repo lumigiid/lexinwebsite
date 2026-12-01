@@ -88,5 +88,15 @@
       "title": "Contact — Lexin UI",
       "description": "Contact Lexin at hadiputra@cs.ui.ac.id about research, partnerships, training or products. Faculty of Computer Science, Universitas Indonesia, Depok."
     }
+  },
+  "syarat-ketentuan": {
+    "id": {
+      "title": "Syarat dan Ketentuan — Lexin UI",
+      "description": "Syarat penggunaan situs Lexin, hak kekayaan intelektual, larangan menduplikasi, kebijakan privasi, dan penegasan bahwa isi situs dan produk Lexin bukan nasihat hukum."
+    },
+    "en": {
+      "title": "Terms and Conditions — Lexin UI",
+      "description": "Terms of use for the Lexin website: intellectual property, no duplication, privacy policy, and why the site and Lexin products are not legal advice."
+    }
   }
 }
