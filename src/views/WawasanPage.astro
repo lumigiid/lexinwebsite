@@ -174,7 +174,12 @@ const typesF = [['all', t.all]].concat(Object.keys(TYPES).map((k) => [k, TYPES[k
   .person:hover .person-name, .person:focus-visible .person-name { max-width: 260px; margin: 0 7px 0 6px; opacity: 1; }
   @media (hover: none) { .person-name { max-width: none; margin: 0 7px 0 6px; opacity: 1; } }
   .wh-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-8); align-items: end; }
-  @media (min-width: 1000px) { .wh-grid { grid-template-columns: minmax(0,1fr) minmax(0,440px); } }
+  /* Side by side: the text block is centred on the photo itself, not on photo + dots,
+     so it is offset by the dot row below the photo (34px: 12px gap + dot buttons) */
+  @media (min-width: 1000px) {
+    .wh-grid { grid-template-columns: minmax(0,1fr) minmax(0,440px); align-items: center; }
+    .wh-copy { margin-bottom: 34px; }
+  }
   .wh-slider { position: relative; width: 100%; }
   .wh-track { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-900); }
   .wh-slide { position: absolute; inset: 0; display: block; opacity: 0; visibility: hidden; transform: translateX(28px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out), visibility 0s linear 900ms; }
