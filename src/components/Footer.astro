@@ -25,8 +25,9 @@ const nav = t.nav.map((label: string, i: number) => ({ label, href: url(lang, NA
         {nav.map((n: any) => <a href={n.href} class="nl">{n.label}</a>)}
         <a href="https://github.com/lab-lexin" class="ext">GitHub</a>
         <a href="https://github.com/ninggar17/dataset_lexid_pdf" class="ext">{t.dataset}</a>
+        <a href={url(lang, 'syarat-ketentuan/')} class="ext">{t.terms}</a>
       </nav>
-      <span class="legal">© 2026 Lexin UI. {t.footerNote}</span>
+      <span class="legal">© 2026 Lexin UI. <a href={url(lang, 'syarat-ketentuan/#bukan-nasihat-hukum')} class="note">{t.footerNote}</a></span>
     </div>
   </div>
 </footer>
@@ -48,4 +49,6 @@ const nav = t.nav.map((label: string, i: number) => ({ label, href: url(lang, NA
   .nl:hover { color: var(--yellow-300); }
   .ext { color: var(--fg-on-dark-2); }
   .ext:hover { color: var(--fg-on-dark); }
+  .note { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .note:hover { color: var(--fg-on-dark); }
 </style>
