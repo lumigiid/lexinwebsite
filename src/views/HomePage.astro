@@ -187,48 +187,47 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
     <div class="sec-label"><span>{t.stack.eyebrow}</span></div>
     <h2 class="h-sec">{t.stack.title}</h2>
     <div class="house">
-      <div class="tier tier--partners">
-        <strong>{t.stack.partnersTitle}</strong>
-        <span>{t.stack.partnersBody}</span>
-      </div>
       <div class="tier tier--roof" data-axis={t.stack.axis.products}>
-        <div class="roof-shape">
-          <p class="roof-title">{t.stack.productsTitle}</p>
-          <div class="roof-cells">
-            <a class="roof-cell" href={url(lang, 'produk/#klaussa')}><strong>Klaussa</strong><span>{t.stack.productLines[0]}</span></a>
-            <a class="roof-cell" href={url(lang, 'produk/#fiskallink')}><strong>FiskalLink</strong><span>{t.stack.productLines[1]}</span></a>
-            <a class="roof-cell roof-cell--more" href={url(lang, 'produk/')}><strong>{t.stack.productLines[2]}</strong></a>
+        <div class="roof">
+          <div class="pediment"><p class="pediment-title">{t.stack.productsTitle}</p></div>
+          <div class="entab">
+            <a class="entab-cell" href={url(lang, 'produk/#klaussa')}><strong>Klaussa</strong><span>{t.stack.productLines[0]}</span></a>
+            <a class="entab-cell" href={url(lang, 'produk/#fiskallink')}><strong>FiskalLink</strong><span>{t.stack.productLines[1]}</span></a>
+            <a class="entab-cell entab-cell--more" href={url(lang, 'produk/')}><strong>{t.stack.productLines[2]}</strong></a>
           </div>
         </div>
-        <div class="roof-beam"></div>
       </div>
-      <ol class="tier tier--pillars" data-axis={t.stack.axis.applied}>
-        {areas.map((a: any, i: number) => (
-          <li class="col"><a href={a.href}>
-            <span class="col-cap"></span>
-            <span class="col-shaft">
+      <div class="tier tier--pillars" data-axis={t.stack.axis.applied}>
+        <ol class="cols">
+          {areas.map((a: any, i: number) => (
+            <li class="col"><a href={a.href}>
+              <span class="col-cap" aria-hidden="true"></span>
               <span class="col-num">{a.num}</span>
-              <strong>{a.title}</strong>
+              <strong class="col-title">{a.title}</strong>
               <span class="col-line">{t.stack.pillarLines[i]}</span>
-            </span>
-            <span class="col-base"></span>
-          </a></li>
-        ))}
-        <li class="col col--open"><a href={url(lang, 'partisipasi/')}>
-          <span class="col-cap"></span>
-          <span class="col-shaft">
+              <span class="col-base" aria-hidden="true"></span>
+            </a></li>
+          ))}
+          <li class="col col--open"><a href={url(lang, 'partisipasi/')}>
+            <span class="col-cap" aria-hidden="true"></span>
             <span class="col-num">+</span>
-            <strong>{t.stack.openArea}</strong>
+            <strong class="col-title">{t.stack.openArea}</strong>
             <span class="col-line">{t.stack.openAreaLine}</span>
-          </span>
-          <span class="col-base"></span>
-        </a></li>
-      </ol>
+            <span class="col-base" aria-hidden="true"></span>
+          </a></li>
+        </ol>
+      </div>
       <div class="tier tier--foundation" data-axis={t.stack.axis.basic}>
-        <ul class="found-cells">
-          {t.stack.foundation.map((f: string[], i: number) => <li><a class="found-cell" href={url(lang, 'riset/#fondasi-' + (i + 1))}><strong>{f[0]}</strong><span>{f[1]}</span></a></li>)}
-        </ul>
-        <p class="found-label"><a href={url(lang, 'riset/#fondasi')}>{t.stack.foundationLabel}<Icon name="arrow-right" size={14} /></a></p>
+        <div class="found">
+          <div class="found-body">
+            <ul class="found-cells">
+              {t.stack.foundation.map((f: string[], i: number) => <li><a class="found-cell" href={url(lang, 'riset/#fondasi-' + (i + 1))}><strong>{f[0]}</strong><span>{f[1]}</span></a></li>)}
+            </ul>
+            <p class="found-label"><a href={url(lang, 'riset/#fondasi')}>{t.stack.foundationLabel}<Icon name="arrow-right" size={14} /></a></p>
+          </div>
+          <span class="step step--1" aria-hidden="true"></span>
+          <span class="step step--2" aria-hidden="true"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -345,63 +344,73 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
   .who-facts dt { font: 600 12px/1.6 var(--font-display); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); }
   .who-facts dd { margin: 0; font: var(--type-body-sm); color: var(--text-heading); }
 
-  /* How we work: a house. Partners above, roof = products, pillars = applied areas, foundation = basic research. */
-  .house { margin-top: clamp(32px,5vw,56px); max-width: 1040px; margin-inline: auto; display: flex; flex-direction: column; gap: 0; }
-  .tier strong { display: block; font: 700 17px/1.25 var(--font-display); }
-  .tier--partners { position: relative; border: 1.5px dashed var(--navy-300); border-radius: var(--radius-md); background: var(--ink-0); padding: var(--space-4) var(--space-5); text-align: center; color: var(--navy-900); margin-bottom: 28px; }
-  .tier--partners::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 28px; background: var(--navy-300); transform: translateX(-50%); }
-  .tier--partners span { display: block; font: var(--type-body-sm); color: var(--text-muted); margin-top: 4px; }
-  .roof-shape { position: relative; background: var(--grad-night); color: var(--fg-on-dark); clip-path: polygon(50% 0, 100% 100%, 0 100%); min-height: 244px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 0 var(--space-5); }
-  .roof-title { position: absolute; top: 116px; left: 50%; transform: translateX(-50%); margin: 0; width: max-content; max-width: 46%; text-align: center; font: 600 12px/1.3 var(--font-display); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--yellow-300); }
-  .roof-cells { width: 74%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .roof-cell { display: block; padding: var(--space-2) var(--space-3); text-align: center; color: var(--fg-on-dark); transition: color var(--dur-base) var(--ease-out); }
-  .roof-cell + .roof-cell { box-shadow: inset 1px 0 0 var(--on-dark-line); }
-  .roof-cell:hover { color: var(--yellow-300); }
-  .roof-cell strong { font-size: 19px; }
-  .roof-cell span { display: block; font: 400 13px/1.35 var(--font-sans); color: var(--fg-on-dark-2); margin-top: 2px; }
-  .roof-cell--more { display: flex; align-items: center; justify-content: center; }
-  .roof-cell--more strong { font-size: 14px; font-weight: 600; color: var(--fg-on-dark-2); }
-  .roof-beam { height: 16px; margin: 0 -1.5%; background: var(--navy-900); box-shadow: 0 4px 0 var(--yellow-400); border-radius: 2px; }
-  .tier--pillars { list-style: none; margin: 4px 0 0; padding: 0 1.5%; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 30px; }
-  .col a { display: flex; flex-direction: column; height: 100%; color: var(--navy-900); }
-  .col-cap { display: block; height: 18px; margin: 0 -5%; background: var(--navy-700); border-radius: 3px 3px 0 0; box-shadow: 0 5px 0 -1px var(--navy-300); }
-  .col-shaft { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); margin: 6px 0; padding: var(--space-5) var(--space-3); background:
-      linear-gradient(90deg, var(--navy-100) 0 7px, transparent 7px calc(100% - 7px), var(--navy-100) calc(100% - 7px)),
-      var(--ink-0);
-    box-shadow: inset 0 0 0 1px var(--navy-200); transition: background-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
-  .col a:hover .col-shaft { box-shadow: inset 0 0 0 2px var(--yellow-400); }
-  .col-num { font: 500 12px/1 var(--font-mono); color: var(--red-600); }
-  .col-shaft strong { font: 700 16px/1.25 var(--font-display); }
-  .col-line { font: 400 13px/1.45 var(--font-sans); color: var(--text-body); }
-  .col-base { display: block; height: 22px; margin: 0 -5%; background: var(--navy-700); border-radius: 0 0 3px 3px; box-shadow: 0 -5px 0 -1px var(--navy-300); }
-  .col--open .col-cap, .col--open .col-base { background: transparent; box-shadow: none; border: 1.5px dashed var(--navy-300); }
-  .col--open .col-shaft { background: transparent; box-shadow: none; border: 1.5px dashed var(--yellow-500); border-top: 0; border-bottom: 0; }
-  .col--open a:hover .col-shaft { background: var(--yellow-50); box-shadow: none; }
-  .tier--foundation { margin: 0 -1.5%; background: var(--navy-600); color: var(--fg-on-dark); border-radius: 4px; padding: var(--space-5) var(--space-5) var(--space-4); box-shadow: 0 -6px 0 var(--navy-300); }
+  /* How we work: a classical house. Roof = products, columns = applied areas, foundation = basic research.
+     One flat navy family, no dashed or outline borders, yellow only on hover and focus. */
+  .house { margin-top: clamp(32px,5vw,56px); max-width: 1120px; margin-inline: auto; padding-inline: clamp(12px,2.5%,28px); display: flex; flex-direction: column; } /* padding: room for the widening steps */
+  .tier { display: grid; grid-template-columns: minmax(0,1fr); }
+  .tier[data-axis]::before { content: attr(data-axis); display: none; font: 600 14px/1.3 var(--font-ui, var(--font-display)); color: var(--text-muted); }
+  @media (min-width: 1000px) {
+    .tier { grid-template-columns: 112px minmax(0,1fr); column-gap: 40px; align-items: center; }
+    .tier[data-axis]::before { display: block; }
+  }
+  .house a:focus-visible { outline: 2px solid var(--yellow-400); outline-offset: 2px; }
+
+  /* Roof: low pediment (about 15 degrees) over a flat entablature that carries the products */
+  .pediment { height: clamp(72px,9vw,112px); background: var(--navy-900); clip-path: polygon(50% 0, 100% 100%, 0 100%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; }
+  .pediment-title { margin: 0; max-width: 56%; text-align: center; font: 600 14px/1.3 var(--font-ui, var(--font-display)); color: var(--fg-on-dark-2); text-wrap: balance; }
+  .entab { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); background: var(--navy-900); box-shadow: inset 0 1px 0 var(--on-dark-line); }
+  .entab-cell { display: flex; flex-direction: column; justify-content: center; padding: var(--space-5) var(--space-4); text-align: center; color: var(--fg-on-dark); }
+  .entab-cell + .entab-cell { box-shadow: inset 1px 0 0 var(--on-dark-line); }
+  .entab-cell strong { font: 700 19px/1.2 var(--font-display); transition: color var(--dur-base) var(--ease-out); }
+  .entab-cell span { margin-top: 4px; font: 400 13px/1.4 var(--font-sans); color: var(--fg-on-dark-2); }
+  .entab-cell--more strong { font: 600 15px/1.3 var(--font-ui, var(--font-display)); color: var(--fg-on-dark-2); }
+  .entab-cell:hover, .entab-cell:hover strong { color: var(--yellow-300); }
+
+  /* Columns: capital, shaft and base share one width. Subgrid keeps number, title and line on the same rows in every column. */
+  .cols { list-style: none; margin: 0; padding: 0 3%; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); column-gap: clamp(14px,2.2vw,28px); row-gap: 0; }
+  .col { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  .col a { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; background: var(--navy-50); color: var(--navy-900); transition: background-color var(--dur-base) var(--ease-out); }
+  .col-cap, .col-base { display: block; height: 12px; background: var(--navy-800); }
+  .col-num, .col-title, .col-line { padding-inline: clamp(10px,1.2vw,16px); }
+  .col-num { padding-top: var(--space-5); font: 500 12px/1 var(--font-mono); color: var(--red-600); }
+  .col-title { padding-top: var(--space-2); font: 700 16px/1.25 var(--font-display); }
+  .col-line { padding-top: var(--space-2); padding-bottom: var(--space-6); font: 400 13px/1.45 var(--font-sans); color: var(--text-body); }
+  .col a:hover { background: var(--yellow-50); }
+  /* Open column: same shape, no fill, thin solid walls */
+  .col--open a { background: transparent; box-shadow: inset 1px 0 0 var(--navy-200), inset -1px 0 0 var(--navy-200); }
+  .col--open .col-cap, .col--open .col-base { background: var(--navy-200); }
+  .col--open .col-num { color: var(--navy-500); }
+  .col--open .col-line { color: var(--text-muted); }
+
+  /* Foundation: a slab with two widening steps under it */
+  .found-body { background: var(--navy-700); color: var(--fg-on-dark); padding: var(--space-5) var(--space-5) var(--space-4); }
   .found-cells { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
   .found-cells li { text-align: center; }
-  .found-cell { display: block; padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); color: var(--fg-on-dark); transition: background-color var(--dur-base) var(--ease-out); }
-  .found-cell:hover { background: var(--on-dark-fill-2); color: var(--fg-on-dark); }
-  .found-cell:hover strong { color: var(--yellow-300); }
   .found-cells li + li { box-shadow: inset 1px 0 0 var(--on-dark-line); }
+  .found-cell { display: block; padding: var(--space-2) var(--space-4); color: var(--fg-on-dark); }
+  .found-cell strong { display: block; font: 700 17px/1.25 var(--font-display); transition: color var(--dur-base) var(--ease-out); }
+  .found-cell:hover { color: var(--fg-on-dark); }
+  .found-cell:hover strong { color: var(--yellow-300); }
   .found-cells span { display: block; font: 400 13px/1.4 var(--font-sans); color: var(--fg-on-dark-2); margin-top: 4px; }
-  .found-label { margin: var(--space-4) 0 0; text-align: center; font: 600 12px/1 var(--font-display); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
-  .found-label a { display: inline-flex; align-items: center; gap: 6px; color: var(--yellow-300); }
-  .found-label a:hover { color: var(--fg-on-dark); }
-  @media (min-width: 1400px) {
-    .house { position: relative; }
-    .tier[data-axis] { position: relative; }
-    .tier[data-axis]::before { content: attr(data-axis); position: absolute; right: calc(100% + 28px); top: 50%; transform: translateY(-50%); width: 130px; text-align: right; font: 600 14px/1.3 var(--font-display); color: var(--navy-700); }
-  }
+  .found-label { margin: var(--space-4) 0 0; padding-top: var(--space-3); box-shadow: inset 0 1px 0 var(--on-dark-line); text-align: center; font: 600 14px/1.2 var(--font-ui, var(--font-display)); }
+  .found-label a { display: inline-flex; align-items: center; gap: 6px; color: var(--fg-on-dark-2); }
+  .found-label a:hover { color: var(--yellow-300); }
+  .step { display: block; height: 10px; margin-inline: -1.25%; background: var(--navy-800); }
+  .step--2 { margin-inline: -2.5%; background: var(--navy-900); }
+
   @media (max-width: 859.98px) {
-    .roof-shape { clip-path: none; min-height: 0; padding: var(--space-5); border-radius: var(--radius-md) var(--radius-md) 0 0; align-items: stretch; }
-    .roof-title { position: static; transform: none; max-width: none; width: auto; margin-bottom: var(--space-3); }
-    .roof-cells { width: 100%; grid-template-columns: 1fr; }
-    .roof-cell + .roof-cell { box-shadow: inset 0 1px 0 var(--on-dark-line); }
-    .tier--pillars { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; }
+    /* Gable with straight walls, so the title has a full-width line */
+    .pediment { height: auto; padding: 48px var(--space-5) var(--space-3); clip-path: polygon(50% 0, 100% 36px, 100% 100%, 0 100%, 0 36px); }
+    .pediment-title { max-width: none; }
+    .entab { grid-template-columns: 1fr; }
+    .entab-cell { padding: var(--space-4); }
+    .entab-cell + .entab-cell { box-shadow: inset 0 1px 0 var(--on-dark-line); }
+    .cols { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0 4%; }
+    .col--open { grid-column: 1 / -1; }
     .found-cells { grid-template-columns: 1fr; gap: var(--space-3); }
     .found-cells li + li { box-shadow: inset 0 1px 0 var(--on-dark-line); padding-top: var(--space-3); }
-    .tier--foundation { margin: 0; }
+    .step { margin-inline: -2%; }
+    .step--2 { margin-inline: -4%; }
   }
 
   /* Section scaffolding */

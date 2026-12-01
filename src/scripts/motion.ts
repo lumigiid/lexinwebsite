@@ -260,7 +260,8 @@ function setup() {
       requestAnimationFrame(raf);
     }).catch(() => {});
   }
-  const heavy = Array.from(document.querySelectorAll<HTMLElement>('.client-photo, .prod-card, .forum, .house .tier--roof, .house .tier--foundation, .who-facts, .ev-card img, .u-24b977'))
+  // The home house is left out: its tiers touch, and a lag would split the building while scrolling.
+  const heavy = Array.from(document.querySelectorAll<HTMLElement>('.client-photo, .prod-card, .forum, .who-facts, .ev-card img, .u-24b977'))
     .map((el, i) => ({ el, k: 0.7 + (i % 3) * 0.3 }));
   if (heavy.length) {
     let last = scrollY, v = 0;
