@@ -116,7 +116,7 @@ const past = await Promise.all(t.events.map(async (e: any) => ({
   @media (max-width: 639.98px) {
     .wrap { --rail-pad: 28px; --rail-x: 8px; }
   }
-  .pill { cursor: pointer; border: 0; height: 36px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--font-display); white-space: nowrap; background: var(--ink-0); color: var(--navy-900); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+  .pill { cursor: pointer; border: 0; height: 36px; padding: 0 14px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--font-display); white-space: nowrap; background: var(--ink-0); color: var(--navy-900); box-shadow: inset 0 0 0 1px var(--border-subtle); }
   .pill:hover { box-shadow: inset 0 0 0 1px var(--navy-300); }
   .pill.on { background: var(--navy-600); color:var(--fg-on-dark); box-shadow: none; }
   .timeline { position: relative; display: flex; flex-direction: column; gap: 28px; padding-left: var(--rail-pad); }
@@ -139,7 +139,7 @@ const past = await Promise.all(t.events.map(async (e: any) => ({
   .u-9711c7 { font:700 clamp(36px,5vw,56px)/1.05 var(--font-display);letter-spacing:var(--tracking-tight);margin:0;color:var(--fg-on-dark); }
   .u-40ab5d { margin:0;font:var(--type-body-lg);color:var(--fg-on-dark-2);max-width:540px;text-wrap:pretty; }
   .u-cf940b { display:flex;gap:10px;flex-wrap:wrap;margin-top:6px; }
-  .u-80ea70 { position:relative;display:flex;flex-direction:column;border-radius:20px;background:var(--on-dark-fill-2);box-shadow:inset 0 0 0 1px var(--on-dark-line);padding:8px 20px; }
+  .u-80ea70 { position:relative;display:flex;flex-direction:column;border-radius: var(--radius-xl);background:var(--on-dark-fill-2);box-shadow:inset 0 0 0 1px var(--on-dark-line);padding:8px 20px; }
   .u-7d11a3 { display:flex;align-items:center;gap:14px;padding:14px 0;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12); }
   .u-ae5000 { color:var(--yellow-300);display:flex;align-items:center;justify-content:center;flex-shrink:0 }
   .u-e6c996 { display:flex;flex-direction:column;gap:4px;min-width:0; }

@@ -50,7 +50,7 @@ const more = await Promise.all(postsByDate().filter((p) => p.slug !== post.slug)
 <section class="u-5cf619">
   <div class="body">
     <article class="u-b68202">
-      <div style={`position:relative;width:100%;aspect-ratio:16/8;border-radius:24px;overflow:hidden;background:${u.panel};color:${u.ink};display:flex;align-items:center;justify-content:center`}>
+      <div style={`position:relative;width:100%;aspect-ratio:16/8;border-radius: var(--radius-xl);overflow:hidden;background:${u.panel};color:${u.ink};display:flex;align-items:center;justify-content:center`}>
         <Icon name={u.icon} size={64} />
         <span role={u.photoBg !== 'none' ? 'img' : undefined} aria-label={u.photoBg !== 'none' ? u.title : undefined} style={`position:absolute;inset:0;background:${u.photoBg}`}></span>
       </div>
@@ -58,7 +58,7 @@ const more = await Promise.all(postsByDate().filter((p) => p.slug !== post.slug)
       {u.body.map((para) => <p class="u-8df7e6">{para}</p>)}
       {u.gallery.map((g) => (
         <figure class="u-3dfe65">
-          <span role="img" aria-label={g.cap} style={`display:block;width:100%;aspect-ratio:${g.ratio};border-radius:20px;background:${g.bg}`}></span>
+          <span role="img" aria-label={g.cap} style={`display:block;width:100%;aspect-ratio:${g.ratio};border-radius: var(--radius-xl);background:${g.bg}`}></span>
           <figcaption class="u-16e09c">{g.cap}</figcaption>
         </figure>
       ))}
@@ -134,7 +134,7 @@ const more = await Promise.all(postsByDate().filter((p) => p.slug !== post.slug)
   .u-3dfe65 { margin:8px 0 0;display:flex;flex-direction:column;gap:10px; }
   .u-16e09c { font:var(--type-body-sm);color:var(--text-muted); }
   .u-f7dbba { display:flex; }
-  .u-ea3812 { margin-top:8px;border-radius:20px;background:var(--surface-card);box-shadow:inset 0 0 0 1px var(--border-subtle);padding:20px 22px;display:flex;flex-direction:column;gap:12px; }
+  .u-ea3812 { margin-top:8px;border-radius: var(--radius-xl);background:var(--surface-card);box-shadow:inset 0 0 0 1px var(--border-subtle);padding:20px 22px;display:flex;flex-direction:column;gap:12px; }
   .u-edb37f { font:600 12px/1 var(--font-display);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--text-muted); }
   .u-a7f2c7 { border-radius:var(--radius-xl);background:var(--navy-50);box-shadow:inset 0 0 0 1px var(--navy-200);padding:22px;display:flex;flex-direction:column;gap:12px; }
   .u-64fd1f { font:600 12px/1 var(--font-display);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--navy-600); }

@@ -62,22 +62,24 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
 ---
 <BaseLayout lang={lang} path="">
 
-<section class="hero on-dark">
-  <div class="hero-photo" style={`background-image:url(${heroPhoto})`} aria-hidden="true"></div>
-  <div class="hero-veil" aria-hidden="true"></div>
-  <img src={asset('assets/lexin-mark.png')} alt="" class="hero-mark" />
-  <div class="container hero-grid">
-    <div>
-      <h1 class="hero-h1">{tagA} <span class="ember-text">{tagB}</span></h1>
-      <p class="hero-body">{t.heroBody}</p>
-      <div class="hero-ctas">
-        <Button variant="accent" size="lg" iconRight="arrow-right" href={url(lang, 'riset/')}>{t.ctaResearch}</Button>
-        <Button variant="inverse" size="lg" href={url(lang, 'partisipasi/')}>{t.ctaPartner}</Button>
+<section class="hero front">
+  <div class="container front-grid">
+    <div class="front-copy">
+      <h1 class="hero-h1">{tagA} <span class="hl">{tagB}</span></h1>
+      <div class="front-lead">
+        <p class="hero-body">{t.heroBody}</p>
+        <div class="hero-ctas">
+          <Button variant="primary" size="lg" iconRight="arrow-right" href={url(lang, 'riset/')}>{t.ctaResearch}</Button>
+          <Button variant="secondary" size="lg" href={url(lang, 'partisipasi/')}>{t.ctaPartner}</Button>
+        </div>
       </div>
     </div>
-
+    <figure class="front-fig" aria-hidden="true">
+      <span class="tape"></span>
+      <div class="hero-photo" style={`background-image:url(${heroPhoto})`}></div>
+    </figure>
   </div>
-  <div class="stripe"></div>
+  <span class="fold" aria-hidden="true"></span>
 </section>
 
 <section class="band-page who">
@@ -385,17 +387,27 @@ const tagA = t.tagline.slice(0, ci + 1), tagB = t.tagline.slice(ci + 2);
 
 <style>
   /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · redesign in place, brand tokens kept (Poppins/Plus Jakarta/Lexin indigo-red-yellow) · structure: ruled-row areas, 2 product cards, captioned photos, ruled news list, ruled audience columns · gradient text removed · reduced-motion global */
-  /* Hero: dark night surface, left-aligned copy, diagram right. */
-  .hero { background: var(--grad-night); color: var(--fg-on-dark); position: relative; overflow: hidden; width: 100%; min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); display: flex; flex-direction: column; justify-content: center; }
-  @media (max-width: 639.98px) { .hero { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); } }
-  .hero-photo { position: absolute; inset: -90px 0 0 0; width: 100%; background-size: cover; background-position: center 30%; background-repeat: no-repeat; }
-  .hero-veil { position: absolute; inset: 0; background: var(--grad-night); opacity: .8; }
-  .hero-mark { position: absolute; right: clamp(-160px,-8vw,-60px); bottom: clamp(-200px,-12vw,-80px); height: clamp(320px,42vw,620px); opacity: .06; filter: brightness(0) invert(1); pointer-events: none; max-width: none; }
-  .hero-grid { position: relative; width: 100%; padding-top: clamp(72px,10vw,128px); padding-bottom: clamp(72px,10vw,128px); display: grid; grid-template-columns: minmax(0,780px); }
-  .hero-h1 { font: 700 clamp(24px,6.8vw,56px)/1.1 var(--font-display); letter-spacing: var(--tracking-tight); margin: 0; color: var(--fg-on-dark); text-wrap: balance; overflow-wrap: anywhere; min-width: 0; }
-  .hero-body { font: var(--type-body-lg); margin: var(--space-6) 0 0; color: var(--fg-on-dark-2); max-width: 520px; text-wrap: pretty; }
-  .hero-ctas { display: flex; gap: var(--space-3); margin-top: var(--space-10); flex-wrap: wrap; }
-
+  /* Hero: front page above the fold. Headline left, a pasted-in halftone photo right, a fold crease below. */
+  .hero { background: var(--surface-page); position: relative; overflow: hidden; }
+  .front-grid { position: relative; display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,.8fr); gap: clamp(28px,4.5vw,64px); padding-top: clamp(36px,6vw,72px); padding-bottom: clamp(56px,8vw,104px); align-items: stretch; }
+  .front-copy { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
+  /* Sized to the column so the longest word (dipertanggungjawabkan) never breaks */
+  .hero-h1 { font: 800 clamp(28px,8cqi,80px)/.98 var(--font-display); letter-spacing: -0.028em; margin: 0; color: var(--text-heading); text-wrap: balance; overflow-wrap: anywhere; }
+  .hero-h1 .hl { color: var(--red-700); }
+  .front-lead { margin-top: clamp(24px,3vw,36px); padding-top: clamp(18px,2vw,24px); border-top: 1px solid var(--rule-strong, var(--ink-900)); display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-6); max-width: 620px; }
+  .hero-body { font: var(--type-body-lg); font-size: clamp(18px,1.6vw,21px); margin: 0; color: var(--text-body); text-wrap: pretty; }
+  .hero-body::first-letter { float: left; font: 800 3.7em/.78 var(--font-display); padding: .06em .1em 0 0; color: var(--red-700); }
+  .hero-ctas { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  .front-fig { position: relative; margin: 0; padding: 10px 10px 12px; background: var(--paper-0, #fff); box-shadow: var(--sheet-stack, var(--shadow-md)); transform: rotate(.8deg); align-self: start; }
+  .front-fig .hero-photo { height: clamp(320px,34vw,500px); background-size: cover; background-position: center 30%; position: relative; }
+  .front-fig .hero-photo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(28,27,25,.32) 0 .7px, transparent 1.3px) 0 0/4px 4px; mix-blend-mode: multiply; opacity: .55; }
+  .front-fig .tape { position: absolute; z-index: 2; top: -14px; left: 50%; width: 112px; height: 30px; transform: translateX(-50%) rotate(-3deg); background: rgba(236,226,196,.72); box-shadow: 0 1px 2px rgba(60,45,20,.18); clip-path: polygon(2% 8%, 98% 0, 100% 90%, 96% 100%, 0 96%); }
+  .fold { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; pointer-events: none; background: linear-gradient(to bottom, transparent, rgba(60,45,20,.05) 46%, rgba(60,45,20,.12) 50%, rgba(255,255,255,.45) 52%, transparent); }
+  @media (max-width: 899.98px) {
+    .front-grid { grid-template-columns: minmax(0,1fr); }
+    .front-fig { transform: rotate(.5deg); max-width: 560px; }
+    .front-fig .hero-photo { height: clamp(200px,52vw,320px); }
+  }
 
   /* Who we are: plain, descriptive */
   .who-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,420px),1fr)); gap: var(--space-6) clamp(32px,6vw,80px); align-items: start; }

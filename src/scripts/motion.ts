@@ -175,7 +175,7 @@ function setup() {
 
   // 2. Lead-in copy under the headline, staggered after the words.
   const lead = [
-    ...document.querySelectorAll<HTMLElement>('.hero-grid > div:first-child > :not(.hero-h1)'),
+    ...document.querySelectorAll<HTMLElement>('.front-copy > :not(.hero-h1), .front-fig'),
     ...document.querySelectorAll<HTMLElement>('.page-header .ph-inner > :not(.ph-h1)'),
     ...document.querySelectorAll<HTMLElement>('.page-header > .container > :not(h1)'),
   ].filter(takeable);
