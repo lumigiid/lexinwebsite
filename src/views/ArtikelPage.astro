@@ -6,6 +6,7 @@ import { dict, url, asset, type Lang } from '../lib/i18n';
 import { postsByDate, type Post } from '../lib/content';
 import { postView } from '../lib/posts';
 import { imgOrPublic } from '../lib/images';
+import { personId, ORG_ID } from '../lib/schema';
 
 interface Props { lang: Lang; post: Post }
 const { lang, post } = Astro.props;
@@ -22,14 +23,19 @@ const article = {
   datePublished: u.date,
   inLanguage: lang,
   url: abs(u.href),
-  mainEntityOfPage: abs(u.href),
+  mainEntityOfPage: { '@id': abs(u.href) + '#webpage' },
   image: shareImage ? abs(shareImage) : undefined,
-  author: u.authors.map((a) => ({ '@type': 'Person', name: a.name, url: abs(a.href) })),
-  publisher: { '@id': abs('/#organization') },
+  // Posts are written by the Lexin team. `people` lists the people the post is about, not its authors.
+  author: { '@id': ORG_ID },
+  mentions: (post.people as string[]).length
+    ? (post.people as string[]).map((s, k) => ({ '@type': 'Person', '@id': personId(s), name: u.authors[k].name }))
+    : undefined,
+  publisher: { '@id': ORG_ID },
+  citation: u.sources.length ? u.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.href })) : undefined,
 };
 const more = await Promise.all(postsByDate().filter((p) => p.slug !== post.slug).slice(0, 3).map((p) => postView(p, lang)));
 ---
-<BaseLayout lang={lang} path={`wawasan/${u.slug}/`} active="wawasan" title={`${u.title} — Lexin UI`} description={u.dek} type="article" published={u.date} image={shareImage} imageAlt={u.title} jsonLd={[article]}>
+<BaseLayout lang={lang} path={`wawasan/${u.slug}/`} active="wawasan" title={(post as any).seo?.[lang]?.title ?? `${u.title} | Lexin UI`} description={(post as any).seo?.[lang]?.description ?? u.dek} type="article" published={u.date} image={shareImage} imageAlt={u.title} jsonLd={[article]} crumbs={[{ name: dict('home', lang).nav[6], href: url(lang, 'wawasan/') }, { name: u.title, href: u.href }]}>
 
 <section class="page-header">
   <div class="u-472bd9">

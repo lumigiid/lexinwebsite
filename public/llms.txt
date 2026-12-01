@@ -1,0 +1,49 @@
+# Lexin
+
+> Lexin (Pusat Informatika Hukum Universitas Indonesia, English: Universitas Indonesia Center for Legal Informatics) is a research center at the Faculty of Computer Science, Universitas Indonesia, in Depok. It researches legal technology and legal informatics: legal knowledge extraction, AI for law, and legal technology platforms for Indonesian law. Lexin was launched during the 39th anniversary (Dies Natalis ke-39) of Fasilkom UI on 18-19 November 2025. The website is bilingual: Bahasa Indonesia at the root path, English under /en/. Content on the site is not legal advice.
+
+Contact: hadiputra@cs.ui.ac.id (Faculty of Computer Science, Universitas Indonesia, Kampus UI Depok, Jawa Barat 16424).
+Code and data: https://github.com/lab-lexin
+
+## About and research
+
+- [Home (ID)](https://lexin.cs.ui.ac.id/): who Lexin is, research areas, products, partners.
+- [Home (EN)](https://lexin.cs.ui.ac.id/en/): same content in English.
+- [Riset (ID)](https://lexin.cs.ui.ac.id/riset/): four applied research areas (digital notary, industrial relations disputes, AI governance and regulation, court rulings) on three foundations (retrieval and grounding, legal reasoning, trust and evaluation).
+- [Research (EN)](https://lexin.cs.ui.ac.id/en/riset/): the same page in English.
+- [Publikasi (ID)](https://lexin.cs.ui.ac.id/publikasi/): selected papers, book chapters and datasets by Lexin members, including LexID.
+- [Publications (EN)](https://lexin.cs.ui.ac.id/en/publikasi/): the same page in English.
+
+## Products
+
+- [Produk (ID)](https://lexin.cs.ui.ac.id/produk/): Klaussa, a legal AI platform for Indonesia (a Lexin spin-off), and FiskalLink, thematic fiscal attribution being trialled at the Ministry of Finance.
+- [Products (EN)](https://lexin.cs.ui.ac.id/en/produk/): the same page in English.
+
+## People
+
+- [Anggota (ID)](https://lexin.cs.ui.ac.id/anggota/): researchers and team, with one profile page per person.
+- [People (EN)](https://lexin.cs.ui.ac.id/en/anggota/): the same page in English.
+- [Panca Hadi Putra, Director](https://lexin.cs.ui.ac.id/en/anggota/panca-hadi-putra/)
+- [Adila Alfa Krisnadhi, Chief Scientist](https://lexin.cs.ui.ac.id/en/anggota/adila-alfa-krisnadhi/)
+- [Indra Budi, Advisor and Research Scientist](https://lexin.cs.ui.ac.id/en/anggota/indra-budi/)
+
+## Insights (Wawasan)
+
+- [Wawasan (ID)](https://lexin.cs.ui.ac.id/wawasan/) / [Insights (EN)](https://lexin.cs.ui.ac.id/en/wawasan/): news, explainers and release notes.
+- [FiskalLink selected for AI Incubation for Public Sector 2026 (15 Sep 2026)](https://lexin.cs.ui.ac.id/en/wawasan/fiskallink-ai-incubation-public-sector/)
+- [Dr. Panca Hadi Putra returns to Universitas YARSI as Lexin holds the "Navigating the AI Era" seminar (25 May 2026)](https://lexin.cs.ui.ac.id/en/wawasan/yarsi-navigating-ai-era/)
+- [Klaussa, a Lexin spin-off, receives UI Incubate funding (26 Nov 2025)](https://lexin.cs.ui.ac.id/en/wawasan/klaussa-ui-incubate/)
+- [Lexin officially launches at Fasilkom UI's 39th anniversary (25 Nov 2025)](https://lexin.cs.ui.ac.id/en/wawasan/peluncuran-lexin/)
+- [LexID: a knowledge graph for Indonesian legal documents](https://lexin.cs.ui.ac.id/en/wawasan/lexid-knowledge-graph/)
+- [Finding the legal basis of Tax Court rulings with CNN and IndoBERT](https://lexin.cs.ui.ac.id/en/wawasan/klasifikasi-putusan-pengadilan-pajak/)
+
+## Events and collaboration
+
+- [Acara (ID)](https://lexin.cs.ui.ac.id/acara/) / [Events (EN)](https://lexin.cs.ui.ac.id/en/acara/): training, focus group discussions, and the annual Lexin Forum (planned for 2027).
+- [Partisipasi (ID)](https://lexin.cs.ui.ac.id/partisipasi/) / [Participate (EN)](https://lexin.cs.ui.ac.id/en/partisipasi/): four ways to work with Lexin (research partner, data and code, institutional collaboration, research fellowship).
+- [Kontak (ID)](https://lexin.cs.ui.ac.id/kontak/) / [Contact (EN)](https://lexin.cs.ui.ac.id/en/kontak/)
+
+## Optional
+
+- [Syarat dan Ketentuan (ID)](https://lexin.cs.ui.ac.id/syarat-ketentuan/) / [Terms and Conditions (EN)](https://lexin.cs.ui.ac.id/en/syarat-ketentuan/): terms of use, intellectual property, privacy policy.
+- [Sitemap](https://lexin.cs.ui.ac.id/sitemap-index.xml)
