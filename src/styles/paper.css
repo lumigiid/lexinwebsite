@@ -129,7 +129,8 @@ html.paper :is(
 html.paper :is(.eyebrow, .lx-eyebrow, .lx-card__eyebrow, .mini-lbl) {
   font: var(--type-eyebrow); letter-spacing: .06em; text-transform: uppercase;
 }
-html.paper :is(.eyebrow):not([class*="u-"]):not(.eyebrow--muted) { color: var(--accent-red); }
+/* Remaining eyebrows carry data (a person's role, the partner strip label): grey meta, not red */
+html.paper :is(.eyebrow):not([class*="u-"]):not(.eyebrow--muted) { color: var(--kicker); }
 html.paper :is(.eyebrow--muted, .mini-lbl):not([class*="u-"]) { color: var(--kicker); }
 html.paper .on-dark .eyebrow:not([class*="u-"]) { color: var(--yellow-300); } /* Makara yellow on indigo */
 html.paper .grad-text { color: inherit; }
@@ -143,6 +144,10 @@ html.paper :is(.col-num, .area-num, .area-pill-n, .client-code, .latest-type, .o
 html.paper .latest-type { color: var(--accent-red); }
 html.paper .col-num { color: var(--ink-mute); } /* sits on a tinted pillar, so the darker grey */
 html.paper .year-num { color: var(--ink); }
+/* Data labels (publication type, member role) read as grey meta text, never as red chips */
+html.paper :is(.u-a2e852, .hl-kind, .type-tag, .lead-role, .u-0b70bb, .u-0b70bb em) {
+  color: var(--kicker) !important; background: none !important; box-shadow: none !important; padding-inline: 0 !important;
+}
 
 /* ---------- Photos: greyscale print ---------- */
 html.paper :is(.hero-photo, .forum-photo, .client-photo, .lx-card__media, .mcard img, .ph-photo, figure img, .post-photo, .art-hero img, .gallery img) {
