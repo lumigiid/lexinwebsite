@@ -13,6 +13,13 @@ const nav = [
 ];
 ---
 <header class="site-header">
+  <div class="dateline">
+    <div class="container">
+      <span class="dl-side">Depok · {lang === 'id' ? 'Fakultas Ilmu Komputer, Universitas Indonesia' : 'Faculty of Computer Science, Universitas Indonesia'}</span>
+      <time class="dl-mid" data-today={lang}></time>
+      <span class="dl-side">{lang === 'id' ? 'Edisi Bahasa Indonesia' : 'English Edition'}</span>
+    </div>
+  </div>
   <div class="container bar">
     <a href={url(lang)} class="brand"><img src={asset('assets/logo-lexin-ui-cobrand.png')} alt="Universitas Indonesia · Lexin" width="1452" height="410" /></a>
     <nav class="nav-wide" aria-label={lang === 'id' ? 'Utama' : 'Main'}>
@@ -36,6 +43,16 @@ const nav = [
     </div>
   </nav>
 </header>
+
+<script>
+  // Dateline: today's date in Jakarta, set in the browser so a static build never shows a stale day.
+  document.querySelectorAll<HTMLTimeElement>('[data-today]').forEach((el) => {
+    const now = new Date();
+    const lang = el.dataset.today === 'en' ? 'en-GB' : 'id-ID';
+    el.textContent = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(now);
+    el.dateTime = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(now);
+  });
+</script>
 
 <script>
   // Switching language keeps your place: remember how far down the page you were,
@@ -102,7 +119,7 @@ const nav = [
   .site-header .menu-btn.open .i-close { display: inline-flex; }
   .site-header .menu-btn .i-open { display: inline-flex; }
   .site-header .nav-mobile { border-top: 1px solid var(--border-subtle); background: var(--ink-0); padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 2px; max-height: calc(100vh - 64px); overflow: auto; }
-  .site-header .m-link { min-height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 14px; font: 600 17px/1 var(--font-display); color: var(--navy-900); }
+  .site-header .m-link { min-height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: var(--radius-lg); font: 600 17px/1 var(--font-display); color: var(--navy-900); }
   .site-header .m-link.on { color: var(--navy-600); background: var(--navy-50); }
   @media (max-width: 1119.98px) {
     .site-header .nav-wide { display: none; }

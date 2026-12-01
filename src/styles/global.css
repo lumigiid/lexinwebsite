@@ -8,6 +8,7 @@
 @import './tokens/motion.css';
 @import './tokens/base.css';
 @import './components.css';
+@import './paper.css';
 
 body { margin: 0; background: var(--surface-page); color: var(--text-body); font-family: var(--font-sans); }
 * { box-sizing: border-box; }
