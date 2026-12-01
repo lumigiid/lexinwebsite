@@ -30,6 +30,7 @@ npm run preview   # serve dist/ locally
 | `/wawasan/` | `/en/wawasan/` | `WawasanPage.astro` |
 | `/wawasan/{slug}/` | `/en/wawasan/{slug}/` | `ArtikelPage.astro` (one per post) |
 | `/kontak/` | `/en/kontak/` | `KontakPage.astro` |
+| `/syarat-ketentuan/` | `/en/syarat-ketentuan/` | `KetentuanPage.astro` (terms, privacy policy as section 7; copy in `src/data/ketentuan.ts`) |
 
 Each file in `src/pages/` is a thin route that renders a view with `lang="id"` or `lang="en"`.
 
